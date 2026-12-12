@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>สำรับบูรพา (East Asia Deck Master) • ประวัติศาสตร์ ม.2 เอเชียตะวันออก | ครูอ๊าท</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: rgba(24, 32, 54, 0.92);
+    --card: rgba(14, 20, 38, 0.88);
+    --border: rgba(255, 255, 255, 0.11);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --crimson: #e11d48;
+    --crimson-soft: rgba(225, 29, 72, 0.22);
+    --gold: #f59e0b;
+    --gold-light: #fde68a;
+    --jade: #10b981;
+    --jade-light: #6ee7b7;
+    --sky: #38bdf8;
+    --purple: #a855f7;
+    --red: #ef4444;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at top, #36132b 0%, #0f172a 48%, #070b15 100%);
+    color: var(--text);
+    font-family: 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body { padding-bottom: 34px; }
+
+  .app {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 12px 14px 28px;
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .btn-icon {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 12px; border-radius: 12px;
+    font-family: inherit; font-size: 0.82rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: transform .12s, background .15s;
+  }
+  .btn-icon:active { transform: scale(0.96); background: rgba(255,255,255,0.16); }
+  .topbar-right { display: flex; gap: 6px; align-items: center; }
+
+  /* Panels */
+  .panel {
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.38);
+    margin-bottom: 13px;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    background: linear-gradient(145deg, rgba(225,29,72,0.24), rgba(245,158,11,0.16) 52%, rgba(15,23,42,0.96));
+    border: 1px solid rgba(253,230,138,0.35);
+    position: relative; overflow: hidden;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(225,29,72,0.24);
+    border: 1px solid rgba(251,113,133,0.5);
+    color: #fecdd3;
+    font-size: 0.73rem; font-weight: 600;
+    padding: 4px 12px; border-radius: 999px;
+    margin-bottom: 7px;
+  }
+  .hero h1 {
+    margin: 2px 0 4px;
+    font-size: 1.56rem; font-weight: 800; line-height: 1.25;
+    background: linear-gradient(90deg, #fff, #fde68a, #fda4af);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p { margin: 0; font-size: 0.85rem; color: #cbd5e1; }
+
+  /* Decorative Mini Fan of 3 Cards on Hero */
+  .hero-cards {
+    display: flex; justify-content: center; gap: 8px;
+    margin: 13px 0 4px;
+  }
+  .mini-card {
+    width: 58px; height: 74px; border-radius: 11px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 1.35rem; font-weight: 800;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+    border: 1.5px solid rgba(255,255,255,0.25);
+  }
+  .mini-card span { font-size: 0.62rem; margin-top: 2px; font-weight: 700; }
+  .mc-blue { background: linear-gradient(145deg, #0284c7, #1e3a8a); transform: rotate(-7deg); color: #e0f2fe; }
+  .mc-gold { background: linear-gradient(145deg, #d97706, #78350f); transform: translateY(-5px); color: #fef3c7; }
+  .mc-purp { background: linear-gradient(145deg, #9333ea, #4c1d95); transform: rotate(7deg); color: #f3e8ff; }
+
+  .stats-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    background: rgba(11,16,32,0.7);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 8px 6px; text-align: center;
+  }
+  .stat-val { font-size: 0.98rem; font-weight: 700; color: var(--gold-light); }
+  .stat-lbl { font-size: 0.7rem; color: var(--muted); }
+
+  /* Profile Bar */
+  .profile-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: rgba(15,23,42,0.65);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 10px 14px; margin-bottom: 13px;
+  }
+  .profile-name { font-weight: 700; font-size: 0.9rem; color: #fff; }
+  .profile-sub { font-size: 0.75rem; color: var(--muted); }
+
+  /* Buttons */
+  .btn {
+    width: 100%; border: none; border-radius: 14px;
+    padding: 13px 16px;
+    font-family: inherit; font-size: 0.97rem; font-weight: 700;
+    color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform .12s, opacity .15s;
+    margin-bottom: 10px;
+  }
+  .btn:last-child { margin-bottom: 0; }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .btn-stack { flex-direction: column; gap: 2px; padding: 13px 15px; }
+  .mode-sub { display: block; font-size: 0.73rem; font-weight: 400; opacity: 0.92; }
+
+  .btn-comp {
+    background: linear-gradient(135deg, #e11d48, #f59e0b);
+    box-shadow: 0 8px 22px rgba(225,29,72,0.34);
+  }
+  .btn-prac {
+    background: linear-gradient(135deg, #10b981, #0284c7);
+    box-shadow: 0 8px 22px rgba(16,185,129,0.28);
+  }
+  .btn-guide {
+    background: rgba(99,102,241,0.24);
+    border: 1px solid rgba(129,140,248,0.48);
+    color: #e0e7ff;
+  }
+  .btn-sec {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid var(--border);
+    color: #f1f5f9;
+  }
+  .btn-sm { padding: 8px 12px; font-size: 0.81rem; width: auto; margin: 0; border-radius: 10px; }
+
+  /* Screens */
+  .screen { display: none; animation: fadeIn .22s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Compendium Guide */
+  .tabs-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .tab-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border); color: var(--muted);
+    padding: 8px 4px; border-radius: 10px;
+    font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background: rgba(225,29,72,0.25);
+    border-color: rgba(251,113,133,0.65);
+    color: #ffe4e6;
+  }
+  .comp-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px 13px; margin-bottom: 9px;
+  }
+  .comp-title { font-weight: 700; font-size: 0.88rem; color: var(--gold-light); margin-bottom: 4px; }
+  .comp-body { font-family: 'Sarabun', sans-serif; font-size: 0.88rem; color: #cbd5e1; line-height: 1.52; }
+  .trap-tip {
+    background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35);
+    border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; color: #fecaca; line-height: 1.48;
+  }
+
+  /* Practice Menu */
+  .prac-card {
+    width: 100%; background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 13px 14px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 12px;
+    text-align: left; color: var(--text); font-family: inherit; cursor: pointer;
+  }
+  .prac-card:active { transform: scale(0.98); border-color: var(--jade); background: rgba(16,185,129,0.14); }
+  .prac-ico {
+    width: 45px; height: 45px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.38rem; flex-shrink: 0;
+  }
+
+  /* 4 Pedestals Board (Top of Gameplay) */
+  .pedestal-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    margin-bottom: 10px;
+  }
+  .pedestal {
+    background: rgba(14, 20, 38, 0.9);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 13px;
+    padding: 7px 4px;
+    text-align: center;
+    transition: transform .18s, border-color .2s, box-shadow .2s;
+  }
+  .pedestal.complete {
+    border-color: #fbbf24;
+    background: linear-gradient(160deg, rgba(245,158,11,0.24), rgba(14,20,38,0.94));
+    box-shadow: 0 0 14px rgba(245,158,11,0.35);
+  }
+  .pedestal.pulse { transform: scale(1.06); border-color: #22c55e; }
+  .ped-flag { font-size: 1.25rem; line-height: 1.1; }
+  .ped-name { font-size: 0.7rem; font-weight: 700; color: #e2e8f0; margin: 2px 0 4px; }
+  .ped-slots { display: flex; justify-content: center; gap: 4px; }
+  .slot-pip {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    transition: background .25s, transform .25s;
+  }
+  .slot-pip.filled {
+    background: #10b981; border-color: #6ee7b7; transform: scale(1.1);
+  }
+  .pedestal.complete .slot-pip.filled {
+    background: #fbbf24; border-color: #fef3c7;
+  }
+
+  /* HUD */
+  .hud {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: rgba(11,16,32,0.88);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 8px 11px; margin-bottom: 9px;
+    font-size: 0.82rem; font-weight: 700;
+  }
+  .hud-pill { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; }
+  .pill-prac { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); }
+  .pill-comp { background: rgba(225,29,72,0.22); color: #fecdd3; border: 1px solid rgba(251,113,133,0.5); }
+  .hud-right { display: flex; align-items: center; gap: 8px; }
+
+  /* Mystery Trio (3 Face-Down Cards to Choose) */
+  .trio-title {
+    text-align: center; font-size: 0.92rem; font-weight: 700; color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .trio-sub {
+    text-align: center; font-size: 0.77rem; color: var(--muted); margin-bottom: 13px;
+  }
+  .trio-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
+  }
+  .deck-card {
+    position: relative;
+    border-radius: 16px;
+    padding: 15px 8px 13px;
+    text-align: center;
+    color: #fff;
+    font-family: inherit;
+    cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.22);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+    transition: transform .15s, box-shadow .15s;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    min-height: 182px;
+  }
+  .deck-card:active { transform: scale(0.95) translateY(2px); }
+  .deck-blue {
+    background: radial-gradient(circle at top, #0ea5e9, #1e3a8a 82%);
+    border-color: rgba(125,211,252,0.6);
+  }
+  .deck-gold {
+    background: radial-gradient(circle at top, #f59e0b, #78350f 82%);
+    border-color: rgba(253,230,138,0.68);
+  }
+  .deck-purple {
+    background: radial-gradient(circle at top, #a855f7, #4c1d95 82%);
+    border-color: rgba(233,213,255,0.65);
+  }
+  .deck-pattern {
+    font-size: 2.15rem; margin: 4px 0;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+  }
+  .deck-name { font-weight: 800; font-size: 0.86rem; line-height: 1.25; }
+  .deck-meta { font-size: 0.69rem; opacity: 0.9; line-height: 1.35; margin-top: 4px; }
+  .deck-pts {
+    margin-top: 8px;
+    background: rgba(0,0,0,0.35);
+    padding: 3px 8px; border-radius: 999px;
+    font-size: 0.7rem; font-weight: 700;
+  }
+
+  /* Revealed Card (Flip Animation) */
+  .reveal-wrap { perspective: 900px; margin-bottom: 12px; }
+  .revealed-card {
+    background: linear-gradient(155deg, #162038, #0e1629 75%);
+    border: 2px solid rgba(253,230,138,0.45);
+    border-radius: 18px;
+    padding: 15px 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.42);
+    animation: flipIn .36s cubic-bezier(.22,.85,.35,1.08);
+    transform-origin: center;
+  }
+  .revealed-card.tier-std { border-color: rgba(56,189,248,0.6); }
+  .revealed-card.tier-sch { border-color: rgba(253,230,138,0.65); }
+  .revealed-card.tier-fate { border-color: rgba(192,132,252,0.75); box-shadow: 0 0 22px rgba(168,85,247,0.32); }
+
+  @keyframes flipIn {
+    0% { opacity: 0; transform: rotateY(88deg) scale(0.92); }
+    100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+  }
+
+  .card-top-badges {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .c-badge {
+    font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  }
+  .cb-std { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+  .cb-sch { background: rgba(245,158,11,0.22); color: #fde68a; }
+  .cb-fate { background: rgba(168,85,247,0.26); color: #e9d5ff; }
+  .cb-topic { background: rgba(255,255,255,0.1); color: #e2e8f0; }
+
+  .fate-banner {
+    background: linear-gradient(90deg, rgba(168,85,247,0.28), rgba(245,158,11,0.26));
+    border: 1px solid rgba(253,230,138,0.5);
+    border-radius: 10px; padding: 6px 10px; margin-bottom: 10px;
+    font-size: 0.78rem; font-weight: 700; color: #fef3c7; text-align: center;
+  }
+
+  .card-icon-big { font-size: 2.1rem; text-align: center; margin-bottom: 4px; }
+  .card-title { font-size: 1.08rem; font-weight: 800; color: var(--gold-light); text-align: center; line-height: 1.3; }
+  .card-clue {
+    margin-top: 9px;
+    background: rgba(0,0,0,0.26);
+    border-radius: 12px; padding: 11px 12px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1rem; line-height: 1.58; color: #f8fafc; text-align: center;
+  }
+
+  /* Timer Bar */
+  .timer-wrap {
+    height: 6px; background: rgba(255,255,255,0.1);
+    border-radius: 999px; overflow: hidden; margin-bottom: 11px;
+  }
+  .timer-fill {
+    height: 100%; width: 100%;
+    background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+    transition: width .1s linear;
+  }
+
+  /* Placement Buttons (4 Countries + 1 Trap Discard) */
+  .place-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    margin-bottom: 9px;
+  }
+  .place-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 13px; padding: 12px 10px;
+    color: #f8fafc; font-family: inherit;
+    font-size: 0.94rem; font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    transition: transform .1s, background .15s, border-color .15s;
+  }
+  .place-btn:active:not(:disabled) { transform: scale(0.97); background: rgba(56,189,248,0.18); border-color: var(--sky); }
+  .place-btn:disabled { cursor: default; }
+
+  .trap-btn {
+    width: 100%;
+    background: rgba(225, 29, 72, 0.16);
+    border: 1.5px dashed rgba(251, 113, 133, 0.65);
+    border-radius: 13px; padding: 12px;
+    color: #fecdd3; font-family: inherit;
+    font-size: 0.9rem; font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    transition: transform .1s, background .15s;
+  }
+  .trap-btn:active:not(:disabled) { transform: scale(0.98); background: rgba(225,29,72,0.28); }
+  .trap-btn:disabled { cursor: default; }
+
+  .place-btn.correct, .trap-btn.correct {
+    background: rgba(16,185,129,0.26); border: 1.5px solid #10b981; color: #d1fae5;
+  }
+  .place-btn.wrong, .trap-btn.wrong {
+    background: rgba(239,68,68,0.26); border: 1.5px solid #ef4444; color: #fee2e2;
+  }
+  .place-btn.dim, .trap-btn.dim { opacity: 0.42; }
+
+  /* Hint */
+  .hint-row { margin-bottom: 10px; }
+  .hint-btn {
+    background: rgba(245,158,11,0.15); border: 1px dashed rgba(253,230,138,0.55);
+    color: var(--gold-light); padding: 7px 12px; border-radius: 10px;
+    font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  .hint-box {
+    margin-top: 7px; background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(253,230,138,0.35); border-radius: 11px;
+    padding: 9px 11px; font-size: 0.83rem; color: #fef3c7; line-height: 1.45;
+  }
+
+  /* Feedback & Set Bonus Banner */
+  .feedback {
+    margin-top: 12px; border-radius: 14px; padding: 12px 13px;
+    font-size: 0.86rem; line-height: 1.5; animation: fadeIn .2s ease;
+  }
+  .feedback.ok { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.48); color: #d1fae5; }
+  .feedback.no { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.48); color: #fee2e2; }
+  .bonus-banner {
+    margin-top: 9px; padding: 9px 11px; border-radius: 11px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(225,29,72,0.25));
+    border: 1px solid rgba(253,230,138,0.65);
+    color: #fef3c7; font-weight: 800; font-size: 0.86rem; text-align: center;
+  }
+
+  /* Summary */
+  .rank-badge {
+    display: inline-block; padding: 6px 15px; border-radius: 999px;
+    font-weight: 800; font-size: 0.92rem;
+    background: linear-gradient(135deg, rgba(225,29,72,0.32), rgba(245,158,11,0.3));
+    border: 1px solid rgba(253,230,138,0.55); color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+  .stars-big { font-size: 1.9rem; letter-spacing: 5px; margin: 3px 0; }
+  .score-big { font-size: 2.2rem; font-weight: 800; color: #fff; line-height: 1.1; }
+
+  .sets-row {
+    display: flex; justify-content: center; gap: 7px; flex-wrap: wrap;
+    margin-top: 11px;
+  }
+  .set-chip {
+    background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 5px 9px; font-size: 0.74rem; color: var(--muted);
+  }
+  .set-chip.done {
+    background: rgba(245,158,11,0.22); border-color: rgba(253,230,138,0.6);
+    color: #fef3c7; font-weight: 700;
+  }
+
+  .skill-row { margin-bottom: 10px; }
+  .skill-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+  .skill-bar { height: 9px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 999px; transition: width .5s ease; }
+
+  .mistake-card {
+    background: rgba(239,68,68,0.09); border: 1px solid rgba(239,68,68,0.28);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+    font-size: 0.83rem; line-height: 1.5;
+  }
+  .card-preview {
+    width: 100%; border-radius: 14px; border: 1px solid var(--border);
+    margin: 10px 0; display: block;
+  }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.76);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 100;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 400px; background: #1e293b;
+    border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+  }
+  .modal h3 { margin: 0 0 12px; font-size: 1.06rem; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+  .field input {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: #0f172a; color: #fff;
+    font-family: inherit; font-size: 0.92rem;
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; border: 1px solid var(--gold);
+    color: #fef3c7; padding: 9px 16px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 600;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+    display: none; z-index: 200; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <a href="index.html" class="btn-icon">← กลับหน้า HUB</a>
+    <div class="topbar-right">
+      <button class="btn-icon" id="soundBtn" onclick="toggleSound()">🔊 เสียง</button>
+      <button class="btn-icon" onclick="openProfileModal()">👤 ชื่อ</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: HOME -->
+  <div id="screenHome" class="screen active">
+    <div class="panel hero">
+      <span class="hero-badge">ประวัติศาสตร์ ม.2 • หน่วยที่ 8 เอเชียตะวันออก • ครูอ๊าท</span>
+      <h1>สำรับบูรพา</h1>
+      <p>East Asia Deck Master • เลือกเสี่ยง 3 ไพ่คว่ำ วางพิชิตเซต 4 ชาติ & จับไพ่ลวง!</p>
+      <div class="hero-cards">
+        <div class="mini-card mc-blue">🟦<span>มาตรฐาน</span></div>
+        <div class="mini-card mc-gold">🟨<span>ปราชญ์</span></div>
+        <div class="mini-card mc-purp">🟪<span>โชคชะตา</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-val">80 ใบ</div>
+          <div class="stat-lbl">คลังไพ่สุ่มไม่ซ้ำ</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="homeBest">0</div>
+          <div class="stat-lbl">สถิติสูงสุด</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="homePrac">ยังไม่ฝึก</div>
+          <div class="stat-lbl">โหมดฝึกเปิดไพ่</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-bar">
+      <div>
+        <div class="profile-name" id="profName">นักเรียน (ยังไม่ได้ระบุชื่อ)</div>
+        <div class="profile-sub" id="profSub">แตะแก้ไขเพื่อใส่ชื่อ–ห้อง–เลขที่ สำหรับบัตรคะแนน</div>
+      </div>
+      <button class="btn btn-sec btn-sm" onclick="openProfileModal()">แก้ไข</button>
+    </div>
+
+    <div class="panel">
+      <button class="btn btn-guide btn-stack" onclick="openGuide()">
+        <span>📖 คู่มือสำรับเอเชียตะวันออก (4 ชาติ)</span>
+        <span class="mode-sub">สรุป จีน • ญี่ปุ่น • เกาหลี • มองโกเลีย พร้อมจุดระวังไพ่ลวงก่อนลงสนาม</span>
+      </button>
+
+      <button class="btn btn-prac btn-stack" onclick="showScreen('screenPracticeMenu')">
+        <span>🛠️ โหมดฝึกเปิดไพ่ (เรียนรู้ก่อนแข่งขัน)</span>
+        <span class="mode-sub">ไม่จับเวลา • หัวใจไม่จำกัด • มีปุ่มคำใบ้ • เลือกซ้อมล่าไพ่ลวงได้</span>
+      </button>
+
+      <button class="btn btn-comp btn-stack" onclick="startGame('comp', 'full')">
+        <span>🏆 โหมดแข่งขัน (15 เทิร์น • พิชิต 4 เซต + ล่าไพ่ลวง)</span>
+        <span class="mode-sub">เลือกเปิด 3 สีวัดใจ • วางครบ 3 ใบ/ชาติรับ +300 • จับไพ่ลวงรับโบนัส • บัตรคะแนน PNG</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: COMPENDIUM GUIDE -->
+  <div id="screenGuide" class="screen">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0; font-size:1.08rem;">📖 คู่มือ 4 ชาติเอเชียตะวันออก</h2>
+        <button class="btn btn-sec btn-sm" onclick="showScreen('screenHome')">กลับ</button>
+      </div>
+      <div class="tabs-4">
+        <button class="tab-btn active" id="gCn" onclick="renderGuide('cn')">🇨🇳 จีน</button>
+        <button class="tab-btn" id="gJp" onclick="renderGuide('jp')">🇯🇵 ญี่ปุ่น</button>
+        <button class="tab-btn" id="gKr" onclick="renderGuide('kr')">🇰🇷 เกาหลี</button>
+        <button class="tab-btn" id="gMn" onclick="renderGuide('mn')">🇲🇳 มองโกล</button>
+      </div>
+      <div id="guideBody"></div>
+      <button class="btn btn-prac" style="margin-top:8px;" onclick="showScreen('screenPracticeMenu')">
+        🛠️ อ่านจบแล้ว ลองเข้าโหมดฝึกเปิดไพ่ →
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: PRACTICE MENU -->
+  <div id="screenPracticeMenu" class="screen">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 style="margin:0; font-size:1.1rem;">🛠️ เลือกรูปแบบฝึกเปิดไพ่</h2>
+        <button class="btn btn-sec btn-sm" onclick="showScreen('screenHome')">กลับ</button>
+      </div>
+      <p style="margin:0 0 12px; font-size:0.83rem; color:var(--muted);">
+        โหมดฝึกซ้อมไม่จับเวลา ไม่เสียหัวใจ มีปุ่ม <b>💡 ดูคำใบ้</b> และอธิบายเหตุผลทุกใบ
+      </p>
+
+      <button class="prac-card" onclick="startGame('prac', 'full')">
+        <div class="prac-ico" style="background:rgba(16,185,129,0.22);">🃏</div>
+        <div>
+          <div style="font-weight:700; font-size:0.94rem;">ฝึกครบสูตร 15 เทิร์น (4 เซต + ไพ่ลวง)</div>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">ลองเลือกไพ่ 3 สี วางจัดหมวด 4 ชาติ และฝึกจับไพ่ลวง 3 ใบแบบไม่กดดัน</div>
+        </div>
+      </button>
+
+      <button class="prac-card" onclick="startGame('prac', 'clean')">
+        <div class="prac-ico" style="background:rgba(56,189,248,0.22);">🌏</div>
+        <div>
+          <div style="font-weight:700; font-size:0.94rem;">ฝึกจัดหมวด 4 ชาติล้วน (12 ใบ • ไม่มีไพ่ลวง)</div>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">เน้นจำเอกลักษณ์ จีน ญี่ปุ่น เกาหลี มองโกเลีย ชาติละ 3 ใบให้แม่นก่อน</div>
+        </div>
+      </button>
+
+      <button class="prac-card" onclick="startGame('prac', 'trap')">
+        <div class="prac-ico" style="background:rgba(225,29,72,0.24);">🕵️</div>
+        <div>
+          <div style="font-weight:700; font-size:0.94rem;">โหมดนักล่าไพ่ลวง (10 ใบ ผสมจริง–เท็จ)</div>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">ฝึกสายตาจับผิดไพ่ข้อมูลเท็จและไพ่สลับประเทศปะปนกับไพ่จริง</div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: GAMEPLAY -->
+  <div id="screenPlay" class="screen">
+    <!-- 4 Country Pedestals -->
+    <div class="pedestal-grid" id="pedestalGrid"></div>
+
+    <!-- HUD -->
+    <div class="hud">
+      <span class="hud-pill" id="hudMode">🏆 แข่งขัน</span>
+      <div class="hud-right">
+        <span id="hudHearts">❤️❤️❤️❤️</span>
+        <span id="hudCombo" style="color:#38bdf8;">x1.0</span>
+        <span id="hudScore" style="color:#fde68a;">0</span>
+      </div>
+    </div>
+
+    <!-- Dynamic Play Area -->
+    <div class="panel" id="playPanel"></div>
+
+    <div style="text-align:center;">
+      <button class="btn btn-sec btn-sm" onclick="confirmQuit()">ออกจากสำรับนี้</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: SUMMARY -->
+  <div id="screenSummary" class="screen">
+    <div class="panel" style="text-align:center;">
+      <div class="rank-badge" id="sumRank">นักเปิดสำรับ</div>
+      <div class="stars-big" id="sumStars">⭐⭐⭐</div>
+      <div class="score-big" id="sumScore">0</div>
+      <div id="sumSub" style="font-size:0.85rem; color:var(--muted); margin-top:4px;"></div>
+      <div class="sets-row" id="sumSets"></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 11px; font-size:0.97rem;">📊 วิเคราะห์ความแม่นยำ (4 ชาติ + จับไพ่ลวง)</h3>
+      <div id="skillBars"></div>
+    </div>
+
+    <div class="panel" id="certSection">
+      <h3 style="margin:0 0 6px; font-size:0.97rem;">🪪 บัตรคะแนนส่งครูอ๊าท (PNG)</h3>
+      <p style="margin:0 0 8px; font-size:0.79rem; color:var(--muted);">
+        บันทึกสถิติและส่งคะแนนกลับหน้า HUB แล้ว กดดาวน์โหลดบัตรด้านล่างส่งงานได้เลย
+      </p>
+      <canvas id="scoreCanvas" width="960" height="1240" style="display:none;"></canvas>
+      <img id="certPreview" class="card-preview" alt="บัตรคะแนน">
+      <button class="btn btn-comp" onclick="downloadScoreCard()">⬇️ ดาวน์โหลดบัตรคะแนน (PNG)</button>
+    </div>
+
+    <div class="panel" id="pracCta" style="display:none; text-align:center;">
+      <h3 style="margin:0 0 6px; font-size:1.04rem; color:#6ee7b7;">🛠️ ฝึกเปิดไพ่จบรอบแล้ว!</h3>
+      <p style="margin:0 0 12px; font-size:0.84rem; color:#cbd5e1;">
+        พร้อมลงสนามแข่งขันเปิดไพ่ 3 สี พิชิต 4 เซต และออกบัตรคะแนนส่งครูหรือยัง?
+      </p>
+      <button class="btn btn-comp" onclick="startGame('comp', 'full')">🔥 ลุยโหมดแข่งขันจริงเลย!</button>
+      <button class="btn btn-prac" onclick="showScreen('screenPracticeMenu')">🛠️ ซ้อมรอบใหม่อีกครั้ง</button>
+    </div>
+
+    <div class="panel" id="mistakesPanel" style="display:none;">
+      <h3 style="margin:0 0 10px; font-size:0.97rem; color:#fca5a5;">🔎 ทบทวนเฉพาะใบที่พลาด</h3>
+      <div id="mistakesList"></div>
+    </div>
+
+    <div class="panel">
+      <button class="btn btn-comp" id="replayCompBtn" onclick="startGame('comp', 'full')">🔄 แข่งขันรอบใหม่ (สุ่มสำรับใหม่)</button>
+      <button class="btn btn-sec" onclick="showScreen('screenHome')">🏠 กลับหน้าหลักเกม</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-bg" id="profileModal">
+  <div class="modal">
+    <h3>👤 ข้อมูลนักเรียน</h3>
+    <div class="field">
+      <label>ชื่อ - นามสกุล</label>
+      <input type="text" id="inName" placeholder="เช่น ด.ช.สมชาย ใจดี">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>ห้อง (เช่น ม.2/1)</label>
+        <input type="text" id="inRoom" placeholder="ม.2/1">
+      </div>
+      <div class="field">
+        <label>เลขที่</label>
+        <input type="number" id="inNo" placeholder="12">
+      </div>
+    </div>
+    <button class="btn btn-prac" onclick="saveProfile()">บันทึกข้อมูล</button>
+    <button class="btn btn-sec" onclick="closeProfileModal()">ยกเลิก</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GAME_DATA = {"compendium": {"cn": {"flag": "🇨🇳", "name": "จีน (China)", "capital": "ปักกิ่ง", "geo": "พื้นที่กว้างใหญ่ที่สุดในภูมิภาค มีที่ราบสูงทิเบต (หลังคาโลก) ทะเลทรายโกบี และที่ราบลุ่มแม่น้ำฮวงโห (แม่น้ำเหลือง)–แยงซีเกียง อันอุดมสมบูรณ์", "hist": "ราชวงศ์สำคัญ: ซาง (กระดูกเสี่ยงทาย) → จิ๋น (จิ๋นซีฮ่องเต้รวมชาติ/กำแพงเมืองจีน) → ฮั่น (เส้นทางสายไหม) → ถัง (ยุคทองวัฒนธรรม) → หมิง (เจิ้งเหอเดินเรือ) → ชิง (สงครามฝิ่น) • ค.ศ. 1911 ดร.ซุน ยัตเซ็น ปฏิวัติล้มราชวงศ์ • ค.ศ. 1949 เหมา เจ๋อตุง สถาปนาสาธารณรัฐประชาชนจีน • ค.ศ. 1978 เติ้ง เสี่ยวผิง เปิดประเทศปฏิรูปเศรษฐกิจ", "culture": "ต้นกำเนิดลัทธิขงจื๊อ เต๋า และ 4 สิ่งประดิษฐ์ยิ่งใหญ่ (กระดาษ แท่นพิมพ์ ดินปืน เข็มทิศ) ใช้อักษรภาพ และเคยใช้นโยบายลูกคนเดียวจนเข้าสู่สังคมผู้สูงอายุ", "econ": "เศรษฐกิจใหญ่อันดับ 2 ของโลก เป็น 'โรงงานของโลก' มีเขตเศรษฐกิจพิเศษเซินเจิ้น เด่นด้านรถไฟฟ้า EV อีคอมเมิร์ซ รถไฟความเร็วสูง และโครงการ Belt and Road (BRI)", "trapTip": "ระวังไพ่ลวงที่สลับ 'เจิ้งเหอ' กับ 'โคลัมบัส' หรือสลับ 'เติ้ง เสี่ยวผิง' (เปิดเศรษฐกิจ) กับ 'เหมา เจ๋อตุง' (ก่อตั้งประเทศ 1949)"}, "jp": {"flag": "🇯🇵", "name": "ญี่ปุ่น (Japan)", "capital": "โตเกียว", "geo": "ประเทศหมู่เกาะภูเขาไฟ 4 เกาะหลัก (ฮอกไกโด ฮอนชู ชิโกกุ คิวชู) ตั้งอยู่บน 'วงแหวนแห่งไฟ' มีภูเขาไฟฟูจิ เกิดแผ่นดินไหวบ่อย จุดบรรจบกระแสน้ำอุ่นคุโรชิโอะ–เย็นโอยาชิโอะทำให้ประมงอุดมสมบูรณ์", "hist": "รับอิทธิพลวัฒนธรรมจีนสมัยนารา–เฮอัน • ยุคศักดินาปกครองโดย 'โชกุน' และนักรบ 'ซามูไร' (จริยธรรมบูชิโด) • สมัยเอโดะ (โตกุกาวะ) ปิดประเทศกว่า 200 ปี ก่อนเปิดประเทศหลังเรือดำของนายพลแมทธิว เพอร์รี • ค.ศ. 1868 'ปฏิรูปเมจิ' พัฒนาสู่ชาติอุตสาหกรรมทันสมัย • หลังสงครามโลกครั้งที่ 2 ฟื้นตัวรวดเร็ว", "culture": "ศาสนาชินโตคู่กับพุทธนิกายเซน พิธีชงชา ศิลปะการจัดดอกไม้ (อิเคบานะ) มังงะ–อนิเมะ สังคมมีวินัยสูง และเป็นสังคมผู้สูงอายุระดับสุดยอด", "econ": "มหาอำนาจอุตสาหกรรมขั้นสูง เด่นด้านรถยนต์ หุ่นยนต์ อิเล็กทรอนิกส์ รถไฟหัวกระสุนชินคันเซ็น และเทคโนโลยีป้องกันแผ่นดินไหว", "trapTip": "ระวังไพ่ลวงที่สลับ 'การปฏิรูปเมจิ' ไปอยู่ยุคปิดประเทศเอโดะ หรือสลับ 'ซามูไร/โชกุน' ไปเป็นของเกาหลี"}, "kr": {"flag": "🇰🇷", "name": "เกาหลี (Korea เหนือ–ใต้)", "capital": "โซล (ใต้) / เปียงยาง (เหนือ)", "geo": "ตั้งอยู่บนคาบสมุทรเกาหลี เป็นสะพานเชื่อมวัฒนธรรมระหว่างจีนกับญี่ปุ่น ภูมิประเทศส่วนใหญ่เป็นภูเขา ถูกแบ่งเป็นเกาหลีเหนือและเกาหลีใต้บริเวณเส้นขนานที่ 38 องศาเหนือ", "hist": "ยุคสามอาณาจักร (โคกูรยอ แพ็กเจ ชิลลา) → ราชวงศ์โครยอ (เครื่องปั้นเซลาดอน) → ราชวงศ์โชซอน (พระเจ้าเซจงมหาราชทรงประดิษฐ์อักษรฮันกึล) • ถูกญี่ปุ่นยึดครอง ค.ศ. 1910–1945 • เกิดสงครามเกาหลี ค.ศ. 1950–1953 ทำให้แยกเป็น 2 ประเทศจนถึงปัจจุบัน", "culture": "รับอิทธิพลขงจื๊อใหม่ ชุดประจำชาติฮันบก อาหารกิมจิ และพลังซอฟต์พาวเวอร์ 'กระแสเกาหลี (Hallyu)' ทั้ง K-Pop ซีรีส์ และภาพยนตร์", "econ": "เกาหลีใต้สร้าง 'ปาฏิหาริย์แม่น้ำฮัน' ก้าวสู่ประเทศพัฒนาแล้วด้วยกลุ่มธุรกิจขนาดใหญ่ 'แชโบล' (Samsung, Hyundai, LG) เด่นด้านชิปเซมิคอนดักเตอร์และต่อเรือ ส่วนเกาหลีเหนือใช้ระบบเศรษฐกิจแบบวางแผนจากส่วนกลาง", "trapTip": "ระวังไพ่ลวงที่บอกว่า 'อักษรฮันกึล' ถูกประดิษฐ์โดยจักรพรรดิจีน หรือสลับ 'เส้นขนานที่ 38' ไปเป็นพรมแดนจีน–มองโกเลีย"}, "mn": {"flag": "🇲🇳", "name": "มองโกเลีย (Mongolia)", "capital": "อูลานบาตอร์", "geo": "ประเทศไม่มีทางออกทะเล (Landlocked) ตั้งอยู่ระหว่างรัสเซียกับจีน พื้นที่ส่วนใหญ่เป็นที่ราบสูง ทุ่งหญ้าสเตปป์กว้างใหญ่ และทะเลทรายโกบีทางตอนใต้ อากาศหนาวจัดแบบภาคพื้นทวีป", "hist": "คริสต์ศตวรรษที่ 13 'เจงกิสข่าน' รวบรวมชนเผ่าเร่ร่อนสร้างจักรวรรดิมองโกลที่มีอาณาเขตกว้างใหญ่ที่สุดบนผืนแผ่นดินโลก • 'กุบไลข่าน' (หลานชาย) สถาปนาราชวงศ์หยวนปกครองจีน • เกิดสันติภาพมองโกล (Pax Mongolica) ที่ทำให้เส้นทางสายไหมปลอดภัย • ศตวรรษที่ 20 รับอิทธิพลโซเวียต ก่อนเปลี่ยนสู่ประชาธิปไตย ค.ศ. 1990", "culture": "วิถีชีวิตเร่ร่อนเลี้ยงสัตว์ อาศัยในกระโจมผ้าสักหลาด 'เกอร์ (Ger)' ถอดประกอบย้ายที่ได้ จัดเทศกาล 'นาดัม (Naadam)' แข่ง 3 กีฬา (มวยปล้ำ ยิงธนู แข่งม้า) นับถือพุทธวัชรยานแบบทิเบต", "econ": "พึ่งพาการปศุสัตว์ (แพะขนแคชเมียร์ แกะ ม้า อูฐ) และอุตสาหกรรมเหมืองแร่สำคัญ เช่น ทองแดง ถ่านหิน และทองคำ", "trapTip": "ระวังไพ่ลวงที่บอกว่ามองโกเลีย 'มีท่าเรือน้ำลึกติดมหาสมุทรแปซิฟิก' หรือสลับ 'เจงกิสข่าน' ไปเป็นผู้สร้างกำแพงเมืองจีน"}}, "cards": [{"id": "cn_s1", "target": "cn", "tier": "std", "topic": "ภูมิศาสตร์", "icon": "🏔️", "title": "หลังคาโลกและสองสายน้ำใหญ่", "clue": "ประเทศที่มีทั้ง 'ที่ราบสูงทิเบต' ที่สูงที่สุดในโลก และลุ่มน้ำฮวงโห–แยงซีเกียงอันเป็นอู่อารยธรรมโบราณ", "hint": "แม่น้ำฮวงโห (แม่น้ำเหลือง) คือแหล่งกำเนิดอารยธรรมที่ใหญ่ที่สุดในเอเชียตะวันออก", "explain": "จีนมีภูมิประเทศหลากหลาย ตั้งแต่ที่ราบสูงทิเบตทางตะวันตกไปจนถึงที่ราบลุ่มแม่น้ำฮวงโหและแยงซีเกียงทางตะวันออก"}, {"id": "cn_s2", "target": "cn", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "🧱", "title": "กำแพงหมื่นลี้และกองทัพดินเผา", "clue": "จักรพรรดิจิ๋นซีฮ่องเต้ทรงรวมแผ่นดินเป็นปึกแผ่น มาตรฐานเงินตรา–อักษร และเชื่อมแนวกำแพงป้องกันชนเผ่าทางเหนือ", "hint": "เป็นผลงานเด่นในสมัยราชวงศ์จิ๋น (ฉิน)", "explain": "จิ๋นซีฮ่องเต้แห่งราชวงศ์จิ๋นของจีนทรงรวมชาติ สร้างสุสานทหารดินเผา และเชื่อมต่อกำแพงเมืองจีนป้องกันการรุกราน"}, {"id": "cn_s3", "target": "cn", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "🐪", "title": "จุดเริ่มต้นเส้นทางสายไหม (Silk Road)", "clue": "สมัยราชวงศ์ฮั่นส่งทูตจางเชียนเปิดเส้นทางค้าขายผ้าไหมเชื่อมเอเชียตะวันออกกับเอเชียกลางและจักรวรรดิโรมัน", "hint": "ราชวงศ์ฮั่นคือราชวงศ์สำคัญที่ชาวชาติพันธุ์ใหญ่ที่สุดในประเทศนี้ใช้เป็นชื่อเรียกตนเอง", "explain": "เส้นทางสายไหมเริ่มต้นจากเมืองฉางอานของจีนในสมัยราชวงศ์ฮั่น เชื่อมการค้าและวัฒนธรรมข้ามทวีป"}, {"id": "cn_s4", "target": "cn", "tier": "std", "topic": "วัฒนธรรม", "icon": "🧭", "title": "4 สิ่งประดิษฐ์เปลี่ยนโลก", "clue": "แหล่งคิดค้น 'กระดาษ แท่นพิมพ์ ดินปืน และเข็มทิศ' ที่ถูกถ่ายทอดผ่านโลกอาหรับไปพลิกโฉมยุโรป", "hint": "เป็นภูมิปัญญาอมตะที่พัฒนาต่อเนื่องตั้งแต่สมัยราชวงศ์ฮั่นถึงซ่ง", "explain": "จีนคือเจ้าของ 4 สิ่งประดิษฐ์ยิ่งใหญ่ของโลก ซึ่งส่งผลมหาศาลต่อการเดินเรือ การศึกษา และสงครามในประวัติศาสตร์โลก"}, {"id": "cn_s5", "target": "cn", "tier": "std", "topic": "วัฒนธรรม", "icon": "📜", "title": "ปรัชญาขงจื๊อและลัทธิเต๋า", "clue": "แนวคิดที่เน้นความกตัญญู การเคารพผู้ใหญ่ การสอบจอหงวน และการใช้ชีวิตกลมกลืนกับธรรมชาติ", "hint": "ส่งอิทธิพลลึกซึ้งไปยังญี่ปุ่น เกาหลี และเวียดนามด้วย", "explain": "ลัทธิขงจื๊อและลัทธิเต๋าถือกำเนิดในจีนสมัยราชวงศ์โจว และกลายเป็นรากฐานทางสังคมของเอเชียตะวันออก"}, {"id": "cn_s6", "target": "cn", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "⛵", "title": "กองเรือมหาสมบัติของเจิ้งเหอ", "clue": "สมัยราชวงศ์หมิงส่งขันทีนักเดินเรือนำกองเรือสำเภายักษ์ออกสำรวจและเจริญสัมพันธไมตรีถึงเอเชียใต้และแอฟริกา", "hint": "เดินทางก่อนยุคสำรวจของโคลัมบัสเกือบร้อยปี และเคยแวะกรุงศรีอยุธยาด้วย", "explain": "เจิ้งเหอนำกองเรือสมัยราชวงศ์หมิงของจีนออกเดินเรือ 7 ครั้ง แสดงความยิ่งใหญ่ทางการเดินเรือและการทูตบรรณาการ"}, {"id": "cn_s7", "target": "cn", "tier": "std", "topic": "เศรษฐกิจ", "icon": "🏭", "title": "เขตเศรษฐกิจพิเศษเซินเจิ้น", "clue": "จากหมู่บ้านชาวประมงเล็กๆ ถูกยกระดับเป็นเมืองอุตสาหกรรมและเทคโนโลยีระดับโลกหลังนโยบายเปิดประเทศ ค.ศ. 1978", "hint": "เป็นต้นแบบความสำเร็จของการปฏิรูปเศรษฐกิจในยุคเติ้ง เสี่ยวผิง", "explain": "จีนตั้งเขตเศรษฐกิจพิเศษเซินเจิ้นเพื่อดึงดูดทุนและเทคโนโลยีต่างชาติ จนก้าวขึ้นเป็นมหาอำนาจทางเศรษฐกิจอันดับ 2 ของโลก"}, {"id": "cn_s8", "target": "cn", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "🏛️", "title": "การปฏิวัติ ค.ศ. 1911 โดย ดร.ซุน ยัตเซ็น", "clue": "ล้มล้างระบอบสมบูรณาญาสิทธิราชย์ของราชวงศ์ชิงที่ปกครองมายาวนาน แล้วเปลี่ยนแปลงการปกครองเป็นสาธารณรัฐ", "hint": "ใช้หลักลัทธิไตรราษฎร์ (ชาตินิยม ประชาธิปไตย ชีวิตความเป็นอยู่ของประชาชน)", "explain": "ดร.ซุน ยัตเซ็น นำการปฏิวัติซินไฮ่ ค.ศ. 1911 ยุติยุคจักรพรรดิของจีนที่สืบเนื่องมากว่า 2,000 ปี"}, {"id": "cn_h1", "target": "cn", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "⚔️", "title": "บาดแผลจากสงครามฝิ่นและสนธิสัญญานานกิง", "clue": "ความพ่ายแพ้ต่ออังกฤษ ค.ศ. 1842 บังคับให้ต้องเปิดเมืองท่า 5 แห่งและยกเกาะฮ่องกง ทำให้เริ่มยุค 'ศตวรรษแห่งความอัปยศ'", "hint": "เกิดขึ้นในปลายสมัยราชวงศ์ชิง เมื่อชาติตะวันตกใช้เรือปืนบังคับเปิดการค้า", "explain": "สงครามฝิ่นและสนธิสัญญานานกิงเป็นจุดเริ่มต้นที่จีนถูกมหาอำนาจตะวันตกแบ่งเขตอิทธิพลและเสียสิทธิสภาพนอกอาณาเขต"}, {"id": "cn_h2", "target": "cn", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "🏮", "title": "ยุคทองสมัยราชวงศ์ถัง", "clue": "เมืองหลวงฉางอานเป็นมหานครนานาชาติที่ทูตและนักศึกษาจากญี่ปุ่น–เกาหลีเดินทางมาเรียนรู้ศิลปะ บทกวี และระบบราชการ", "hint": "เป็นยุคที่พระถังซัมจั๋งเดินทางไปอัญเชิญพระไตรปิฎกจากอินเดีย", "explain": "สมัยราชวงศ์ถังของจีนเป็นยุคทองด้านศิลปวัฒนธรรม การค้า และการทูต จนญี่ปุ่นและเกาหลีรับแบบผังเมืองและระบบราชการไปใช้"}, {"id": "cn_h3", "target": "cn", "tier": "sch", "topic": "เศรษฐกิจ", "icon": "🚄", "title": "นโยบาย 4 ทันสมัย (Four Modernizations)", "clue": "ปรับโครงสร้างเกษตร อุตสาหกรรม วิทยาการ และกลาโหม เปิดรับกลไกตลาดภายใต้แนวคิด 'สังคมนิยมอัตลักษณ์เฉพาะตัว'", "hint": "ริเริ่มโดย เติ้ง เสี่ยวผิง หลังสิ้นสุดยุคการปฏิวัติวัฒนธรรม", "explain": "นโยบายปฏิรูปและเปิดประเทศของเติ้ง เสี่ยวผิงพลิกฟื้นเศรษฐกิจจีนให้เติบโตอย่างก้าวกระโดดจนเป็นโรงงานของโลก"}, {"id": "cn_h4", "target": "cn", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "🚩", "title": "การสถาปนาสาธารณรัฐประชาชน ค.ศ. 1949", "clue": "หลังสงครามกลางเมือง พรรคคอมมิวนิสต์ภายใต้การนำของเหมา เจ๋อตุง ครองแผ่นดินใหญ่ ส่วนรัฐบาลก๊กมินตั๋งถอยไปเกาะไต้หวัน", "hint": "ประกาศสถาปนาที่จัตุรัสเทียนอันเหมิน กรุงปักกิ่ง", "explain": "ปี ค.ศ. 1949 เหมา เจ๋อตุง สถาปนาสาธารณรัฐประชาชนจีนบนแผ่นดินใหญ่ ส่วนเจียง ไคเชก ถอยไปตั้งรัฐบาลที่ไต้หวัน"}, {"id": "cn_h5", "target": "cn", "tier": "sch", "topic": "สังคม", "icon": "👨‍👩‍👦", "title": "ผลพวงจากนโยบายลูกคนเดียว", "clue": "เดิมออกกฎหมายคุมกำเนิดเพื่อชะลอประชากรล้นประเทศ แต่ส่งผลให้ปัจจุบันเผชิญภาวะขาดแคลนวัยแรงงานและสังคมสูงวัย", "hint": "เพิ่งยกเลิกและหันมาส่งเสริมให้มีลูก 2–3 คนในทศวรรษที่ผ่านมา", "explain": "นโยบายลูกคนเดียวของจีน (ค.ศ. 1979–2015) ชะลอการเพิ่มประชากรได้จริง แต่ทำให้โครงสร้างประชากรเข้าสู่สังคมผู้สูงอายุเร็วกว่าที่คาด"}, {"id": "cn_h6", "target": "cn", "tier": "sch", "topic": "เศรษฐกิจ", "icon": "🌐", "title": "ยุทธศาสตร์หนึ่งแถบหนึ่งเส้นทาง (BRI)", "clue": "โครงการลงทุนโครงสร้างพื้นฐานทางรถไฟและท่าเรือเชื่อมเอเชีย ยุโรป และแอฟริกา เปรียบเสมือนการฟื้นคืนเส้นทางสายไหมยุคใหม่", "hint": "ผลักดันโดยรัฐบาลปักกิ่ง รวมถึงรถไฟความเร็วสูงเชื่อมเอเชียตะวันออกเฉียงใต้", "explain": "Belt and Road Initiative (BRI) ของจีนมุ่งขยายเครือข่ายการค้าและโครงสร้างพื้นฐานเชื่อมโยงหลายทวีป"}, {"id": "cn_h7", "target": "cn", "tier": "sch", "topic": "วัฒนธรรม", "icon": "📝", "title": "ระบบสอบคัดเลือกขุนนาง (จอหงวน)", "clue": "เปิดโอกาสให้สามัญชนสอบแข่งขันด้วยความรู้คัมภีร์ขงจื๊อเพื่อเข้ารับราชการ ลดการผูกขาดอำนาจของตระกูลขุนนาง", "hint": "เป็นระบบคุณธรรม (Meritocracy) ยุคแรกๆ ของโลกที่รุ่งเรืองตั้งแต่สมัยสุย–ถัง–ซ่ง", "explain": "ระบบสอบจอหงวนของจีนสร้างชนชั้นบัณฑิตขุนนางที่มีความรู้ และเป็นต้นแบบการสอบเข้ารับราชการของหลายประเทศ"}, {"id": "cn_h8", "target": "cn", "tier": "sch", "topic": "ภูมิศาสตร์", "icon": "🌊", "title": "เขื่อนสามผาและวิศวกรรมคุมน้ำ", "clue": "สร้างเขื่อนผลิตไฟฟ้าพลังน้ำขนาดใหญ่ที่สุดในโลกกั้นแม่น้ำแยงซี เพื่อลดปัญหาน้ำท่วมใหญ่และสร้างพลังงานสะอาด", "hint": "แม่น้ำแยงซีเกียงเป็นแม่น้ำที่ยาวที่สุดในทวีปเอเชีย", "explain": "เขื่อนสามผา (Three Gorges Dam) ในจีนช่วยควบคุมอุทกภัยลุ่มน้ำแยงซีและผลิตไฟฟ้าพลังน้ำป้อนภาคอุตสาหกรรม"}, {"id": "jp_s1", "target": "jp", "tier": "std", "topic": "ภูมิศาสตร์", "icon": "🌋", "title": "หมู่เกาะวงแหวนแห่งไฟและภูเขาไฟฟูจิ", "clue": "ประเทศเกาะ 4 เกาะหลักที่ตั้งบนแนวรอยต่อเปลือกโลก เกิดแผ่นดินไหวและภูเขาไฟคุกรุ่นบ่อยครั้ง แต่มีบ่อน้ำพุร้อนออนเซ็นมากมาย", "hint": "4 เกาะหลักคือ ฮอกไกโด ฮอนชู ชิโกกุ และคิวชู", "explain": "ญี่ปุ่นตั้งอยู่ในเขต Ring of Fire ทำให้เผชิญแผ่นดินไหวและสึนามิบ่อย จนพัฒนาเทคโนโลยีอาคารต้านแผ่นดินไหวระดับโลก"}, {"id": "jp_s2", "target": "jp", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "⚔️", "title": "ระบบโชกุน ซามูไร และวิถีบูชิโด", "clue": "จักรพรรดิทรงเป็นประมุขทางจิตใจ แต่อำนาจปกครองจริงอยู่ที่ผู้นำทหาร (โชกุน) และเหล่านักรบผู้ยึดมั่นความจงรักภักดี", "hint": "เริ่มชัดเจนตั้งแต่สมัยคามาคุระจนถึงสมัยเอโดะ", "explain": "ยุคศักดินาของญี่ปุ่นปกครองโดยรัฐบาลทหารโชกุน โดยมีชนชั้นซามูไรยึดถือจรรยาบรรณนักรบที่เรียกว่า 'บูชิโด'"}, {"id": "jp_s3", "target": "jp", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "🚪", "title": "นโยบายปิดประเทศสมัยเอโดะ (Sakoku)", "clue": "รัฐบาลตระกูลโตกุกาวะปิดประเทศนานกว่า 200 ปี อนุญาตให้เฉพาะพ่อค้าฮอลันดาและจีนติดต่อได้ที่เมืองท่าเดจิมะ เมืองนางาซากิ", "hint": "สิ้นสุดลงเมื่อนายพลเรือแมทธิว เพอร์รี นำ 'เรือดำ' จากสหรัฐฯ มาบังคับเปิดประเทศ", "explain": "นโยบายปิดประเทศสมัยเอโดะของญี่ปุ่นช่วยรักษาเสถียรภาพภายในและบ่มเพาะศิลปวัฒนธรรมเฉพาะตัว เช่น คาบูกิและภาพพิมพ์อุคิโยเอะ"}, {"id": "jp_s4", "target": "jp", "tier": "std", "topic": "วัฒนธรรม", "icon": "⛩️", "title": "ศาสนาชินโตและพุทธนิกายเซน", "clue": "เคารพเทพเจ้าแห่งธรรมชาติ (คามิ) ผ่านเสาโทริอิสีแดง ผสานกับความเรียบง่าย สงบ และพิธีชงชาแบบเซน", "hint": "คำว่า 'ชินโต' แปลว่า วิถีแห่งเทพเจ้า", "explain": "ชินโตเป็นความเชื่อดั้งเดิมของญี่ปุ่นที่อยู่ร่วมกับพระพุทธศาสนานิกายเซนอย่างกลมกลืนในวิถีชีวิตประจำวัน"}, {"id": "jp_s5", "target": "jp", "tier": "std", "topic": "ภูมิศาสตร์", "icon": "🐟", "title": "แหล่งประมงคุโรชิโอะ–โอยาชิโอะ", "clue": "จุดบรรจบของกระแสน้ำอุ่นและกระแสน้ำเย็นนอกชายฝั่ง ทำให้แพลงก์ตอนและฝูงปลาชุกชุมจนเป็นแหล่งประมงชั้นนำของโลก", "hint": "เป็นเหตุผลสำคัญที่ทำให้อาหารทะเลและซูชิกลายเป็นวัฒนธรรมเด่นของชาตินี้", "explain": "แนวปะทะกระแสน้ำอุ่นคุโรชิโอะและกระแสน้ำเย็นโอยาชิโอะ (คูริลแบงก์) ทำให้ญี่ปุ่นมีทรัพยากรประมงอุดมสมบูรณ์"}, {"id": "jp_s6", "target": "jp", "tier": "std", "topic": "เศรษฐกิจ", "icon": "🚅", "title": "รถไฟหัวกระสุนชินคันเซ็นและหุ่นยนต์", "clue": "บุกเบิกรถไฟความเร็วสูงสายแรกของโลก ค.ศ. 1964 และเป็นผู้นำด้านอุตสาหกรรมยานยนต์ อิเล็กทรอนิกส์ และหุ่นยนต์", "hint": "เปิดตัวทันงานโอลิมปิกโตเกียว ค.ศ. 1964 สะท้อนการฟื้นตัวหลังสงคราม", "explain": "ญี่ปุ่นใช้เทคโนโลยีและนวัตกรรมขั้นสูงชดเชยข้อจำกัดด้านทรัพยากรธรรมชาติ จนกลายเป็นมหาอำนาจอุตสาหกรรมโลก"}, {"id": "jp_s7", "target": "jp", "tier": "std", "topic": "วัฒนธรรม", "icon": "🎨", "title": "ซอฟต์พาวเวอร์มังงะและอนิเมะ", "clue": "สื่อการ์ตูน แอนิเมชัน และวิดีโอเกมที่สร้างฐานแฟนคลับและรายได้ส่งออกทางวัฒนธรรมมหาศาลไปทั่วโลก", "hint": "เป็นต้นกำเนิดสตูดิโอแอนิเมชันและแฟรนไชส์เกมระดับโลกมากมาย", "explain": "มังงะ อนิเมะ และเกมเป็นอุตสาหกรรมสร้างสรรค์สำคัญที่ช่วยขับเคลื่อนการท่องเที่ยวและภาพลักษณ์ของญี่ปุ่นทั่วโลก"}, {"id": "jp_s8", "target": "jp", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "🚢", "title": "วิกฤตเรือดำ (Black Ships) ค.ศ. 1853", "clue": "กองเรือรบไอน้ำของสหรัฐฯ นำโดยแมทธิว เพอร์รี แล่นเข้าสู่อ่าวเอโดะ บังคับให้ลงนามสนธิสัญญาเปิดเมืองท่าค้าขาย", "hint": "เป็นชนวนสำคัญที่ทำให้รัฐบาลโชกุนเสื่อมอำนาจลง", "explain": "การมาถึงของเรือดำสหรัฐฯ ทำให้ญี่ปุ่นตระหนักถึงความล้าหลังทางเทคโนโลยีและนำไปสู่การโค่นล้มรัฐบาลโชกุนเพื่อปฏิรูปประเทศ"}, {"id": "jp_h1", "target": "jp", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "⚙️", "title": "การปฏิรูปเมจิ (Meiji Restoration) ค.ศ. 1868", "clue": "คืนอำนาจแก่จักรพรรดิ ยกเลิกระบบศักดินาซามูไร ส่งคนไปเรียนตะวันตก และปฏิรูปการศึกษา–อุตสาหกรรมจนรอดพ้นการเป็นเมืองขึ้น", "hint": "เป็นชาติแรกในเอเชียที่ก้าวสู่รัฐอุตสาหกรรมทันสมัยและชนะรัสเซียได้ในปี 1905", "explain": "การปฏิรูปเมจิเปลี่ยนญี่ปุ่นจากสังคมศักดินาเป็นมหาอำนาจสมัยใหม่ในเวลาไม่กี่สิบปี และรักษาเอกราชจากชาติตะวันตกได้สำเร็จ"}, {"id": "jp_h2", "target": "jp", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "🕊️", "title": "รัฐธรรมนูญสันติภาพหลังสงครามโลกครั้งที่ 2", "clue": "หลังพ่ายแพ้ในปี ค.ศ. 1945 ประกาศสละสิทธิการทำสงคราม มีเพียงกองกำลังป้องกันตนเอง แล้วทุ่มงบทั้งหมดพัฒนาเศรษฐกิจ", "hint": "ได้รับการช่วยเหลือฟื้นฟูจากสหรัฐฯ จนเศรษฐกิจทะยานขึ้นเป็นอันดับ 2 ของโลกในยุคสงครามเย็น", "explain": "การไม่ทุ่มงบมหาศาลไปกับการทหารหลังสงครามโลกครั้งที่ 2 ทำให้ญี่ปุ่นมุ่งสร้างเศรษฐกิจและการศึกษาจนเกิด 'ปาฏิหาริย์ทางเศรษฐกิจ'"}, {"id": "jp_h3", "target": "jp", "tier": "sch", "topic": "สังคม", "icon": "👴", "title": "สังคมผู้สูงอายุระดับสุดยอด (Super-Aged Society)", "clue": "ประชากรอายุยืนที่สุดแห่งหนึ่งของโลกควบคู่กับอัตราการเกิดต่ำมาก จนต้องพัฒนาหุ่นยนต์ดูแลผู้สูงอายุและเปิดรับแรงงานต่างชาติ", "hint": "มีสัดส่วนประชากรอายุ 65 ปีขึ้นไปเกือบ 1 ใน 3 ของประเทศ", "explain": "ญี่ปุ่นเป็นประเทศแนวหน้าที่เผชิญสังคมผู้สูงอายุระดับสุดยอด จึงต้องปรับระบบสวัสดิการและใช้เทคโนโลยีอัตโนมัติเข้ามาช่วย"}, {"id": "jp_h4", "target": "jp", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "🏯", "title": "การรับวัฒนธรรมราชวงศ์ถังมาปรับเป็นอัตลักษณ์", "clue": "สมัยนารา–เฮอันส่งคณะทูตไปศึกษาระบบราชการ ผังเมือง และอักษรคันจิจากจีน แล้วนำมาประดิษฐ์อักษรคานะและวรรณกรรมของตนเอง", "hint": "ผังเมืองเกียวโตและนาราได้ต้นแบบจากเมืองฉางอาน", "explain": "ญี่ปุ่นมีทักษะเด่นในการรับวิทยาการภายนอกมาปรับปรุงให้เข้ากับอัตลักษณ์ท้องถิ่น ทั้งการรับวัฒนธรรมถังในอดีตและวิทยาการตะวันตกยุคเมจิ"}, {"id": "jp_h5", "target": "jp", "tier": "sch", "topic": "เศรษฐกิจ", "icon": "📦", "title": "เศรษฐกิจแปรรูปมูลค่าสูงบนข้อจำกัดทรัพยากร", "clue": "มีแร่ธาตุและพลังงานในประเทศน้อยมาก จึงต้องนำเข้าวัตถุดิบและน้ำมันมาแปรรูปเป็นสินค้าเทคโนโลยีชั้นสูงเพื่อส่งออก", "hint": "อาศัยท่าเรือน้ำลึกและคุณภาพทรัพยากรมนุษย์เป็นจุดแข็ง", "explain": "แม้ญี่ปุ่นขาดแคลนวัตถุดิบและพื้นที่เกษตร แต่ชดเชยด้วยการศึกษา วิจัย และการผลิตสินค้ามูลค่าเพิ่มสูง (เช่น รถยนต์ เครื่องจักรแม่นยำ)"}, {"id": "jp_h6", "target": "jp", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "🎖️", "title": "ชัยชนะในสงครามรัสเซีย–ญี่ปุ่น ค.ศ. 1905", "clue": "เป็นครั้งแรกในยุคใหม่ที่ชาติในทวีปเอเชียสามารถรบชนะมหาอำนาจยุโรป สร้างแรงบันดาลใจให้ขบวนการชาตินิยมทั่วเอเชีย", "hint": "พิสูจน์ความสำเร็จของการปฏิรูปเมจิที่ดำเนินมากว่า 30 ปี", "explain": "ชัยชนะของญี่ปุ่นเหนือรัสเซียในปี ค.ศ. 1905 ทำลายความเชื่อที่ว่าชาติยุโรปไม่มีวันแพ้ และยกระดับญี่ปุ่นสู่มหาอำนาจโลก"}, {"id": "jp_h7", "target": "jp", "tier": "sch", "topic": "วัฒนธรรม", "icon": "🍵", "title": "สุนทรียศาสตร์วาบิ–ซาบิ และหลักไคเซ็น", "clue": "ผสานความงามของความเรียบง่ายไม่สมบูรณ์แบบในศิลปะ เข้ากับแนวคิดการปรับปรุงงานอย่างต่อเนื่องทีละนิด (Kaizen) ในโรงงาน", "hint": "แนวคิด Kaizen ถูกนำไปใช้ในระบบการผลิตของบริษัทรถยนต์ชั้นนำทั่วโลก", "explain": "วัฒนธรรมการทำงานแบบไคเซ็น (ปรับปรุงต่อเนื่อง) และสุนทรียศาสตร์เซนช่วยหล่อหลอมคุณภาพสินค้าและบริการของญี่ปุ่น"}, {"id": "jp_h8", "target": "jp", "tier": "sch", "topic": "ภูมิศาสตร์", "icon": "🌊", "title": "ระบบเตือนภัยสึนามิและวิศวกรรมต้านภัยพิบัติ", "clue": "พัฒนาโครงสร้างอาคารแบบดูดซับแรงสั่นสะเทือน กำแพงกันคลื่น และซักซ้อมแผนอพยพตั้งแต่ระดับโรงเรียนอนุบาล", "hint": "เรียนรู้จากบทเรียนภัยพิบัติใหญ่ เช่น แผ่นดินไหวโทโฮคุ ค.ศ. 2011", "explain": "ข้อจำกัดทางภูมิศาสตร์ด้านภัยพิบัติผลักดันให้ญี่ปุ่นเป็นต้นแบบของโลกด้านการจัดการภัยพิบัติและวิศวกรรมความปลอดภัย"}, {"id": "kr_s1", "target": "kr", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "🔤", "title": "อักษรฮันกึล (Hangul) ของพระเจ้าเซจงมหาราช", "clue": "ทรงประดิษฐ์ชุดตัวอักษรประจำชาติสมัยราชวงศ์โชซอน เพื่อให้สามัญชนอ่านออกเขียนได้ง่ายโดยไม่ต้องท่องอักษรจีนนับพันตัว", "hint": "ออกแบบรูปอักษรตามลักษณะอวัยวะออกเสียงในช่องปาก", "explain": "พระเจ้าเซจงมหาราชแห่งราชวงศ์โชซอนของเกาหลีทรงประดิษฐ์อักษรฮันกึล ค.ศ. 1443 ช่วยยกระดับการรู้หนังสือของประชาชนอย่างมหาศาล"}, {"id": "kr_s2", "target": "kr", "tier": "std", "topic": "ภูมิศาสตร์", "icon": "🗺️", "title": "คาบสมุทรสะพานวัฒนธรรมและเส้นขนานที่ 38", "clue": "คาบสมุทรที่ยื่นลงมาระหว่างจีนกับญี่ปุ่น ปัจจุบันถูกแบ่งเป็น 2 ประเทศโดยมีเขตปลอดทหาร (DMZ) คั่นกลาง", "hint": "เส้นแบ่งเขตเริ่มตั้งแต่หลังสงครามโลกครั้งที่ 2 และตอกย้ำหลังสงครามปี 1950–1953", "explain": "คาบสมุทรเกาหลีเป็นจุดยุทธศาสตร์เชื่อมจีน–ญี่ปุ่น และถูกแบ่งเป็นเกาหลีเหนือ–ใต้บริเวณเส้นขนานที่ 38 องศาเหนือ"}, {"id": "kr_s3", "target": "kr", "tier": "std", "topic": "วัฒนธรรม", "icon": "🎵", "title": "คลื่นวัฒนธรรมฮันรยู (Hallyu / K-Pop)", "clue": "การส่งออกดนตรีป๊อป ซีรีส์ ภาพยนตร์ แฟชั่น และอาหารกิมจิจนสร้างอิทธิพลทางวัฒนธรรมและเศรษฐกิจไปทั่วโลก", "hint": "ภาครัฐและเอกชนร่วมวางแผนผลักดันซอฟต์พาวเวอร์อย่างเป็นระบบหลังวิกฤตต้มยำกุ้ง 1997", "explain": "เกาหลีใต้ใช้กระแสฮันรยู (K-Pop, K-Drama) เป็นหัวหอกซอฟต์พาวเวอร์ที่ดึงดูดการท่องเที่ยวและช่วยขายสินค้าเทคโนโลยี–เครื่องสำอาง"}, {"id": "kr_s4", "target": "kr", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "🏺", "title": "ยุคสามอาณาจักรและเครื่องปั้นเซลาดอนโครยอ", "clue": "เริ่มต้นจาก 3 แคว้น (โคกูรยอ แพ็กเจ ชิลลา) ก่อนรวบรวมแผ่นดินและเข้าสู่ราชวงศ์โครยอที่ลือชื่อด้านเครื่องปั้นดินเผาสีเขียวหยก", "hint": "ชื่อภาษาอังกฤษของประเทศนี้ (Korea) มีรากมาจากชื่อราชวงศ์ 'โครยอ'", "explain": "ราชวงศ์โครยอของเกาหลีเป็นต้นที่มาของชื่อ Korea และโด่งดังด้านเครื่องปั้นเซลาดอนกับพระไตรปิฎกแกะสลักไม้"}, {"id": "kr_s5", "target": "kr", "tier": "std", "topic": "เศรษฐกิจ", "icon": "📱", "title": "มหาอำนาจชิปเซมิคอนดักเตอร์และแชโบล", "clue": "ขับเคลื่อนเศรษฐกิจด้วยกลุ่มบริษัทยักษ์ใหญ่แบบครอบครัว (Chaebol) เช่น Samsung, Hyundai และ LG ส่งออกสมาร์ตโฟนและรถยนต์ทั่วโลก", "hint": "เป็นหนึ่งในผู้ผลิตชิปหน่วยความจำและต่อเรือพาณิชย์รายใหญ่ที่สุดของโลก", "explain": "เกาหลีใต้พัฒนาเศรษฐกิจอุตสาหกรรมเทคโนโลยีขั้นสูงผ่านกลุ่มแชโบลจนก้าวขึ้นเป็นประเทศพัฒนาแล้ว"}, {"id": "kr_s6", "target": "kr", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "🐢", "title": "เรือเต่า (Geobukseon) ของแม่ทัพอี ซุนชิน", "clue": "เรือรบหุ้มเกราะหนามเหล็กสมัยราชวงศ์โชซอนที่ใช้ป้องกันการรุกรานทางทะเลจากกองทัพญี่ปุ่นของฮิเดโยชิได้สำเร็จ", "hint": "เป็นวีรบุรุษทางทะเลและภูมิปัญญาการทหารอันน่าภาคภูมิใจของคาบสมุทรนี้", "explain": "แม่ทัพอี ซุนชิน แห่งราชวงศ์โชซอนของเกาหลีใช้เรือเต่าหุ้มเกราะเอาชนะกองเรือรุกรานของญี่ปุ่นได้อย่างน่าทึ่ง"}, {"id": "kr_s7", "target": "kr", "tier": "std", "topic": "วัฒนธรรม", "icon": "👘", "title": "ชุดฮันบกและวัฒนธรรมกิมจัง (กิมจิ)", "clue": "การรวมตัวกันทำผักดองเก็บไว้รับประทานตลอดฤดูหนาวอันหนาวเย็นจนได้รับการขึ้นทะเบียนมรดกวัฒนธรรมที่จับต้องไม่ได้ของยูเนสโก", "hint": "อาหารหมักดองประจำชาติที่ทำจากผักกาดขาวและพริกแดง", "explain": "วิถีการทำกิมจิ (กิมจัง) และชุดประจำชาติฮันบกสะท้อนการปรับตัวกับภูมิอากาศหนาวเย็นและความผูกพันของชุมชนชาวเกาหลี"}, {"id": "kr_s8", "target": "kr", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "🕊️", "title": "สงครามปี ค.ศ. 1950–1953 (สงครามตัวแทนยุคสงครามเย็น)", "clue": "สงครามกลางคาบสมุทรที่มีสหรัฐฯ/สหประชาชาติหนุนฝ่ายใต้ และจีน/โซเวียตหนุนฝ่ายเหนือ จบลงด้วย 'ข้อตกลงหยุดยิง' ไม่ใช่สนธิสัญญาสันติภาพ", "hint": "ทหารไทยเคยเข้าร่วมรบในนามกองกำลังสหประชาชาติในสงครามนี้ด้วย", "explain": "สงครามเกาหลี ค.ศ. 1950–1953 ทำให้คาบสมุทรเกาหลีแยกขาดออกเป็นสองประเทศที่มีระบบการเมืองและเศรษฐกิจต่างกันสุดขั้ว"}, {"id": "kr_h1", "target": "kr", "tier": "sch", "topic": "เศรษฐกิจ", "icon": "🌉", "title": "ปาฏิหาริย์แห่งแม่น้ำฮัน (Miracle on the Han River)", "clue": "พลิกฟื้นประเทศที่ยากจนและพังพินาศหลังสงครามปี 1953 ให้ก้าวเป็นประเทศพัฒนาแล้วรายได้สูงภายในเวลาเพียง 1 ชั่วอายุคน", "hint": "แม่น้ำฮันไหลผ่านใจกลางกรุงโซล", "explain": "เกาหลีใต้ลงทุนหนักด้านการศึกษา อุตสาหกรรมส่งออก และเทคโนโลยี จนสร้าง 'ปาฏิหาริย์แม่น้ำฮัน' ก้าวจากประเทศผู้รับความช่วยเหลือเป็นผู้ให้"}, {"id": "kr_h2", "target": "kr", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "🖨️", "title": "คัมภีร์จิกจี (Jikji) — แท่นพิมพ์ตัวเรียงโลหะ", "clue": "หนังสือพิมพ์ด้วยตัวเรียงโลหะเคลื่อนที่ได้ซึ่งเก่าแก่ที่สุดในโลกที่ยังหลงเหลืออยู่ พิมพ์ขึ้นในสมัยโครยอ ค.ศ. 1377 ก่อนกูเทนเบิร์กในยุโรป", "hint": "ได้รับการขึ้นทะเบียนเป็นความทรงจำแห่งโลกโดยยูเนสโก", "explain": "สมัยราชวงศ์โครยอของเกาหลีคิดค้นการพิมพ์ด้วยตัวเรียงโลหะตั้งแต่ ค.ศ. 1377 สะท้อนความก้าวหน้าทางเทคโนโลยีการพิมพ์ของเอเชียตะวันออก"}, {"id": "kr_h3", "target": "kr", "tier": "sch", "topic": "สังคม", "icon": "⚖️", "title": "สองระบบสุดขั้วบนคาบสมุทรเดียวกัน", "clue": "ฝ่ายเหนือปกครองแบบสังคมนิยมอำนาจเบ็ดเสร็จเน้นพึ่งพาตนเอง (จูเช) ส่วนฝ่ายใต้เป็นประชาธิปไตยและทุนนิยมเปิดเสรี", "hint": "ภาพถ่ายดาวเทียมตอนกลางคืนจะเห็นแสงไฟสว่างไสวทางใต้แต่มืดสนิททางเหนือ", "explain": "ความต่างของอุดมการณ์หลังสงครามเย็นทำให้เกาหลีเหนือและเกาหลีใต้มีระดับการพัฒนาเศรษฐกิจและสิทธิเสรีภาพแตกต่างกันอย่างชัดเจน"}, {"id": "kr_h4", "target": "kr", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "⛓️", "title": "ยุคตกเป็นอาณานิคมของญี่ปุ่น ค.ศ. 1910–1945", "clue": "ถูกผนวกเป็นส่วนหนึ่งของจักรวรรดิญี่ปุ่น มีการบังคับใช้ภาษาและนามสกุลญี่ปุ่น ก่อให้เกิดขบวนการเรียกร้องเอกราช 1 มีนาคม", "hint": "ได้รับอิสรภาพคืนเมื่อญี่ปุ่นแพ้สงครามโลกครั้งที่ 2 ในปี ค.ศ. 1945", "explain": "ประวัติศาสตร์ยุคอาณานิคม ค.ศ. 1910–1945 เป็นบาดแผลสำคัญที่ยังคงส่งผลต่อความสัมพันธ์ระหว่างเกาหลีกับญี่ปุ่นจนถึงปัจจุบัน"}, {"id": "kr_h5", "target": "kr", "tier": "sch", "topic": "สังคม", "icon": "📚", "title": "การแข่งขันทางการศึกษาสูงและวิกฤตอัตราการเกิด", "clue": "ค่านิยมขงจื๊อให้ความสำคัญกับการสอบเข้ามหาวิทยาลัยชั้นนำอย่างเข้มข้น ปัจจุบันเผชิญอัตราการเจริญพันธุ์ต่ำที่สุดในโลก", "hint": "วันสอบเข้ามหาวิทยาลัย (ซูนึง) ถึงขั้นงดเสียงเครื่องบินช่วงสอบฟังภาษาอังกฤษ", "explain": "การแข่งขันสูงและค่าครองชีพในเกาหลีใต้ผลักดันคุณภาพแรงงานให้สูง แต่กลายเป็นความท้าทายรุนแรงด้านอัตราการเกิดต่ำที่สุดในโลก"}, {"id": "kr_h6", "target": "kr", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "🏛️", "title": "ราชวงศ์โชซอนและอุดมการณ์ขงจื๊อใหม่", "clue": "ปกครองยาวนานกว่า 500 ปี (ค.ศ. 1392–1897) ยึดหลักขงจื๊อใหม่เป็นแกนบริหาร สร้างพระราชวังเคียงบกกุงเป็นศูนย์กลาง", "hint": "เป็นราชวงศ์สุดท้ายของคาบสมุทรนี้ก่อนเข้าสู่ยุคจักรวรรดิและอาณานิคม", "explain": "ราชวงศ์โชซอนวางรากฐานวัฒนธรรม ภาษา ระเบียบสังคม และสถาปัตยกรรมที่ยังคงเป็นเอกลักษณ์ของเกาหลีจนปัจจุบัน"}, {"id": "kr_h7", "target": "kr", "tier": "sch", "topic": "ภูมิศาสตร์", "icon": "🌉", "title": "บทบาท 'สะพานส่งผ่านอารยธรรม'", "clue": "ในสมัยโบราณทำหน้าที่รับพระพุทธศาสนา อักษรจีน และงานฝีมือจากแผ่นดินใหญ่ แล้วถ่ายทอดต่อข้ามช่องแคบไปยังหมู่เกาะญี่ปุ่น", "hint": "อาณาจักรแพ็กเจมีบทบาทสำคัญในการส่งพระภิกษุและช่างฝีมือไปญี่ปุ่น", "explain": "ทำเลที่ตั้งของคาบสมุทรเกาหลีทำให้เป็นตัวกลางแลกเปลี่ยนอารยธรรมสำคัญระหว่างจีนกับญี่ปุ่นในยุคโบราณ"}, {"id": "kr_h8", "target": "kr", "tier": "sch", "topic": "เศรษฐกิจ", "icon": "🚢", "title": "ยักษ์ใหญ่อุตสาหกรรมต่อเรือและพลังงานสะอาด", "clue": "แม้ขาดแคลนทรัพยากรธรรมชาติในแผ่นดิน แต่สร้างอู่ต่อเรือพาณิชย์–เรือขนส่งก๊าซ LNG และแบตเตอรี่ EV ชั้นนำของโลก", "hint": "เมืองท่าปูซานและอุลซานเป็นศูนย์กลางอุตสาหกรรมต่อเรือและรถยนต์ขนาดใหญ่", "explain": "เกาหลีใต้ใช้ความเชี่ยวชาญด้านวิศวกรรมและโครงสร้างท่าเรือพาณิชย์ก้าวขึ้นเป็นผู้นำโลกด้านการต่อเรือและแบตเตอรี่รถไฟฟ้า"}, {"id": "mn_s1", "target": "mn", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "🏇", "title": "เจงกิสข่าน ผู้รวมชนเผ่าทุ่งหญ้า", "clue": "เดิมชื่อ 'เตมูจิน' รวบรวมชนเผ่าเร่ร่อนแล้วสร้างกองทัพม้าอันเกรียงไกร ก่อตั้งจักรวรรดิบนผืนแผ่นดินที่กว้างใหญ่ที่สุดในประวัติศาสตร์โลก", "hint": "ได้รับตำแหน่ง 'เจงกิสข่าน' (ผู้ปกครองแห่งสากลโลก) ในปี ค.ศ. 1206", "explain": "เจงกิสข่านแห่งมองโกเลียสร้างจักรวรรดิมองโกลที่แผ่ขยายจากเอเชียตะวันออกไปจนถึงยุโรปตะวันออก"}, {"id": "mn_s2", "target": "mn", "tier": "std", "topic": "ภูมิศาสตร์", "icon": "🏜️", "title": "ทุ่งหญ้าสเตปป์และทะเลทรายโกบี", "clue": "ประเทศไม่มีทางออกทะเลที่ตั้งอยู่ระหว่างรัสเซียกับจีน พื้นที่ส่วนใหญ่เป็นที่ราบสูง ทุ่งหญ้าเลี้ยงสัตว์ และทะเลทรายหนาวทางตอนใต้", "hint": "เมืองหลวงคืออูลานบาตอร์ ซึ่งเป็นหนึ่งในเมืองหลวงที่หนาวที่สุดในโลก", "explain": "มองโกเลียมีภูมิอากาศแบบภาคพื้นทวีปแห้งแล้งและหนาวจัด มีทุ่งหญ้าสเตปป์กว้างใหญ่และทะเลทรายโกบี"}, {"id": "mn_s3", "target": "mn", "tier": "std", "topic": "วัฒนธรรม", "icon": "⛺", "title": "กระโจมเกอร์ (Ger) ของชาวเร่ร่อน", "clue": "บ้านทรงกลมโครงไม้หุ้มผ้าสักหลาดกันลมหนาว สามารถถอดประกอบและขนย้ายตามแหล่งหญ้าและน้ำของฝูงสัตว์ได้ในไม่กี่ชั่วโมง", "hint": "ออกแบบทรงกลมเพื่อต้านแรงลมแรงบนทุ่งหญ้าเปิดโล่ง", "explain": "กระโจมเกอร์ (หรือเยิร์ต) คือภูมิปัญญาที่อยู่อาศัยอันเป็นเอกลักษณ์ของชาวมองโกเลียที่สอดคล้องกับวิถีปศุสัตว์เร่ร่อน"}, {"id": "mn_s4", "target": "mn", "tier": "std", "topic": "วัฒนธรรม", "icon": "🏹", "title": "เทศกาลนาดัม (Naadam) 3 กีฬาลูกผู้ชาย", "clue": "เทศกาลประจำชาติเดือนกรกฎาคมที่จัดแข่งขัน 3 กีฬาโบราณ ได้แก่ มวยปล้ำ ยิงธนู และแข่งม้าระยะไกล", "hint": "สะท้อนทักษะการดำรงชีวิตและนักรบบนหลังม้าตั้งแต่สมัยจักรวรรดิโบราณ", "explain": "เทศกาลนาดัมของมองโกเลียได้รับการขึ้นทะเบียนมรดกวัฒนธรรมของยูเนสโก สืบทอดประเพณีมวยปล้ำ ยิงธนู และแข่งม้า"}, {"id": "mn_s5", "target": "mn", "tier": "std", "topic": "เศรษฐกิจ", "icon": "🐐", "title": "ปศุสัตว์เร่ร่อนและขนแพะแคชเมียร์", "clue": "เศรษฐกิจดั้งเดิมอาศัยการเลี้ยง 'สัตว์ 5 ชนิด' (ม้า วัว แกะ แพะ อูฐ) และเป็นผู้ส่งออกขนแพะแคชเมียร์คุณภาพสูงรายใหญ่ของโลก", "hint": "จำนวนปศุสัตว์ในประเทศมีมากกว่าจำนวนประชากรมนุษย์หลายสิบเท่า", "explain": "มองโกเลียพึ่งพาการปศุสัตว์เป็นวิถีชีวิตหลักและส่งออกขนแคชเมียร์ชั้นดีไปยังตลาดแฟชั่นทั่วโลก"}, {"id": "mn_s6", "target": "mn", "tier": "std", "topic": "ประวัติศาสตร์", "icon": "👑", "title": "กุบไลข่านกับราชวงศ์หยวน", "clue": "พระนัดดาของเจงกิสข่านที่พิชิตแผ่นดินจีนได้สำเร็จ สถาปนาราชวงศ์หยวน และต้อนรับนักเดินทางชาวเวนิสชื่อ 'มาร์โค โปโล'", "hint": "เป็นการปกครองจีนครั้งแรกโดยราชวงศ์ต่างชาติที่มาจากทุ่งหญ้าทางเหนือ", "explain": "กุบไลข่านแห่งมองโกลสถาปนาราชวงศ์หยวนในจีนและเปิดรับพ่อค้า–นักเดินทางต่างชาติอย่างมาร์โค โปโล"}, {"id": "mn_s7", "target": "mn", "tier": "std", "topic": "เศรษฐกิจ", "icon": "⛏️", "title": "ขุมทรัพย์เหมืองทองแดงและถ่านหิน", "clue": "เศรษฐกิจยุคใหม่เติบโตจากอุตสาหกรรมเหมืองแร่ขนาดใหญ่กลางทะเลทรายโกบี ส่งออกทองแดง ถ่านหิน และทองคำให้จีนเป็นหลัก", "hint": "เหมืองโอยูโทลกอย (Oyu Tolgoi) เป็นหนึ่งในเหมืองทองแดง–ทองคำที่ใหญ่ที่สุดในโลก", "explain": "ปัจจุบันรายได้หลักของมองโกเลียมาจากภาคเหมืองแร่ (ทองแดง ถ่านหิน ทองคำ) ควบคู่กับภาคปศุสัตว์"}, {"id": "mn_s8", "target": "mn", "tier": "std", "topic": "วัฒนธรรม", "icon": "☸️", "title": "พระพุทธศาสนานิกายวัชรยานแบบทิเบต", "clue": "ศาสนาหลักของประชากรบนทุ่งหญ้าสเตปป์ มีวัดกันดานในเมืองหลวงเป็นศูนย์กลาง และเคยถูกจำกัดในยุคคอมมิวนิสต์ก่อนฟื้นฟูใหม่", "hint": "ได้รับอิทธิพลจากทิเบตตั้งแต่สมัยกุบไลข่านและรุ่งเรืองในศตวรรษที่ 16", "explain": "ชาวมองโกเลียส่วนใหญ่นับถือพระพุทธศาสนานิกายวัชรยาน (แบบทิเบต) ผสมผสานกับความเชื่อดั้งเดิมเรื่องเทพเจ้าแห่งท้องฟ้า (เทงกริ)"}, {"id": "mn_h1", "target": "mn", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "🛤️", "title": "สันติภาพมองโกล (Pax Mongolica)", "clue": "เมื่อจักรวรรดิครอบคลุมเส้นทางสายไหมเกือบตลอดสาย การค้า การทูต และระบบสถานีส่งสารม้าเร็ว (Yam) จึงปลอดภัยและเชื่อมโลกตะวันออก–ตะวันตก", "hint": "ทำให้ความรู้จากจีน (เช่น ดินปืน แท่นพิมพ์) แพร่ไปสู่ยุโรปได้เร็วขึ้น", "explain": "Pax Mongolica ภายใต้การปกครองของจักรวรรดิมองโกลสร้างความปลอดภัยตลอดเส้นทางสายไหมและกระตุ้นการแลกเปลี่ยนวัฒนธรรมข้ามทวีป"}, {"id": "mn_h2", "target": "mn", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "📮", "title": "ระบบไปรษณีย์ม้าเร็ว 'ยัม' (Yam)", "clue": "เครือข่ายสถานีเปลี่ยนม้าและส่งสารทุกๆ 30–40 กิโลเมตรทั่วจักรวรรดิ พร้อมป้ายอาญาสิทธิ์ (Paiza) เพื่อคุ้มครองทูตและพ่อค้า", "hint": "เป็นระบบสื่อสารระยะไกลที่เร็วที่สุดแห่งหนึ่งในยุคกลาง", "explain": "ระบบสถานีม้าเร็ว 'ยัม' ของจักรวรรดิมองโกลช่วยให้การส่งข่าวสารและการบริหารจักรวรรดิอันกว้างใหญ่เป็นไปอย่างมีประสิทธิภาพ"}, {"id": "mn_h3", "target": "mn", "tier": "sch", "topic": "ภูมิศาสตร์", "icon": "❄️", "title": "ภัยหนาวจัด 'ซุด' (Dzud) บนทุ่งหญ้า", "clue": "ปรากฏการณ์ฤดูร้อนแล้งจัดตามด้วยฤดูหนาวที่มีหิมะและน้ำแข็งหนาทึบจนฝูงปศุสัตว์คุ้ยหาหญ้าไม่ได้ ส่งผลกระทบหนักต่อเศรษฐกิจเร่ร่อน", "hint": "เป็นภัยธรรมชาติเฉพาะถิ่นที่รุนแรงขึ้นจากภาวะโลกร้อน", "explain": "ภัยหนาว 'ซุด' ในมองโกเลียทำให้ปศุสัตว์ล้มตายจำนวนมากและผลักดันให้ชาวเร่ร่อนบางส่วนต้องอพยพเข้าสู่ชานเมืองอูลานบาตอร์"}, {"id": "mn_h4", "target": "mn", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "🗳️", "title": "การปฏิวัติประชาธิปไตย ค.ศ. 1990", "clue": "หลังอยู่ใต้อิทธิพลคอมมิวนิสต์ของสหภาพโซเวียตนานเกือบ 70 ปี ได้เกิดการชุมนุมอย่างสันติจนเปลี่ยนสู่ระบอบประชาธิปไตยและเศรษฐกิจตลาดเสรี", "hint": "ปัจจุบันเป็นประเทศประชาธิปไตยที่มีการเลือกตั้งท่ามกลางสองมหาอำนาจเพื่อนบ้าน", "explain": "ปี ค.ศ. 1990 มองโกเลียปฏิวัติประชาธิปไตยอย่างสันติ ยกเลิกระบอบพรรคเดียว และเปิดระบบเศรษฐกิจแบบตลาดเสรี"}, {"id": "mn_h5", "target": "mn", "tier": "sch", "topic": "ภูมิศาสตร์", "icon": "🧭", "title": "ประเทศกันชนระหว่างสองมหาอำนาจ", "clue": "ไม่มีทางออกทะเลและมีพรมแดนติดเพียง 2 ประเทศยักษ์ใหญ่ จึงใช้นโยบาย 'เพื่อนบ้านที่สาม' (Third Neighbor) เพื่อเชื่อมสัมพันธ์กับชาติอื่น", "hint": "ถูกขนาบด้านเหนือด้วยรัสเซียและด้านใต้ด้วยจีน", "explain": "มองโกเลียมีทำเลเป็นรัฐกันชนระหว่างรัสเซียกับจีน จึงต้องดำเนินนโยบายการทูตสมดุลและขยายความร่วมมือกับญี่ปุ่น สหรัฐฯ และเกาหลีใต้"}, {"id": "mn_h6", "target": "mn", "tier": "sch", "topic": "สังคม", "icon": "👥", "title": "ความหนาแน่นประชากรต่ำที่สุดในโลก", "clue": "มีพื้นที่กว้างใหญ่กว่าประเทศไทยราว 3 เท่า แต่มีประชากรเพียงประมาณ 3.5 ล้านคน โดยเกือบครึ่งอาศัยรวมกันในเมืองหลวง", "hint": "นอกเขตเมืองหลวงเป็นทุ่งหญ้าและทะเลทรายอันกว้างไกลสุดลูกหูลูกตา", "explain": "มองโกเลียเป็นประเทศเอกราชที่มีความหนาแน่นประชากรเบาบางที่สุดในโลก เนื่องจากสภาพภูมิอากาศหนาวและแห้งแล้ง"}, {"id": "mn_h7", "target": "mn", "tier": "sch", "topic": "ประวัติศาสตร์", "icon": "⚖️", "title": "กฎหมายยัสซา (Yassa) และเสรีภาพทางศาสนา", "clue": "ประมวลกฎหมายยุคเจงกิสข่านที่เน้นวินัยเด็ดขาด ห้ามลักขโมย ลงโทษการทรยศ แต่ให้เสรีภาพประชาชนนับถือศาสนาได้อย่างอิสระ", "hint": "การเปิดกว้างทางศาสนาช่วยลดการต่อต้านในดินแดนที่พิชิตได้", "explain": "จักรวรรดิมองโกลใช้กฎหมายยัสซาและนโยบายเสรีภาพทางศาสนาเพื่อบริหารผู้คนต่างเชื้อชาติต่างความเชื่อในอาณาเขตกว้างใหญ่"}, {"id": "mn_h8", "target": "mn", "tier": "sch", "topic": "วัฒนธรรม", "icon": "🎻", "title": "ซอหัวม้า (Morin Khuur) และการขับร้องเสียงประสาน", "clue": "เครื่องดนตรีสายแกะสลักหัวม้าและศิลปะการร้องเพลงในลำคอ (Throat Singing) ที่เลียนแบบเสียงลมและสายน้ำแห่งทุ่งหญ้า", "hint": "สะท้อนความผูกพันลึกซึ้งระหว่างมนุษย์ ม้า และธรรมชาติของทุ่งหญ้าสเตปป์", "explain": "ซอหัวม้าโมรินคูร์และการร้องเพลงในลำคอคูมี (Khoomei) เป็นมรดกวัฒนธรรมดนตรีอันลือชื่อของมองโกเลีย"}, {"id": "tr_01", "target": "trap", "tier": "std", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "🧱", "title": "เจงกิสข่านผู้สร้างกำแพงเมืองจีน", "clue": "เจงกิสข่านทรงสั่งสร้างกำแพงเมืองจีนขึ้นในสมัยราชวงศ์จิ๋น เพื่อป้องกันการรุกรานของกองเรือรบจากเกาะญี่ปุ่น", "hint": "เช็กชื่อคนกับยุคสมัยดีๆ! ใครสร้างกำแพงเมืองจีน และสร้างเพื่อกันใคร?", "explain": "ไพ่ลวง! ผู้เชื่อมสร้างกำแพงเมืองจีนคือ 'จิ๋นซีฮ่องเต้' (ราชวงศ์จิ๋น) เพื่อป้องกันชนเผ่าเร่ร่อนทางเหนือ ไม่ใช่เจงกิสข่าน"}, {"id": "tr_02", "target": "trap", "tier": "std", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "⚓", "title": "ท่าเรือน้ำลึกทะเลแปซิฟิกของมองโกเลีย", "clue": "มองโกเลียเป็นประเทศหมู่เกาะริมมหาสมุทรแปซิฟิก มีรายได้หลักจากการต่อเรือสำราญและจับปลาทูน่าในทะเลลึก", "hint": "มองโกเลียติดทะเลหรือเป็นประเทศไม่มีทางออกทะเล?", "explain": "ไพ่ลวง! มองโกเลียเป็นประเทศ 'ไม่มีทางออกทะเล (Landlocked)' อยู่ระหว่างรัสเซียกับจีน ไม่ใช่ประเทศหมู่เกาะ"}, {"id": "tr_03", "target": "trap", "tier": "std", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "🔤", "title": "อักษรฮันกึลประดิษฐ์โดยจักรพรรดิญี่ปุ่น", "clue": "อักษรฮันกึลถูกคิดค้นขึ้นในสมัยการปฏิรูปเมจิของญี่ปุ่น เพื่อใช้แทนอักษรภาษาอังกฤษในการค้าขายกับสหรัฐอเมริกา", "hint": "อักษรฮันกึล (Hangul) เป็นอักษรประจำชาติของประเทศใดและใครสร้าง?", "explain": "ไพ่ลวง! อักษรฮันกึลเป็นอักษรของ 'เกาหลี' ประดิษฐ์โดยพระเจ้าเซจงมหาราชสมัยราชวงศ์โชซอน ไม่ใช่ญี่ปุ่น"}, {"id": "tr_04", "target": "trap", "tier": "std", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "🌋", "title": "ภูเขาไฟฟูจิในประเทศเกาหลีเหนือ", "clue": "ภูเขาไฟฟูจิเป็นยอดเขาที่สูงที่สุดในทะเลทรายโกบีของเกาหลีเหนือ และเป็นจุดกำเนิดของแม่น้ำฮวงโห", "hint": "จับยำรวมกัน 3 ประเทศเลย! ภูเขาไฟฟูจิอยู่ที่ไหนกันแน่?", "explain": "ไพ่ลวง! ภูเขาไฟฟูจิอยู่ใน 'ญี่ปุ่น' (เกาะฮอนชู) ส่วนทะเลทรายโกบีอยู่ระหว่างจีน–มองโกเลีย และแม่น้ำฮวงโหอยู่ในจีน"}, {"id": "tr_05", "target": "trap", "tier": "std", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "⚔️", "title": "ระบบโชกุนและซามูไรในราชวงศ์ถัง", "clue": "จีนในสมัยราชวงศ์ถังปกครองด้วยระบบโชกุนและนักรบซามูไร พร้อมสั่งปิดประเทศห้ามติดต่อกับเส้นทางสายไหมกว่า 200 ปี", "hint": "โชกุน ซามูไร และการปิดประเทศ 200 ปี เป็นประวัติศาสตร์ของชาติใด?", "explain": "ไพ่ลวง! โชกุน ซามูไร และการปิดประเทศสมัยเอโดะเป็นประวัติศาสตร์ของ 'ญี่ปุ่น' ส่วนราชวงศ์ถังของจีนเปิดกว้างทางการค้ามาก"}, {"id": "tr_06", "target": "trap", "tier": "std", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "⛺", "title": "กระโจมเกอร์ริมชายหาดโตเกียว", "clue": "กระโจมผ้าสักหลาด 'เกอร์ (Ger)' คือบ้านพื้นเมืองของชาวประมงญี่ปุ่น ใช้ป้องกันคลื่นสึนามิบนเกาะฮอนชู", "hint": "กระโจมเกอร์เป็นภูมิปัญญาของชนเผ่าเร่ร่อนในทุ่งหญ้าประเทศใด?", "explain": "ไพ่ลวง! กระโจมเกอร์ (Ger) เป็นที่อยู่อาศัยแบบถอดประกอบได้ของชาวเร่ร่อนใน 'มองโกเลีย' ไม่ใช่ของญี่ปุ่น"}, {"id": "tr_07", "target": "trap", "tier": "std", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "🏭", "title": "เหมา เจ๋อตุง ริเริ่มนโยบายเปิดทุนนิยมเสรี", "clue": "เหมา เจ๋อตุง เป็นผู้นำจีนที่ประกาศตั้งเขตเศรษฐกิจพิเศษเซินเจิ้นในปี ค.ศ. 1978 เพื่อรับระบบทุนนิยมและบริษัทข้ามชาติ", "hint": "เช็กชื่อผู้นำจีนปี ค.ศ. 1978 ให้ดี — เหมา เจ๋อตุง หรือ เติ้ง เสี่ยวผิง?", "explain": "ไพ่ลวง! ผู้นำที่ริเริ่มปฏิรูปเศรษฐกิจและตั้งเขตเศรษฐกิจพิเศษเซินเจิ้นในปี 1978 คือ 'เติ้ง เสี่ยวผิง' (เหมา เจ๋อตุง ถึงแก่อสัญกรรมปี 1976)"}, {"id": "tr_08", "target": "trap", "tier": "std", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "🗺️", "title": "เส้นขนานที่ 38 แบ่งพรมแดนจีนกับญี่ปุ่น", "clue": "เส้นขนานที่ 38 องศาเหนือ คือเส้นแบ่งเขตแดนทางบกระหว่างจีนกับญี่ปุ่นที่เกิดขึ้นหลังสงครามฝิ่น ค.ศ. 1842", "hint": "จีนกับญี่ปุ่นมีพรมแดนทางบกติดกันหรือไม่? และเส้นขนานที่ 38 แบ่งประเทศใด?", "explain": "ไพ่ลวง! เส้นขนานที่ 38 แบ่ง 'เกาหลีเหนือกับเกาหลีใต้' ส่วนญี่ปุ่นเป็นประเทศเกาะไม่มีพรมแดนทางบกติดจีน"}, {"id": "tr_09", "target": "trap", "tier": "sch", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "⚙️", "title": "การปฏิรูปเมจิปิดประเทศห้ามเรียนตะวันตก", "clue": "การปฏิรูปเมจิ ค.ศ. 1868 ของญี่ปุ่นมีจุดประสงค์เพื่อสั่งปิดประเทศ ห้ามนำเข้าวิทยาการตะวันตก และฟื้นฟูอำนาจโชกุน", "hint": "ตรงกันข้ามเลย! การปฏิรูปเมจิ 'เปิดรับ' หรือ 'ปิดกั้น' วิทยาการตะวันตก?", "explain": "ไพ่ลวง! การปฏิรูปเมจิเป็นการ 'ยกเลิก' ระบบโชกุนและเปิดรับวิทยาการตะวันตกอย่างเต็มที่เพื่อพัฒนาญี่ปุ่นให้ทันสมัย"}, {"id": "tr_10", "target": "trap", "tier": "sch", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "🌉", "title": "ปาฏิหาริย์แม่น้ำฮันเกิดในเกาหลีเหนือ", "clue": "เกาหลีเหนือสร้าง 'ปาฏิหาริย์แม่น้ำฮัน' ด้วยกลุ่มแชโบลอย่าง Samsung และ Hyundai จนกลายเป็นประเทศทุนนิยมส่งออกชิปอันดับต้นๆ", "hint": "แม่น้ำฮันไหลผ่านกรุงโซล และ Samsung–Hyundai อยู่ในเกาหลีฝั่งไหน?", "explain": "ไพ่ลวง! ปาฏิหาริย์แม่น้ำฮันและกลุ่มแชโบล (Samsung, Hyundai) เป็นความสำเร็จทางเศรษฐกิจของ 'เกาหลีใต้' ไม่ใช่เกาหลีเหนือ"}, {"id": "tr_11", "target": "trap", "tier": "sch", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "⛵", "title": "เจิ้งเหอค้นพบทวีปอเมริกา ค.ศ. 1492", "clue": "แม่ทัพเรือเจิ้งเหอสมัยราชวงศ์ชิงเดินเรือข้ามมหาสมุทรแอตแลนติกไปค้นพบทวีปอเมริกาและก่อตั้งอาณานิคมจีนที่นั่น", "hint": "เจิ้งเหออยู่ราชวงศ์ไหน และเดินเรือไปแถบมหาสมุทรอินเดียหรืออเมริกา?", "explain": "ไพ่ลวง! เจิ้งเหออยู่สมัย 'ราชวงศ์หมิง' เดินเรือในมหาสมุทรอินเดียถึงแอฟริกาตะวันออก ไม่ได้ค้นพบอเมริกา (ผู้ไปอเมริกาปี 1492 คือโคลัมบัส)"}, {"id": "tr_12", "target": "trap", "tier": "sch", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "🏜️", "title": "ภูมิอากาศแบบป่าฝนเขตร้อนในมองโกเลีย", "clue": "มองโกเลียมีภูมิอากาศแบบป่าฝนเขตร้อน ฝนตกชุกตลอดปี จึงปลูกยางพารา ปาล์มน้ำมัน และข้าวเจ้าส่งออกเป็นอันดับ 1 ของเอเชีย", "hint": "มองโกเลียอยู่ละติจูดสูงใกล้ไซบีเรีย อากาศร้อนชื้นหรือหนาวแห้ง?", "explain": "ไพ่ลวง! มองโกเลียมีภูมิอากาศหนาวจัดและแห้งแล้งแบบภาคพื้นทวีป (ทุ่งหญ้าสเตปป์–ทะเลทรายโกบี) ไม่สามารถปลูกพืชเขตร้อนได้"}, {"id": "tr_13", "target": "trap", "tier": "sch", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "⛩️", "title": "ศาสนาชินโตถือกำเนิดในลุ่มน้ำฮวงโห", "clue": "ศาสนาชินโตและลัทธิเต๋าถือกำเนิดในเกาหลีสมัยราชวงศ์โชซอน โดยพระเจ้าเซจงมหาราชทรงบังคับให้เป็นศาสนาประจำชาติจีน", "hint": "ชินโตเป็นความเชื่อดั้งเดิมของใคร และลัทธิเต๋าเกิดที่ไหน?", "explain": "ไพ่ลวง! ศาสนาชินโตเป็นความเชื่อดั้งเดิมของ 'ญี่ปุ่น' ส่วนลัทธิเต๋าถือกำเนิดใน 'จีน' ไม่ใช่เกาหลีสมัยโชซอน"}, {"id": "tr_14", "target": "trap", "tier": "sch", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "🕊️", "title": "สงครามเกาหลีจบลงด้วยการรวมประเทศปี 1953", "clue": "สงครามเกาหลีสิ้นสุดในปี ค.ศ. 1953 ด้วยสนธิสัญญาสันติภาพถาวรที่รวมเกาหลีเหนือและเกาหลีใต้กลับเป็นประเทศเดียวกันสำเร็จ", "hint": "ปัจจุบันคาบสมุทรเกาหลีรวมเป็นประเทศเดียวกันหรือยังแยกเป็น 2 ประเทศ?", "explain": "ไพ่ลวง! สงครามเกาหลีจบลงด้วย 'ข้อตกลงหยุดยิง' เท่านั้น และยังคงแยกเป็นเกาหลีเหนือ–เกาหลีใต้มาจนถึงปัจจุบัน"}, {"id": "tr_15", "target": "trap", "tier": "sch", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "💎", "title": "ญี่ปุ่นอุดมด้วยบ่อน้ำมันและแร่เหล็กมากที่สุดในเอเชีย", "clue": "ญี่ปุ่นเติบโตเป็นมหาอำนาจอุตสาหกรรมได้เพราะมีแหล่งน้ำมันดิบและเหมืองแร่เหล็กอุดมสมบูรณ์ที่สุดในทวีปเอเชีย จึงไม่ต้องนำเข้าวัตถุดิบ", "hint": "ญี่ปุ่นมีทรัพยากรแร่ธาตุ–น้ำมันเยอะ หรือต้องนำเข้าวัตถุดิบมาแปรรูป?", "explain": "ไพ่ลวง! ญี่ปุ่นขาดแคลนแร่ธาตุและน้ำมันในประเทศอย่างมาก จึงต้องนำเข้าวัตถุดิบแล้วใช้เทคโนโลยีขั้นสูงแปรรูปส่งออก"}, {"id": "tr_16", "target": "trap", "tier": "sch", "topic": "ไพ่ลวง? (เช็กให้ดี!)", "icon": "🏛️", "title": "กุบไลข่านปฏิวัติล้มล้างราชวงศ์ชิง ค.ศ. 1911", "clue": "กุบไลข่านเป็นผู้นำพรรคก๊กมินตั๋งที่ปฏิวัติล้มล้างราชวงศ์ชิงในปี ค.ศ. 1911 และสถาปนาสาธารณรัฐมองโกเลียในญี่ปุ่น", "hint": "กุบไลข่านอยู่คริสต์ศตวรรษที่ 13 (ราชวงศ์หยวน) ส่วนปี 1911 คือใคร?", "explain": "ไพ่ลวง! กุบไลข่านคือผู้สถาปนา 'ราชวงศ์หยวน' ในศตวรรษที่ 13 ส่วนผู้นำปฏิวัติล้มราชวงศ์ชิง ค.ศ. 1911 คือ 'ดร.ซุน ยัตเซ็น'"}]};
+const COUNTRIES = [
+  { key: 'cn', flag: '🇨🇳', name: 'จีน', full: 'จีน (China)', color: '#ef4444' },
+  { key: 'jp', flag: '🇯🇵', name: 'ญี่ปุ่น', full: 'ญี่ปุ่น (Japan)', color: '#f472b6' },
+  { key: 'kr', flag: '🇰🇷', name: 'เกาหลี', full: 'เกาหลี (Korea)', color: '#38bdf8' },
+  { key: 'mn', flag: '🇲🇳', name: 'มองโกเลีย', full: 'มองโกเลีย (Mongolia)', color: '#f59e0b' }
+];
+const COUNTRY_MAP = Object.fromEntries(COUNTRIES.map(c => [c.key, c]));
+
+// No-repeat bag across rounds
+const usedCardIds = new Set();
+
+let soundOn = true;
+let audioCtx = null;
+let run = null;
+
+// ---------- Offline Sound Effects (Web Audio API) ----------
+function playSound(kind) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    if (kind === 'flip') {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'triangle'; o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(340, now);
+      o.frequency.exponentialRampToValueAtTime(660, now + 0.08);
+      g.gain.setValueAtTime(0.11, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      o.start(now); o.stop(now + 0.12);
+    } else if (kind === 'ok' || kind === 'trapok') {
+      const freqs = kind === 'trapok' ? [587.33, 880, 1046.5] : [523.25, 783.99];
+      freqs.forEach((f, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sine'; o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now + i * 0.07);
+        g.gain.setValueAtTime(0.14, now + i * 0.07);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.22);
+        o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.24);
+      });
+    } else if (kind === 'no') {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sawtooth'; o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.setValueAtTime(200, now);
+      o.frequency.linearRampToValueAtTime(120, now + 0.22);
+      g.gain.setValueAtTime(0.12, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+      o.start(now); o.stop(now + 0.28);
+    } else if (kind === 'set' || kind === 'win') {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sine'; o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now + i * 0.085);
+        g.gain.setValueAtTime(0.14, now + i * 0.085);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + 0.3);
+        o.start(now + i * 0.085); o.stop(now + i * 0.085 + 0.32);
+      });
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('soundBtn').textContent = soundOn ? '🔊 เสียง' : '🔇 ปิดเสียง';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.style.display = 'none', 2300);
+}
+
+// ---------- Profile & HUB Sync ----------
+function loadProfile() {
+  try {
+    const raw = localStorage.getItem('kruart_student_profile');
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        name: p.name || p.fullname || '',
+        room: p.room || p.classroom || 'ม.2',
+        number: p.number || p.no || ''
+      };
+    }
+  } catch (e) {}
+  return { name: '', room: 'ม.2', number: '' };
+}
+
+function refreshHome() {
+  const p = loadProfile();
+  if (p.name) {
+    document.getElementById('profName').textContent = p.name;
+    document.getElementById('profSub').textContent = `${p.room || 'ม.2'}${p.number ? ' • เลขที่ ' + p.number : ''}`;
+  } else {
+    document.getElementById('profName').textContent = 'นักเรียน (ยังไม่ได้ระบุชื่อ)';
+    document.getElementById('profSub').textContent = 'แตะแก้ไขเพื่อใส่ชื่อ–ห้อง–เลขที่ สำหรับบัตรคะแนน';
+  }
+  const best = Number(localStorage.getItem('m2_u8_east_best_score') || 0);
+  const stars = Number(localStorage.getItem('m2_u8_east_best_stars') || 0);
+  const prac = Number(localStorage.getItem('m2_u8_east_practice_runs') || 0);
+  document.getElementById('homeBest').textContent = best > 0
+    ? (stars > 0 ? `${best.toLocaleString()} (${'★'.repeat(stars)})` : `${best.toLocaleString()}`)
+    : '0';
+  document.getElementById('homePrac').textContent = prac > 0 ? `ฝึกแล้ว ${prac} รอบ` : 'ยังไม่ฝึก';
+}
+
+function openProfileModal() {
+  const p = loadProfile();
+  document.getElementById('inName').value = p.name;
+  document.getElementById('inRoom').value = p.room;
+  document.getElementById('inNo').value = p.number;
+  document.getElementById('profileModal').classList.add('open');
+}
+function closeProfileModal() {
+  document.getElementById('profileModal').classList.remove('open');
+}
+function saveProfile() {
+  const name = document.getElementById('inName').value.trim();
+  const room = document.getElementById('inRoom').value.trim() || 'ม.2';
+  const number = document.getElementById('inNo').value.trim();
+  let existing = {};
+  try { existing = JSON.parse(localStorage.getItem('kruart_student_profile') || '{}'); } catch (e) {}
+  localStorage.setItem('kruart_student_profile', JSON.stringify(Object.assign({}, existing, { name, room, number, grade: existing.grade || 'm2' })));
+  closeProfileModal();
+  refreshHome();
+  showToast('บันทึกข้อมูลนักเรียนแล้ว ✓');
+}
+
+function syncHubProgress(score, stars, acc) {
+  const prevBest = Number(localStorage.getItem('m2_u8_east_best_score') || 0);
+  const prevStars = Number(localStorage.getItem('m2_u8_east_best_stars') || 0);
+  if (score > prevBest) localStorage.setItem('m2_u8_east_best_score', String(score));
+  if (stars > prevStars) localStorage.setItem('m2_u8_east_best_stars', String(stars));
+
+  ['kruart_hub_progress', 'kruart_game_progress'].forEach(k => {
+    try {
+      const obj = JSON.parse(localStorage.getItem(k) || '{}');
+      const cur = obj['m2_u8_east'] || { score: 0, stars: 0 };
+      obj['m2_u8_east'] = {
+        score: Math.max(cur.score || 0, score),
+        stars: Math.max(cur.stars || 0, stars),
+        accuracy: Math.max(cur.accuracy || 0, acc),
+        cleared: true,
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem(k, JSON.stringify(obj));
+    } catch (e) {}
+  });
+}
+
+// ---------- Navigation ----------
+function clearRunTimer() {
+  if (run && run.timerId) {
+    clearInterval(run.timerId);
+    run.timerId = null;
+  }
+}
+
+function showScreen(id) {
+  clearRunTimer();
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'screenHome') refreshHome();
+}
+
+// ---------- Guide ----------
+function openGuide() {
+  renderGuide('cn');
+  showScreen('screenGuide');
+}
+function renderGuide(key) {
+  ['Cn', 'Jp', 'Kr', 'Mn'].forEach(k => document.getElementById('g' + k).classList.remove('active'));
+  document.getElementById('g' + key.charAt(0).toUpperCase() + key.slice(1)).classList.add('active');
+  const d = GAME_DATA.compendium[key];
+  document.getElementById('guideBody').innerHTML = `
+    <div class="comp-card">
+      <div class="comp-title">${d.flag} ${d.name} • เมืองหลวง: ${d.capital}</div>
+      <div class="comp-body"><b>🌍 ภูมิประเทศ:</b> ${d.geo}</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-title">📜 พัฒนาการประวัติศาสตร์</div>
+      <div class="comp-body">${d.hist}</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-title">🏮 สังคมและวัฒนธรรม</div>
+      <div class="comp-body">${d.culture}</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-title">💹 เศรษฐกิจและยุคใหม่</div>
+      <div class="comp-body">${d.econ}</div>
+    </div>
+    <div class="trap-tip">🚨 <b>จุดระวังไพ่ลวง:</b> ${d.trapTip}</div>
+  `;
+}
+
+// ---------- Smart Card Sampler ----------
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function drawCard(target, preferredTier) {
+  // Pool matching target + tier
+  let pool = GAME_DATA.cards.filter(c => c.target === target && c.tier === preferredTier);
+  let fresh = pool.filter(c => !usedCardIds.has(c.id));
+  if (fresh.length === 0) {
+    // Try same target any tier before resetting target's used IDs
+    const altPool = GAME_DATA.cards.filter(c => c.target === target);
+    const altFresh = altPool.filter(c => !usedCardIds.has(c.id));
+    if (altFresh.length > 0) {
+      fresh = altFresh;
+    } else {
+      altPool.forEach(c => usedCardIds.delete(c.id));
+      fresh = pool;
+    }
+  }
+  const picked = fresh[Math.floor(Math.random() * fresh.length)];
+  usedCardIds.add(picked.id);
+  return Object.assign({}, picked);
+}
+
+// ---------- Start Game ----------
+function startGame(mode, scope) {
+  clearRunTimer();
+
+  // Build balanced turn schedule so 4 sets of 3 + traps are always achievable!
+  let schedule = [];
+  if (scope === 'full') {
+    // 3 China, 3 Japan, 3 Korea, 3 Mongolia, 3 Traps = 15 turns
+    schedule = shuffle([
+      'cn', 'cn', 'cn',
+      'jp', 'jp', 'jp',
+      'kr', 'kr', 'kr',
+      'mn', 'mn', 'mn',
+      'trap', 'trap', 'trap'
+    ]);
+  } else if (scope === 'clean') {
+    schedule = shuffle([
+      'cn', 'cn', 'cn',
+      'jp', 'jp', 'jp',
+      'kr', 'kr', 'kr',
+      'mn', 'mn', 'mn'
+    ]);
+  } else if (scope === 'trap') {
+    // 5 Traps + 5 Valid (mixed countries) = 10 turns
+    schedule = shuffle(['trap', 'trap', 'trap', 'trap', 'trap', 'cn', 'jp', 'kr', 'mn', shuffle(['cn', 'jp', 'kr', 'mn'])[0]]);
+  }
+
+  run = {
+    mode,         // 'comp' | 'prac'
+    scope,        // 'full' | 'clean' | 'trap'
+    schedule,
+    turnIdx: 0,
+    score: 0,
+    hearts: 4,
+    combo: 0,
+    maxCombo: 0,
+    sets: { cn: 0, jp: 0, kr: 0, mn: 0 }, // filled slots (0..3)
+    completedSets: [],
+    trapsBusted: 0,
+    trapsTotal: 0,
+    currentCard: null,
+    chosenColor: 'std', // 'std' | 'sch' | 'fate'
+    fateEffect: null,   // null | { type, label }
+    locked: false,
+    timerId: null,
+    timeLeft: 0,
+    timeMax: 18,
+    stats: {
+      cn: { right: 0, total: 0 },
+      jp: { right: 0, total: 0 },
+      kr: { right: 0, total: 0 },
+      mn: { right: 0, total: 0 },
+      trap: { right: 0, total: 0 }
+    },
+    mistakes: []
+  };
+
+  document.getElementById('pedestalGrid').style.display = scope === 'trap' ? 'none' : 'grid';
+  const pill = document.getElementById('hudMode');
+  if (mode === 'prac') {
+    pill.textContent = '🛠️ โหมดฝึกเปิดไพ่';
+    pill.className = 'hud-pill pill-prac';
+    document.getElementById('hudCombo').style.display = 'none';
+  } else {
+    pill.textContent = '🏆 โหมดแข่งขัน';
+    pill.className = 'hud-pill pill-comp';
+    document.getElementById('hudCombo').style.display = 'inline';
+  }
+
+  showScreen('screenPlay');
+  renderPedestals();
+  updateHud();
+  renderMysteryTrio();
+}
+
+function getComboMult() {
+  return Math.min(2.4, 1 + run.combo * 0.2);
+}
+
+function updateHud() {
+  const s = run.stats;
+  const totalRight = s.cn.right + s.jp.right + s.kr.right + s.mn.right + s.trap.right;
+  const totalAsked = s.cn.total + s.jp.total + s.kr.total + s.mn.total + s.trap.total;
+  if (run.mode === 'prac') {
+    document.getElementById('hudHearts').textContent = '♾️ ไม่จำกัด';
+    document.getElementById('hudScore').textContent = `ถูก ${totalRight}/${totalAsked}`;
+  } else {
+    document.getElementById('hudHearts').textContent = '❤️'.repeat(Math.max(0, run.hearts)) + '🖤'.repeat(Math.max(0, 4 - run.hearts));
+    document.getElementById('hudCombo').textContent = `x${getComboMult().toFixed(1)}`;
+    document.getElementById('hudScore').textContent = run.score.toLocaleString();
+  }
+}
+
+function renderPedestals(pulseKey = null) {
+  const grid = document.getElementById('pedestalGrid');
+  grid.innerHTML = COUNTRIES.map(c => {
+    const cnt = run.sets[c.key];
+    const done = cnt >= 3;
+    return `
+      <div class="pedestal ${done ? 'complete' : ''} ${pulseKey === c.key ? 'pulse' : ''}">
+        <div class="ped-flag">${c.flag}</div>
+        <div class="ped-name">${c.name}${done ? ' ✓' : ''}</div>
+        <div class="ped-slots">
+          ${[0, 1, 2].map(i => `<span class="slot-pip ${i < cnt ? 'filled' : ''}"></span>`).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ---------- PHASE 1: Mystery Trio (Choose 1 of 3 Face-Down Cards) ----------
+function renderMysteryTrio() {
+  clearRunTimer();
+  if (run.turnIdx >= run.schedule.length || (run.mode === 'comp' && run.hearts <= 0)) {
+    finishGame();
+    return;
+  }
+  run.locked = false;
+  updateHud();
+
+  const panel = document.getElementById('playPanel');
+  const turnNum = run.turnIdx + 1;
+  const totalTurns = run.schedule.length;
+
+  panel.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:#c7d2fe; font-weight:600; margin-bottom:10px;">
+      <span>🃏 เทิร์นที่ ${turnNum} / ${totalTurns}</span>
+      <span>${run.scope === 'clean' ? 'โหมดจัดหมวด 4 ชาติ' : '⚠️ ระวังไพ่ลวงปะปนในสำรับ'}</span>
+    </div>
+
+    <div class="trio-title">เลือกเปิดไพ่ 1 ใบจากสำรับคว่ำ</div>
+    <div class="trio-sub">วางแผนความเสี่ยง: เก็บชัวร์กับไพ่ฟ้า หรือวัดใจไพ่ทอง–ไพ่ม่วงเพื่อปั่นแต้ม!</div>
+
+    <div class="trio-grid">
+      <button class="deck-card deck-blue" onclick="flipCard('std')">
+        <div style="font-size:0.7rem; opacity:0.85;">STANDARD</div>
+        <div class="deck-pattern">🟦</div>
+        <div>
+          <div class="deck-name">ไพ่มาตรฐาน</div>
+          <div class="deck-meta">เนื้อหาตรงตัว<br>${run.mode === 'comp' ? 'เวลา 18 วิ' : 'ไม่จับเวลา'}</div>
+        </div>
+        <div class="deck-pts">+100 แต้ม</div>
+      </button>
+
+      <button class="deck-card deck-gold" onclick="flipCard('sch')">
+        <div style="font-size:0.7rem; opacity:0.9;">SCHOLAR</div>
+        <div class="deck-pattern">🟨</div>
+        <div>
+          <div class="deck-name">ไพ่ปราชญ์</div>
+          <div class="deck-meta">วิเคราะห์เชิงลึก<br>${run.mode === 'comp' ? 'เวลา 22 วิ' : 'ไม่จับเวลา'}</div>
+        </div>
+        <div class="deck-pts">+180 แต้ม</div>
+      </button>
+
+      <button class="deck-card deck-purple" onclick="flipCard('fate')">
+        <div style="font-size:0.7rem; opacity:0.9;">FATE</div>
+        <div class="deck-pattern">🟪</div>
+        <div>
+          <div class="deck-name">ไพ่โชคชะตา</div>
+          <div class="deck-meta">ลุ้น x2 / ฟื้นใจ<br>หรือดวลไว 12 วิ!</div>
+        </div>
+        <div class="deck-pts">ลุ้นโบนัส ✦</div>
+      </button>
+    </div>
+  `;
+}
+
+// ---------- PHASE 2: Flip & Place Card ----------
+function flipCard(color) {
+  playSound('flip');
+  run.chosenColor = color;
+  const target = run.schedule[run.turnIdx];
+
+  let preferredTier = color === 'std' ? 'std' : (color === 'sch' ? 'sch' : (Math.random() < 0.55 ? 'sch' : 'std'));
+  run.currentCard = drawCard(target, preferredTier);
+
+  // Determine Fate Modifier if Purple was chosen
+  run.fateEffect = null;
+  if (color === 'fate') {
+    const roll = Math.random();
+    if (run.mode === 'comp' && run.hearts < 4 && roll < 0.38) {
+      run.fateEffect = { type: 'heal', label: '💖 พรแห่งโชคชะตา: วาง/จับถูก ฟื้นหัวใจ +1 ดวง (+120 แต้ม)!' };
+    } else if (roll < 0.5) {
+      run.fateEffect = { type: 'double', label: '✨ ไพ่ทองคำโชคชะตา: คะแนนรอบนี้คูณ 2 เท่า!' };
+    } else if (run.mode === 'comp') {
+      run.fateEffect = { type: 'blitz', label: '⚡ ไพ่ท้าดวลสายฟ้า (12 วิ): ตอบทันรับโบนัส +140 แต้ม!' };
+    } else {
+      run.fateEffect = { type: 'double', label: '✨ ไพ่ทองคำโชคชะตา (โหมดฝึกซ้อม)' };
+    }
+  }
+
+  renderRevealedCard();
+}
+
+function renderRevealedCard() {
+  clearRunTimer();
+  const c = run.currentCard;
+  const color = run.chosenColor;
+  const tierMeta = {
+    std: { cls: 'tier-std', bcls: 'cb-std', label: '🟦 ไพ่มาตรฐาน', sec: 18 },
+    sch: { cls: 'tier-sch', bcls: 'cb-sch', label: '🟨 ไพ่ระดับปราชญ์', sec: 22 },
+    fate: { cls: 'tier-fate', bcls: 'cb-fate', label: '🟪 ไพ่โชคชะตา', sec: run.fateEffect?.type === 'blitz' ? 12 : 19 }
+  }[color];
+
+  const panel = document.getElementById('playPanel');
+  const turnNum = run.turnIdx + 1;
+  const totalTurns = run.schedule.length;
+
+  panel.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:#c7d2fe; font-weight:600; margin-bottom:8px;">
+      <span>🃏 เทิร์นที่ ${turnNum} / ${totalTurns}</span>
+      <span>อ่านข้อมูลแล้ววางบนแท่นให้ถูก!</span>
+    </div>
+
+    ${run.mode === 'comp' ? `<div class="timer-wrap"><div class="timer-fill" id="timerFill"></div></div>` : ''}
+
+    <div class="reveal-wrap">
+      <div class="revealed-card ${tierMeta.cls}">
+        <div class="card-top-badges">
+          <span class="c-badge ${tierMeta.bcls}">${tierMeta.label}</span>
+          <span class="c-badge cb-topic">📌 ${c.topic.replace('ไพ่ลวง? (เช็กให้ดี!)', 'เบาะแสปริศนา')}</span>
+        </div>
+
+        ${run.fateEffect ? `<div class="fate-banner">${run.fateEffect.label}</div>` : ''}
+
+        <div class="card-icon-big">${c.icon}</div>
+        <div class="card-title">${c.title}</div>
+        <div class="card-clue">“${c.clue}”</div>
+      </div>
+    </div>
+
+    ${run.mode === 'prac' ? `
+      <div class="hint-row">
+        <button class="hint-btn" id="hintBtn" onclick="showHint()">💡 ดูคำใบ้ก่อนวางไพ่</button>
+        <div class="hint-box" id="hintBox" style="display:none;">💡 คำใบ้: ${c.hint}</div>
+      </div>
+    ` : ''}
+
+    <div id="actionArea">
+      <div class="place-grid">
+        ${COUNTRIES.map(ct => `
+          <button class="place-btn" data-key="${ct.key}" onclick="placeCard('${ct.key}')">
+            <span style="font-size:1.2rem;">${ct.flag}</span>
+            <span>วางแท่น${ct.name}</span>
+          </button>
+        `).join('')}
+      </div>
+      ${run.scope !== 'clean' ? `
+        <button class="trap-btn" data-key="trap" onclick="placeCard('trap')">
+          <span>🗑️ ตีตกไพ่ลวง (ข้อมูลเท็จ / สลับประเทศ)</span>
+        </button>
+      ` : ''}
+    </div>
+
+    <div id="feedbackBox"></div>
+    <button class="btn btn-prac" id="nextBtn" style="display:none; margin-top:12px;" onclick="nextTurn()">เทิร์นถัดไป →</button>
+  `;
+
+  if (run.mode === 'comp') {
+    startTimer(tierMeta.sec);
+  }
+}
+
+function showHint() {
+  document.getElementById('hintBox').style.display = 'block';
+  document.getElementById('hintBtn').style.display = 'none';
+}
+
+function startTimer(sec) {
+  run.timeMax = sec;
+  run.timeLeft = sec;
+  const fill = document.getElementById('timerFill');
+  run.timerId = setInterval(() => {
+    run.timeLeft = Math.max(0, run.timeLeft - 0.1);
+    if (fill) fill.style.width = `${(run.timeLeft / run.timeMax) * 100}%`;
+    if (run.timeLeft <= 0) {
+      clearRunTimer();
+      placeCard(null, true);
+    }
+  }, 100);
+}
+
+// ---------- PHASE 3: Evaluate Placement ----------
+function placeCard(choiceKey, timedOut = false) {
+  if (run.locked) return;
+  run.locked = true;
+  clearRunTimer();
+
+  const c = run.currentCard;
+  const isCorrect = !timedOut && (choiceKey === c.target);
+  const st = run.stats[c.target];
+  st.total++;
+  if (c.target === 'trap') run.trapsTotal++;
+
+  const btns = Array.from(document.querySelectorAll('#actionArea button'));
+  btns.forEach(b => {
+    b.disabled = true;
+    const k = b.getAttribute('data-key');
+    if (k === c.target) b.classList.add('correct');
+    else if (!timedOut && k === choiceKey) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+
+  let rewardStr = '';
+  let extraBanner = '';
+  let pulseKey = null;
+
+  if (isCorrect) {
+    st.right++;
+    if (c.target === 'trap') {
+      run.trapsBusted++;
+    } else if (run.scope !== 'trap') {
+      run.sets[c.target] = Math.min(3, run.sets[c.target] + 1);
+      pulseKey = c.target;
+    }
+
+    if (run.mode === 'comp') {
+      let base = run.chosenColor === 'std' ? 100 : (run.chosenColor === 'sch' ? 180 : 150);
+      if (c.target === 'trap') base = Math.max(base, 200);
+      const speedBonus = Math.round((run.timeLeft / run.timeMax) * 40);
+      let pts = Math.round((base + speedBonus) * getComboMult());
+
+      if (run.fateEffect?.type === 'double') {
+        pts *= 2;
+      } else if (run.fateEffect?.type === 'blitz') {
+        pts += 140;
+      } else if (run.fateEffect?.type === 'heal') {
+        if (run.hearts < 4) {
+          run.hearts++;
+          extraBanner += `<div class="bonus-banner">💖 พรโชคชะตาทำงาน! ฟื้นหัวใจ +1 ดวง</div>`;
+        } else {
+          pts += 120;
+        }
+      }
+
+      run.score += pts;
+      run.combo++;
+      if (run.combo > run.maxCombo) run.maxCombo = run.combo;
+      rewardStr = ` (+${pts} แต้ม)`;
+
+      // Check Set Completion Bonus!
+      if (c.target !== 'trap' && run.scope !== 'trap' && run.sets[c.target] === 3 && !run.completedSets.includes(c.target)) {
+        run.completedSets.push(c.target);
+        run.score += 300;
+        const ct = COUNTRY_MAP[c.target];
+        extraBanner += `<div class="bonus-banner">🏆 พิชิตเซต ${ct.flag} ${ct.name} ครบ 3/3 ใบ! โบนัส +300 แต้ม!</div>`;
+        playSound('set');
+      } else {
+        playSound(c.target === 'trap' ? 'trapok' : 'ok');
+      }
+    } else {
+      playSound(c.target === 'trap' ? 'trapok' : 'ok');
+      if (c.target !== 'trap' && run.scope !== 'trap' && run.sets[c.target] === 3 && !run.completedSets.includes(c.target)) {
+        run.completedSets.push(c.target);
+        const ct = COUNTRY_MAP[c.target];
+        extraBanner += `<div class="bonus-banner">🎉 วางครบเซต ${ct.flag} ${ct.name} 3/3 ใบแล้ว!</div>`;
+      }
+    }
+  } else {
+    playSound('no');
+    const rightLabel = c.target === 'trap'
+      ? '🗑️ ไพ่ลวง (ต้องตีตก)'
+      : `${COUNTRY_MAP[c.target].flag} ${COUNTRY_MAP[c.target].full}`;
+    run.mistakes.push({
+      title: `${c.icon} ${c.title}`,
+      clue: c.clue,
+      correct: rightLabel,
+      explain: c.explain
+    });
+    if (run.mode === 'comp') {
+      run.combo = 0;
+      run.hearts--;
+    }
+  }
+
+  renderPedestals(pulseKey);
+  updateHud();
+
+  const fbTitle = isCorrect
+    ? (c.target === 'trap' ? '🕵️ จับไต๋ไพ่ลวงสำเร็จ! ตีตกได้เฉียบคม' : '✅ วางไพ่ตรงแท่นสำเร็จ!') + rewardStr
+    : (timedOut ? '⏰ หมดเวลา!' : (c.target === 'trap' ? '💥 โดนหลอกแล้ว! ใบนี้คือ "ไพ่ลวง"' : '❌ วางผิดแท่น!'));
+
+  document.getElementById('feedbackBox').innerHTML = `
+    <div class="feedback ${isCorrect ? 'ok' : 'no'}">
+      <div style="font-weight:800; font-size:0.93rem; margin-bottom:4px;">${fbTitle}</div>
+      <div>${c.explain}</div>
+      ${extraBanner}
+    </div>
+  `;
+
+  const nextBtn = document.getElementById('nextBtn');
+  const isEnd = (run.turnIdx + 1 >= run.schedule.length) || (run.mode === 'comp' && run.hearts <= 0);
+  nextBtn.textContent = isEnd ? '🏁 จบสำรับ • ดูสรุปคะแนน →' : 'เลือกเปิดไพ่เทิร์นถัดไป →';
+  nextBtn.style.display = 'flex';
+
+  if (run.mode === 'comp' && !isCorrect) {
+    nextBtn.disabled = true;
+    setTimeout(() => { nextBtn.disabled = false; }, 1200);
+  } else {
+    nextBtn.disabled = false;
+  }
+}
+
+function nextTurn() {
+  run.turnIdx++;
+  renderMysteryTrio();
+}
+
+function confirmQuit() {
+  if (confirm('ต้องการออกจากสำรับนี้และกลับหน้าหลักใช่ไหม?')) {
+    showScreen('screenHome');
+  }
+}
+
+// ---------- Summary & PNG Card ----------
+function finishGame() {
+  clearRunTimer();
+  playSound('win');
+
+  const s = run.stats;
+  const totalRight = s.cn.right + s.jp.right + s.kr.right + s.mn.right + s.trap.right;
+  const totalAsked = s.cn.total + s.jp.total + s.kr.total + s.mn.total + s.trap.total;
+  const acc = totalAsked ? Math.round((totalRight / totalAsked) * 100) : 0;
+
+  let stars = 0;
+  if (acc >= 85 && run.hearts > 0) stars = 3;
+  else if (acc >= 65) stars = 2;
+  else if (acc >= 40) stars = 1;
+
+  let rank = 'ผู้เปิดสำรับฝึกหัด';
+  if (acc >= 90 && run.completedSets.length >= 3) rank = 'ปรมาจารย์สำรับบูรพา';
+  else if (acc >= 75) rank = 'นักสะสมไพ่เอเชียตะวันออก';
+  else if (acc >= 55) rank = 'นักล่าไพ่ลวงมือฉมัง';
+
+  if (run.mode === 'prac') {
+    const prev = Number(localStorage.getItem('m2_u8_east_practice_runs') || 0);
+    localStorage.setItem('m2_u8_east_practice_runs', String(prev + 1));
+
+    document.getElementById('sumRank').textContent = '🛠️ สรุปผลการฝึกเปิดไพ่';
+    document.getElementById('sumStars').textContent = acc >= 80 ? '🌟 พร้อมแข่งจริงแล้ว!' : '💪 ซ้อมอีกนิดเป๊ะแน่!';
+    document.getElementById('sumScore').textContent = `${totalRight} / ${totalAsked} ใบ`;
+    document.getElementById('sumSub').textContent = `ความแม่นยำ ${acc}% • โหมดฝึกซ้อมจะไม่บันทึกคะแนนแข่ง`;
+    document.getElementById('sumSets').innerHTML = '';
+    document.getElementById('certSection').style.display = 'none';
+    document.getElementById('pracCta').style.display = 'block';
+    document.getElementById('replayCompBtn').style.display = 'none';
+  } else {
+    syncHubProgress(run.score, stars, acc);
+    document.getElementById('sumRank').textContent = `🏆 แรงก์: ${rank}`;
+    document.getElementById('sumStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+    document.getElementById('sumScore').textContent = `${run.score.toLocaleString()} แต้ม`;
+    document.getElementById('sumSub').textContent = `ถูกต้อง ${totalRight}/${totalAsked} ใบ (${acc}%) • คอมโบสูงสุด ${run.maxCombo} • พิชิต ${run.completedSets.length}/4 เซต`;
+
+    document.getElementById('sumSets').innerHTML =
+      COUNTRIES.map(c => {
+        const done = run.completedSets.includes(c.key);
+        return `<span class="set-chip ${done ? 'done' : ''}">${c.flag} ${c.name} ${run.sets[c.key]}/3</span>`;
+      }).join('') +
+      `<span class="set-chip ${run.trapsBusted === run.trapsTotal && run.trapsTotal > 0 ? 'done' : ''}">🕵️ จับไพ่ลวง ${run.trapsBusted}/${run.trapsTotal}</span>`;
+
+    document.getElementById('certSection').style.display = 'block';
+    document.getElementById('pracCta').style.display = 'none';
+    document.getElementById('replayCompBtn').style.display = 'flex';
+    drawScoreCard(rank, stars, totalRight, totalAsked, acc);
+  }
+
+  // Breakdown bars
+  const rows = [
+    { key: 'cn', label: '🇨🇳 จีน (ภูมิศาสตร์–ประวัติศาสตร์–เศรษฐกิจ)', color: '#ef4444' },
+    { key: 'jp', label: '🇯🇵 ญี่ปุ่น (โชกุน–เมจิ–เทคโนโลยี)', color: '#f472b6' },
+    { key: 'kr', label: '🇰🇷 เกาหลี (ฮันกึล–สงครามเกาหลี–แชโบล)', color: '#38bdf8' },
+    { key: 'mn', label: '🇲🇳 มองโกเลีย (เจงกิสข่าน–ทุ่งหญ้า–เหมืองแร่)', color: '#f59e0b' },
+    { key: 'trap', label: '🕵️ ทักษะจับไพ่ลวง (แยกแยะข้อเท็จจริง)', color: '#a855f7' }
+  ].filter(r => s[r.key].total > 0);
+
+  document.getElementById('skillBars').innerHTML = rows.map(r => {
+    const st = s[r.key];
+    const p = Math.round((st.right / st.total) * 100);
+    return `
+      <div class="skill-row">
+        <div class="skill-head">
+          <span>${r.label}</span>
+          <b>${st.right}/${st.total} (${p}%)</b>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:${p}%; background:${r.color};"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Mistakes review
+  const mp = document.getElementById('mistakesPanel');
+  if (run.mistakes.length > 0) {
+    mp.style.display = 'block';
+    document.getElementById('mistakesList').innerHTML = run.mistakes.map((m, i) => `
+      <div class="mistake-card">
+        <div><b>${i + 1}. ${m.title}</b> — ${m.clue}</div>
+        <div style="color:#6ee7b7; margin-top:3px;"><b>คำตอบที่ถูก:</b> ${m.correct}</div>
+        <div style="color:#cbd5e1; margin-top:2px;">${m.explain}</div>
+      </div>
+    `).join('');
+  } else {
+    mp.style.display = 'none';
+  }
+
+  showScreen('screenSummary');
+}
+
+function drawScoreCard(rank, stars, right, total, acc) {
+  const canvas = document.getElementById('scoreCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const prof = loadProfile();
+
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, '#36132b');
+  grad.addColorStop(0.5, '#0f172a');
+  grad.addColorStop(1, '#070b15');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = 'rgba(253,230,138,0.55)';
+  ctx.lineWidth = 6;
+  roundRect(ctx, 28, 28, W - 56, H - 56, 36);
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#fecdd3';
+  ctx.font = '700 26px Prompt, sans-serif';
+  ctx.fillText('วิชาประวัติศาสตร์ ม.2 • หน่วยที่ 8 เอเชียตะวันออก • ครูอ๊าท', W / 2, 92);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 52px Prompt, sans-serif';
+  ctx.fillText('สำรับบูรพา', W / 2, 158);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '500 24px Prompt, sans-serif';
+  ctx.fillText('East Asia Deck Master • พิชิตเซต 4 ชาติ & ล่าไพ่ลวง', W / 2, 198);
+
+  // Student Box
+  ctx.fillStyle = 'rgba(30,41,59,0.92)';
+  roundRect(ctx, 68, 226, W - 136, 122, 24);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '500 22px Prompt, sans-serif';
+  ctx.fillText('ผู้เข้าแข่งขัน', W / 2, 264);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 34px Prompt, sans-serif';
+  ctx.fillText(prof.name || 'นักเรียน (ไม่ระบุชื่อ)', W / 2, 308);
+  ctx.fillStyle = '#7dd3fc';
+  ctx.font = '600 22px Prompt, sans-serif';
+  ctx.fillText(`${prof.room || 'ม.2'}${prof.number ? '  •  เลขที่ ' + prof.number : ''}`, W / 2, 336);
+
+  // Score Box
+  ctx.fillStyle = 'rgba(225,29,72,0.16)';
+  roundRect(ctx, 68, 372, W - 136, 232, 28);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(253,230,138,0.5)';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#fde68a';
+  ctx.font = '700 28px Prompt, sans-serif';
+  ctx.fillText(`แรงก์: ${rank}`, W / 2, 418);
+
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = '700 48px Prompt, sans-serif';
+  ctx.fillText('★'.repeat(stars) + '☆'.repeat(3 - stars), W / 2, 474);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 62px Prompt, sans-serif';
+  ctx.fillText(`${run.score.toLocaleString()} แต้ม`, W / 2, 540);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '500 22px Prompt, sans-serif';
+  ctx.fillText(`ถูก ${right}/${total} ใบ (${acc}%)  •  พิชิต ${run.completedSets.length}/4 เซต  •  จับไพ่ลวง ${run.trapsBusted}/${run.trapsTotal}`, W / 2, 584);
+
+  // 5 Skill Bars
+  const s = run.stats;
+  const rows = [
+    { key: 'cn', label: 'จีน (China)', color: '#ef4444' },
+    { key: 'jp', label: 'ญี่ปุ่น (Japan)', color: '#f472b6' },
+    { key: 'kr', label: 'เกาหลี (Korea)', color: '#38bdf8' },
+    { key: 'mn', label: 'มองโกเลีย (Mongolia)', color: '#f59e0b' },
+    { key: 'trap', label: 'ทักษะจับไพ่ลวง (ข้อมูลเท็จ)', color: '#a855f7' }
+  ];
+  let y = 660;
+  ctx.textAlign = 'left';
+  rows.forEach(r => {
+    const st = s[r.key];
+    const pct = st.total ? Math.round((st.right / st.total) * 100) : 0;
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '600 24px Prompt, sans-serif';
+    ctx.fillText(r.label, 78, y);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(`${st.right}/${st.total} (${pct}%)`, W - 78, y);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    roundRect(ctx, 78, y + 13, W - 156, 20, 10);
+    ctx.fill();
+    if (pct > 0) {
+      ctx.fillStyle = r.color;
+      roundRect(ctx, 78, y + 13, Math.max(20, ((W - 156) * pct) / 100), 20, 10);
+      ctx.fill();
+    }
+    y += 86;
+  });
+
+  // Footer
+  const now = new Date();
+  const ts = now.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+  const code = 'EA-' + ((run.score * 7 + right * 29 + run.completedSets.length * 41 + now.getMinutes() * 13) % 9000 + 1000);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '500 22px Prompt, sans-serif';
+  ctx.fillText(`วันที่บันทึก: ${ts}   |   Verify Code: ${code}`, W / 2, 1130);
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = '500 20px Prompt, sans-serif';
+  ctx.fillText('สื่อการเรียนรู้วิชาประวัติศาสตร์ ม.2 • ครูอ๊าท นราธร แว่นแก้ว', W / 2, 1176);
+
+  document.getElementById('certPreview').src = canvas.toDataURL('image/png');
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function downloadScoreCard() {
+  const canvas = document.getElementById('scoreCanvas');
+  const prof = loadProfile();
+  const safeName = (prof.name || 'student').replace(/[^a-zA-Z0-9ก-๙_-]/g, '_');
+  const a = document.createElement('a');
+  a.download = `east_asia_cards_${safeName}.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  showToast('กำลังดาวน์โหลดบัตรคะแนน PNG...');
+}
+
+refreshHome();
+</script>
+</body>
+</html>

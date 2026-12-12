@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ด่วนมรสุมอนุทวีป (Monsoon Express) • ประวัติศาสตร์ ม.2 เอเชียใต้ | ครูอ๊าท</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c1222;
+    --panel: rgba(24, 34, 56, 0.9);
+    --card: rgba(15, 23, 42, 0.82);
+    --border: rgba(255, 255, 255, 0.11);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --saffron: #f59e0b;
+    --saffron-light: #fde68a;
+    --spice: #ea580c;
+    --teal: #14b8a6;
+    --sky: #38bdf8;
+    --purple: #a855f7;
+    --green: #22c55e;
+    --red: #ef4444;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at top, #271947 0%, #0f172a 50%, #080d18 100%);
+    color: var(--text);
+    font-family: 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body { padding-bottom: 34px; }
+
+  .app {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 12px 14px 28px;
+  }
+
+  /* Top Nav */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .btn-icon {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-family: inherit; font-size: 0.83rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: transform .12s, background .15s;
+  }
+  .btn-icon:active { transform: scale(0.96); background: rgba(255,255,255,0.15); }
+  .topbar-right { display: flex; gap: 6px; align-items: center; }
+
+  /* Panels */
+  .panel {
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 17px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.36);
+    margin-bottom: 13px;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    background: linear-gradient(145deg, rgba(245,158,11,0.22), rgba(168,85,247,0.18) 52%, rgba(15,23,42,0.95));
+    border: 1px solid rgba(253,230,138,0.34);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(245,158,11,0.2);
+    border: 1px solid rgba(253,230,138,0.45);
+    color: var(--saffron-light);
+    font-size: 0.74rem; font-weight: 600;
+    padding: 4px 12px; border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 2px 0 4px;
+    font-size: 1.56rem; font-weight: 800; line-height: 1.25;
+    background: linear-gradient(90deg, #fff, #fde68a, #5eead4);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p { margin: 0; font-size: 0.86rem; color: #cbd5e1; }
+
+  /* Decorative Mini Train Track on Hero */
+  .hero-track {
+    margin: 12px auto 4px;
+    position: relative;
+    height: 36px;
+    border-bottom: 3px dashed rgba(253,230,138,0.4);
+    overflow: hidden;
+  }
+  .flip-x {
+    display: inline-block;
+    transform: scaleX(-1);
+  }
+  .hero-train {
+    position: absolute; bottom: 2px; left: -130px;
+    font-size: 1.5rem; white-space: nowrap;
+    animation: heroRide 8s linear infinite;
+  }
+  @keyframes heroRide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(680px); }
+  }
+
+  .stats-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    background: rgba(12,18,34,0.68);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 8px 6px; text-align: center;
+  }
+  .stat-val { font-size: 1rem; font-weight: 700; color: var(--saffron-light); }
+  .stat-lbl { font-size: 0.71rem; color: var(--muted); }
+
+  /* Profile Bar */
+  .profile-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: rgba(15,23,42,0.62);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 13px;
+  }
+  .profile-name { font-weight: 700; font-size: 0.9rem; color: #fff; }
+  .profile-sub { font-size: 0.75rem; color: var(--muted); }
+
+  /* Buttons */
+  .btn {
+    width: 100%; border: none; border-radius: 14px;
+    padding: 13px 16px;
+    font-family: inherit; font-size: 0.98rem; font-weight: 700;
+    color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform .12s, opacity .15s;
+    margin-bottom: 10px;
+  }
+  .btn:last-child { margin-bottom: 0; }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .btn-stack { flex-direction: column; gap: 2px; padding: 13px 15px; }
+  .mode-sub { display: block; font-size: 0.73rem; font-weight: 400; opacity: 0.92; }
+
+  .btn-comp {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    box-shadow: 0 8px 22px rgba(234,88,12,0.34);
+  }
+  .btn-prac {
+    background: linear-gradient(135deg, #14b8a6, #0284c7);
+    box-shadow: 0 8px 22px rgba(20,184,166,0.3);
+  }
+  .btn-atlas {
+    background: rgba(99,102,241,0.24);
+    border: 1px solid rgba(129,140,248,0.48);
+    color: #e0e7ff;
+  }
+  .btn-sec {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid var(--border);
+    color: #f1f5f9;
+  }
+  .btn-sm { padding: 8px 12px; font-size: 0.82rem; width: auto; margin: 0; border-radius: 10px; }
+
+  /* Screens */
+  .screen { display: none; animation: fadeIn .22s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Atlas Guide */
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .tab-btn {
+    flex: 1; background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border); color: var(--muted);
+    padding: 8px 6px; border-radius: 10px;
+    font-family: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  }
+  .tab-btn.active {
+    background: rgba(245,158,11,0.22);
+    border-color: rgba(253,230,138,0.6);
+    color: var(--saffron-light);
+  }
+  .atlas-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px 13px; margin-bottom: 9px;
+  }
+  .atlas-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 0.94rem; color: var(--saffron-light); }
+  .atlas-cap { font-size: 0.72rem; color: #7dd3fc; font-weight: 600; }
+  .atlas-body { font-family: 'Sarabun', sans-serif; font-size: 0.88rem; color: #cbd5e1; line-height: 1.5; margin-top: 4px; }
+  .era-pill {
+    display: inline-block; font-size: 0.7rem; font-weight: 700;
+    background: rgba(168,85,247,0.22); color: #e9d5ff;
+    padding: 2px 8px; border-radius: 999px; margin-bottom: 4px;
+  }
+
+  /* Practice Menu */
+  .prac-card {
+    width: 100%; background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 12px;
+    text-align: left; color: var(--text); font-family: inherit; cursor: pointer;
+  }
+  .prac-card:active { transform: scale(0.98); border-color: var(--teal); background: rgba(20,184,166,0.14); }
+  .prac-ico {
+    width: 46px; height: 46px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0;
+  }
+
+  /* Station Route Map Strip (5 Stations) */
+  .route-map {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(12,18,34,0.86);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 9px 10px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .route-line {
+    position: absolute; left: 26px; right: 26px; top: 24px;
+    height: 3px; background: rgba(255,255,255,0.14); z-index: 1;
+  }
+  .route-line-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #14b8a6, #f59e0b);
+    transition: width .35s ease;
+  }
+  .st-node {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    width: 19%;
+  }
+  .st-dot {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #1e293b; border: 2px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; transition: transform .2s, border-color .2s;
+  }
+  .st-node.done .st-dot { background: rgba(34,197,94,0.25); border-color: #22c55e; }
+  .st-node.active .st-dot {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border-color: #fde68a; transform: scale(1.16);
+    box-shadow: 0 0 14px rgba(245,158,11,0.55);
+  }
+  .st-lbl { font-size: 0.63rem; color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .st-node.active .st-lbl { color: var(--saffron-light); font-weight: 700; }
+
+  /* HUD */
+  .hud {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: rgba(12,18,34,0.86);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 8px 11px; margin-bottom: 9px;
+    font-size: 0.83rem; font-weight: 700;
+  }
+  .hud-pill { padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; }
+  .pill-prac { background: rgba(20,184,166,0.2); color: #5eead4; border: 1px solid rgba(20,184,166,0.45); }
+  .pill-comp { background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(253,230,138,0.45); }
+  .hud-right { display: flex; align-items: center; gap: 9px; }
+
+  /* Track Choice Cards */
+  .track-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .track-card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 14px 12px;
+    color: var(--text); font-family: inherit; cursor: pointer;
+    text-align: center; transition: transform .12s, border-color .15s;
+  }
+  .track-card:active { transform: scale(0.97); }
+  .track-card.safe { border-color: rgba(34,197,94,0.45); background: linear-gradient(160deg, rgba(20,83,45,0.25), rgba(15,23,42,0.92)); }
+  .track-card.boost { border-color: rgba(245,158,11,0.6); background: linear-gradient(160deg, rgba(180,83,9,0.28), rgba(15,23,42,0.92)); }
+  .track-ico { font-size: 1.9rem; margin-bottom: 4px; }
+  .track-name { font-weight: 800; font-size: 0.94rem; margin-bottom: 4px; }
+  .track-meta { font-size: 0.76rem; color: #cbd5e1; line-height: 1.45; }
+  .track-tag {
+    display: inline-block; margin-top: 8px;
+    font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+  }
+
+  /* Animated Railway Dispatch Track */
+  .rail-stage {
+    background: linear-gradient(180deg, #0b1324, #142038);
+    border: 1px solid rgba(56,189,248,0.32);
+    border-radius: 16px;
+    padding: 13px 12px 11px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .rail-top-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    font-size: 0.76rem; color: #93c5fd; margin-bottom: 8px;
+  }
+  .rail-badges {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end;
+  }
+  .boost-badge {
+    background: rgba(245,158,11,0.25); border: 1px solid #f59e0b;
+    color: #fde68a; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.7rem;
+  }
+  .gold-badge {
+    background: linear-gradient(90deg, #f59e0b, #eab308);
+    color: #111827; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.7rem;
+  }
+  .cargo-box {
+    background: rgba(30,41,59,0.95);
+    border: 1.5px solid rgba(253,230,138,0.35);
+    border-radius: 13px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 11px;
+  }
+  .cargo-title { font-size: 1.05rem; font-weight: 800; color: var(--saffron-light); }
+  .cargo-desc { font-family: 'Sarabun', sans-serif; font-size: 0.92rem; color: #e2e8f0; margin-top: 4px; line-height: 1.45; }
+
+  /* Moving Train Rail Bar */
+  .track-visual {
+    position: relative;
+    height: 30px;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 10px, transparent 10px 20px);
+    border-top: 2px solid rgba(148,163,184,0.35);
+    border-bottom: 2px solid rgba(148,163,184,0.35);
+    border-radius: 8px;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .track-progress {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+    background: linear-gradient(90deg, rgba(20,184,166,0.28), rgba(245,158,11,0.45));
+    transition: width .1s linear;
+  }
+  .train-runner {
+    position: absolute; left: 2%; top: 50%; transform: translateY(-52%);
+    font-size: 1.25rem; z-index: 2; transition: left .1s linear;
+    white-space: nowrap;
+  }
+  .junction-flag {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    font-size: 1rem; z-index: 1; opacity: 0.85;
+  }
+
+  /* Switch Platform Buttons */
+  .switch-grid { display: flex; flex-direction: column; gap: 9px; }
+  .switch-btn {
+    width: 100%; text-align: left;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 13px; padding: 12px 13px;
+    color: #f8fafc; font-family: inherit;
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer; transition: transform .1s, border-color .15s, background .15s;
+  }
+  .switch-btn:active:not(:disabled) { transform: scale(0.985); background: rgba(56,189,248,0.16); border-color: var(--sky); }
+  .switch-btn:disabled { cursor: default; }
+  .plat-num {
+    min-width: 32px; height: 32px; border-radius: 9px;
+    background: rgba(56,189,248,0.2); border: 1px solid rgba(56,189,248,0.4);
+    color: #7dd3fc; font-size: 0.78rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .switch-txt { font-size: 0.93rem; font-weight: 600; line-height: 1.38; }
+
+  .switch-btn.correct, .opt-btn.correct {
+    background: rgba(34,197,94,0.22); border-color: #22c55e; color: #dcfce7;
+  }
+  .switch-btn.wrong, .opt-btn.wrong {
+    background: rgba(239,68,68,0.22); border-color: #ef4444; color: #fee2e2;
+  }
+  .switch-btn.dim, .opt-btn.dim { opacity: 0.45; }
+
+  /* Negotiation Card */
+  .npc-card {
+    background: linear-gradient(150deg, rgba(15,23,42,0.94), rgba(49,46,129,0.42));
+    border: 1.5px solid rgba(168,85,247,0.45);
+    border-radius: 16px; padding: 14px; margin-bottom: 13px;
+  }
+  .npc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .npc-avatar {
+    width: 44px; height: 44px; border-radius: 13px;
+    background: rgba(168,85,247,0.22);
+    display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;
+  }
+  .npc-name { font-weight: 800; font-size: 0.92rem; color: #e9d5ff; }
+  .npc-title { font-size: 0.76rem; color: var(--saffron-light); }
+  .npc-dialogue {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1.02rem; line-height: 1.6; color: #f8fafc;
+    background: rgba(0,0,0,0.25); border-radius: 12px; padding: 11px 12px;
+  }
+  .opt-btn {
+    width: 100%; text-align: left;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 13px; padding: 12px 13px;
+    color: #f8fafc; font-family: 'Prompt', 'Sarabun', sans-serif;
+    font-size: 0.91rem; font-weight: 500; line-height: 1.45;
+    cursor: pointer; margin-bottom: 8px;
+  }
+  .opt-btn:last-child { margin-bottom: 0; }
+  .opt-btn:active:not(:disabled) { transform: scale(0.985); }
+
+  /* Hint */
+  .hint-row { margin-bottom: 11px; }
+  .hint-btn {
+    background: rgba(245,158,11,0.15); border: 1px dashed rgba(253,230,138,0.55);
+    color: var(--saffron-light); padding: 7px 12px; border-radius: 10px;
+    font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  .hint-box {
+    margin-top: 7px; background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(253,230,138,0.35); border-radius: 11px;
+    padding: 9px 11px; font-size: 0.84rem; color: #fef3c7; line-height: 1.45;
+  }
+
+  /* Feedback & Relic Banner */
+  .feedback {
+    margin-top: 12px; border-radius: 14px; padding: 12px 13px;
+    font-size: 0.86rem; line-height: 1.5; animation: fadeIn .2s ease;
+  }
+  .feedback.ok { background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.45); color: #dcfce7; }
+  .feedback.no { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.45); color: #fee2e2; }
+  .relic-banner {
+    margin-top: 9px; padding: 9px 11px; border-radius: 11px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.28), rgba(168,85,247,0.24));
+    border: 1px solid rgba(253,230,138,0.55);
+    color: #fef3c7; font-weight: 700; font-size: 0.86rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* Summary */
+  .rank-badge {
+    display: inline-block; padding: 6px 15px; border-radius: 999px;
+    font-weight: 800; font-size: 0.92rem;
+    background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(168,85,247,0.3));
+    border: 1px solid rgba(253,230,138,0.5); color: var(--saffron-light);
+    margin-bottom: 6px;
+  }
+  .stars-big { font-size: 1.9rem; letter-spacing: 5px; margin: 3px 0; }
+  .score-big { font-size: 2.2rem; font-weight: 800; color: #fff; line-height: 1.1; }
+
+  .relics-row {
+    display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .relic-chip {
+    background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 6px 9px; font-size: 0.74rem; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .relic-chip.got {
+    background: rgba(245,158,11,0.2); border-color: rgba(253,230,138,0.55);
+    color: #fef3c7; font-weight: 700;
+  }
+
+  .skill-row { margin-bottom: 10px; }
+  .skill-head { display: flex; justify-content: space-between; font-size: 0.83rem; margin-bottom: 4px; }
+  .skill-bar { height: 9px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 999px; transition: width .5s ease; }
+
+  .mistake-card {
+    background: rgba(239,68,68,0.09); border: 1px solid rgba(239,68,68,0.28);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+    font-size: 0.83rem; line-height: 1.5;
+  }
+
+  .card-preview {
+    width: 100%; border-radius: 14px; border: 1px solid var(--border);
+    margin: 10px 0; display: block;
+  }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 100;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 400px; background: #1e293b;
+    border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+  }
+  .modal h3 { margin: 0 0 12px; font-size: 1.06rem; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+  .field input {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: #0f172a; color: #fff;
+    font-family: inherit; font-size: 0.92rem;
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; border: 1px solid var(--saffron);
+    color: #fef3c7; padding: 9px 16px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 600;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+    display: none; z-index: 200; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <a href="index.html" class="btn-icon">← กลับหน้า HUB</a>
+    <div class="topbar-right">
+      <button class="btn-icon" id="soundBtn" onclick="toggleSound()">🔊 เสียง</button>
+      <button class="btn-icon" onclick="openProfileModal()">👤 ชื่อ</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: HOME -->
+  <div id="screenHome" class="screen active">
+    <div class="panel hero">
+      <span class="hero-badge">ประวัติศาสตร์ ม.2 • หน่วยที่ 8 เอเชียใต้ • ครูอ๊าท</span>
+      <h1>ด่วนมรสุมอนุทวีป</h1>
+      <p>Monsoon Express • สับรางค้าขายข้าม 5 สถานี เก็บของวิเศษเอเชียใต้</p>
+      <div class="hero-track">
+        <div class="hero-train"><span class="flip-x">🚂🚃🚃💨</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-val">80 ข้อ</div>
+          <div class="stat-lbl">คลังสุ่มไม่ซ้ำ</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="homeBest">₹0</div>
+          <div class="stat-lbl">สถิติสูงสุด</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="homePrac">ยังไม่ฝึก</div>
+          <div class="stat-lbl">โหมดฝึกเดินรถ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-bar">
+      <div>
+        <div class="profile-name" id="profName">นักเรียน (ยังไม่ได้ระบุชื่อ)</div>
+        <div class="profile-sub" id="profSub">แตะแก้ไขเพื่อใส่ชื่อ–ห้อง–เลขที่ สำหรับบัตรคะแนน</div>
+      </div>
+      <button class="btn btn-sec btn-sm" onclick="openProfileModal()">แก้ไข</button>
+    </div>
+
+    <div class="panel">
+      <button class="btn btn-atlas btn-stack" onclick="openAtlas()">
+        <span>🗺️ สมุดแผนที่ความรู้เอเชียใต้ (Atlas Guide)</span>
+        <span class="mode-sub">สรุป 8 ประเทศ • ภูมิประเทศ 3 เขต • เส้นเวลาประวัติศาสตร์ • สังคม–เศรษฐกิจ</span>
+      </button>
+
+      <button class="btn btn-prac btn-stack" onclick="showScreen('screenPracticeMenu')">
+        <span>🛠️ โหมดฝึกเดินรถ (เรียนรู้ก่อนแข่งขัน)</span>
+        <span class="mode-sub">ไม่จับเวลา • เชื้อเพลิงไม่จำกัด • มีคำใบ้และเฉลยละเอียดทุกข้อ</span>
+      </button>
+
+      <button class="btn btn-comp btn-stack" onclick="startJourney('comp', 'full')">
+        <span>🏆 โหมดเดินรถแข่งขัน (5 สถานี • 15 ภารกิจ)</span>
+        <span class="mode-sub">เลือกรางมรสุมคูณรูปี • สับราง 10 ขบวน • เจรจารับของวิเศษ 5 ชิ้น • บัตรคะแนน PNG</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: ATLAS GUIDE -->
+  <div id="screenAtlas" class="screen">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0; font-size:1.1rem;">🗺️ สมุดแผนที่ความรู้เอเชียใต้</h2>
+        <button class="btn btn-sec btn-sm" onclick="showScreen('screenHome')">กลับ</button>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" id="atGeo" onclick="renderAtlas('geo')">🌍 ภูมิศาสตร์/8 ชาติ</button>
+        <button class="tab-btn" id="atHist" onclick="renderAtlas('hist')">📜 ประวัติศาสตร์</button>
+        <button class="tab-btn" id="atSoc" onclick="renderAtlas('soc')">💹 สังคม/เศรษฐกิจ</button>
+      </div>
+      <div id="atlasContent"></div>
+      <button class="btn btn-prac" style="margin-top:8px;" onclick="showScreen('screenPracticeMenu')">
+        🛠️ อ่านจบแล้ว ลองฝึกเดินรถ →
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: PRACTICE MENU -->
+  <div id="screenPracticeMenu" class="screen">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 style="margin:0; font-size:1.1rem;">🛠️ เลือกรูปแบบฝึกเดินรถ</h2>
+        <button class="btn btn-sec btn-sm" onclick="showScreen('screenHome')">กลับ</button>
+      </div>
+      <p style="margin:0 0 13px; font-size:0.83rem; color:var(--muted);">
+        โหมดฝึกซ้อมจะไม่จับเวลา ไม่เสียเชื้อเพลิง และมีปุ่ม <b>💡 ดูคำใบ้</b> เพื่อเตรียมความพร้อมก่อนแข่งจริง
+      </p>
+
+      <button class="prac-card" onclick="startJourney('prac', 'full')">
+        <div class="prac-ico" style="background:rgba(20,184,166,0.22);">🚂</div>
+        <div>
+          <div style="font-weight:700; font-size:0.95rem;">ฝึกเดินรถครบ 5 สถานี (15 ข้อสุ่ม)</div>
+          <div style="font-size:0.77rem; color:var(--muted); margin-top:2px;">สับราง 10 ขบวน + เจรจาหน้าสถานี 5 เคส จำลองเส้นทางจริงแบบไม่กดดัน</div>
+        </div>
+      </button>
+
+      <button class="prac-card" onclick="startJourney('prac', 'dispatch')">
+        <div class="prac-ico" style="background:rgba(56,189,248,0.22);">🔀</div>
+        <div>
+          <div style="font-weight:700; font-size:0.95rem;">ฝึกสับรางแยกประเภท (10 ข้อสุ่ม)</div>
+          <div style="font-size:0.77rem; color:var(--muted); margin-top:2px;">สุ่มจากคลังสับราง 50 ข้อ — แม่น 8 ประเทศ ภูมิประเทศ ยุคสมัย และวรรณะ</div>
+        </div>
+      </button>
+
+      <button class="prac-card" onclick="startJourney('prac', 'negotiate')">
+        <div class="prac-ico" style="background:rgba(168,85,247,0.22);">🤝</div>
+        <div>
+          <div style="font-weight:700; font-size:0.95rem;">ฝึกเจรจาวิเคราะห์หน้าสถานี (10 ข้อสุ่ม)</div>
+          <div style="font-size:0.77rem; color:var(--muted); margin-top:2px;">สุ่มจากคลังเคสวิเคราะห์ 30 ข้อ — ฝึกเชื่อมโยงเหตุและผลทางประวัติศาสตร์</div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: GAMEPLAY -->
+  <div id="screenPlay" class="screen">
+    <!-- 5-Station Route Map (visible in full journey) -->
+    <div class="route-map" id="routeMap">
+      <div class="route-line"><div class="route-line-fill" id="routeLineFill"></div></div>
+      <div id="routeNodes" style="display:flex; width:100%; justify-content:space-between;"></div>
+    </div>
+
+    <!-- HUD -->
+    <div class="hud">
+      <span class="hud-pill" id="hudMode">🏆 แข่งขัน</span>
+      <div class="hud-right">
+        <span id="hudFuel">🔥🔥🔥🔥</span>
+        <span id="hudCombo" style="color:#38bdf8;">x1.0</span>
+        <span id="hudRupees" style="color:#fde68a;">₹0</span>
+      </div>
+    </div>
+
+    <!-- Dynamic Play Panel -->
+    <div class="panel" id="playPanel"></div>
+
+    <div style="text-align:center;">
+      <button class="btn btn-sec btn-sm" onclick="confirmQuit()">ออกจากเส้นทางนี้</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: SUMMARY -->
+  <div id="screenSummary" class="screen">
+    <div class="panel" style="text-align:center;">
+      <div class="rank-badge" id="sumRank">นายสถานี</div>
+      <div class="stars-big" id="sumStars">⭐⭐⭐</div>
+      <div class="score-big" id="sumScore">₹0</div>
+      <div id="sumSub" style="font-size:0.86rem; color:var(--muted); margin-top:4px;"></div>
+      <div class="relics-row" id="sumRelics"></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 11px; font-size:0.98rem;">📊 ผลการวัดความรู้แยก 3 ด้าน</h3>
+      <div id="skillBars"></div>
+    </div>
+
+    <div class="panel" id="certSection">
+      <h3 style="margin:0 0 6px; font-size:0.98rem;">🪪 บัตรคะแนนส่งครูอ๊าท (PNG)</h3>
+      <p style="margin:0 0 8px; font-size:0.79rem; color:var(--muted);">
+        บันทึกสถิติลงเครื่องและส่งคะแนนกลับหน้า HUB แล้ว กดดาวน์โหลดบัตรด้านล่างเพื่อส่งงาน
+      </p>
+      <canvas id="scoreCanvas" width="960" height="1200" style="display:none;"></canvas>
+      <img id="certPreview" class="card-preview" alt="บัตรคะแนน">
+      <button class="btn btn-comp" onclick="downloadScoreCard()">⬇️ ดาวน์โหลดบัตรคะแนน (PNG)</button>
+    </div>
+
+    <div class="panel" id="pracCta" style="display:none; text-align:center;">
+      <h3 style="margin:0 0 6px; font-size:1.04rem; color:#5eead4;">🛠️ ฝึกเดินรถจบรอบแล้ว!</h3>
+      <p style="margin:0 0 12px; font-size:0.84rem; color:#cbd5e1;">
+        พร้อมออกเดินรถจริงเพื่อเก็บของวิเศษครบ 5 ชิ้นและทำสถิติรูปีสูงสุดหรือยัง?
+      </p>
+      <button class="btn btn-comp" onclick="startJourney('comp', 'full')">🔥 ลุยโหมดเดินรถแข่งขันเลย!</button>
+      <button class="btn btn-prac" onclick="showScreen('screenPracticeMenu')">🛠️ ฝึกซ้อมรอบใหม่ (สุ่มข้อใหม่)</button>
+    </div>
+
+    <div class="panel" id="mistakesPanel" style="display:none;">
+      <h3 style="margin:0 0 10px; font-size:0.98rem; color:#fca5a5;">🔎 ทบทวนเฉพาะจุดที่พลาด</h3>
+      <div id="mistakesList"></div>
+    </div>
+
+    <div class="panel">
+      <button class="btn btn-comp" id="replayCompBtn" onclick="startJourney('comp', 'full')">🔄 เดินรถแข่งขันรอบใหม่ (สุ่มข้อไม่ซ้ำ)</button>
+      <button class="btn btn-sec" onclick="showScreen('screenHome')">🏠 กลับหน้าหลักเกม</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-bg" id="profileModal">
+  <div class="modal">
+    <h3>👤 ข้อมูลนักเรียน</h3>
+    <div class="field">
+      <label>ชื่อ - นามสกุล</label>
+      <input type="text" id="inName" placeholder="เช่น ด.ช.สมชาย ใจดี">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>ห้อง (เช่น ม.2/1)</label>
+        <input type="text" id="inRoom" placeholder="ม.2/1">
+      </div>
+      <div class="field">
+        <label>เลขที่</label>
+        <input type="number" id="inNo" placeholder="12">
+      </div>
+    </div>
+    <button class="btn btn-prac" onclick="saveProfile()">บันทึกข้อมูล</button>
+    <button class="btn btn-sec" onclick="closeProfileModal()">ยกเลิก</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GAME_DATA = {"atlas": {"countries": [{"flag": "🇮🇳", "name": "อินเดีย (India)", "capital": "นิวเดลี", "note": "ประเทศขนาดใหญ่ที่สุดในภูมิภาค เป็นศูนย์กลางอารยธรรมโบราณ เทคโนโลยีซอฟต์แวร์ (บังกาลอร์) และภาพยนตร์บอลลีวูด"}, {"flag": "🇵🇰", "name": "ปากีสถาน (Pakistan)", "capital": "อิสลามาบัด", "note": "ที่ตั้งแหล่งอารยธรรมลุ่มน้ำสินธุ (ฮารัปปา–โมเฮนโจดาโร) แยกประเทศจากอินเดียเมื่อ ค.ศ. 1947"}, {"flag": "🇧🇩", "name": "บังกลาเทศ (Bangladesh)", "capital": "ธากา", "note": "ตั้งอยู่บริเวณดินดอนสามเหลี่ยมปากแม่น้ำคงคา–พรหมบุตร อุดมสมบูรณ์ ปลูกปอกระเจาและข้าวมาก แยกจากปากีสถาน ค.ศ. 1971"}, {"flag": "🇳🇵", "name": "เนปาล (Nepal)", "capital": "กาฐมาณฑุ", "note": "ประเทศบนเทือกเขาหิมาลัย เป็นที่ตั้งยอดเขาเอเวอเรสต์ และลุมพินีวัน (สถานที่ประสูติพระพุทธเจ้า) ไม่มีทางออกทะเล"}, {"flag": "🇧🇹", "name": "ภูฏาน (Bhutan)", "capital": "ทิมพู", "note": "อาณาจักรกลางหิมาลัย โดดเด่นด้วยแนวคิด 'ความสุขมวลรวมประชาชาติ (GNH)' และการอนุรักษ์ป่าไม้–วัฒนธรรม"}, {"flag": "🇱🇰", "name": "ศรีลังกา (Sri Lanka)", "capital": "ศรีชยวรรธนปุระโกฏเฏ (โคลอมโบ)", "note": "เกาะรูปหยดน้ำกลางมหาสมุทรอินเดีย เมืองท่าเครื่องเทศและชาซีลอน และเป็นศูนย์กลางพุทธศาสนาเถรวาท"}, {"flag": "🇲🇻", "name": "มัลดีฟส์ (Maldives)", "capital": "มาเล", "note": "ประเทศหมู่เกาะปะการังขนาดเล็กที่สุดในเอเชีย พึ่งพาการท่องเที่ยวทางทะเลและประมง เสี่ยงต่อระดับน้ำทะเลสูงขึ้น"}, {"flag": "🇦🇫", "name": "อัฟกานิสถาน (Afghanistan)", "capital": "คาบูล", "note": "พื้นที่ภูเขาสูงและที่ราบสูงแห้งแล้ง มีช่องเขาไคเบอร์เป็นเส้นทางยุทธศาสตร์เชื่อมเอเชียกลางกับเอเชียใต้"}], "terrains": [{"icon": "🏔️", "title": "1. เขตภูเขาสูงทางตอนเหนือ", "desc": "มีเทือกเขาหิมาลัย ฮินดูกูช และคาราโครัม เป็นปราการธรรมชาติกั้นความหนาวจากเอเชียกลาง และเป็นต้นกำเนิดแม่น้ำสายสำคัญ มี 'ช่องเขาไคเบอร์' เป็นประตูเชื่อมต่อโลกภายนอก"}, {"icon": "🌾", "title": "2. เขตที่ราบลุ่มแม่น้ำตอนกลาง", "desc": "ที่ราบลุ่มแม่น้ำสินธุ–คงคา–พรหมบุตร ดินตะกอนอุดมสมบูรณ์มาก เป็นแหล่งกำเนิดอารยธรรมและมีประชากรอาศัยหนาแน่นที่สุด"}, {"icon": "🏝️", "title": "3. เขตที่ราบสูงคาบสมุทรและหมู่เกาะ", "desc": "ที่ราบสูงเดกข่าน (ดินลาวาภูเขาไฟเหมาะปลูกฝ้าย) ขนาบด้วยเทือกเขาฆาฏตะวันตก–ตะวันออก และเกาะศรีลังกา–มัลดีฟส์ ได้รับอิทธิพลลมมรสุมตะวันตกเฉียงใต้"}], "timeline": [{"era": "ราว 2500–1500 ปีก่อน ค.ศ.", "title": "อารยธรรมลุ่มน้ำสินธุ", "desc": "เมืองฮารัปปาและโมเฮนโจดาโร วางผังเมืองตาราง มีระบบระบายน้ำและห้องอาบน้ำสาธารณะ ใช้ตราประทับค้าขาย"}, {"era": "ราว 1500–500 ปีก่อน ค.ศ.", "title": "ยุคพระเวทและพุทธกาล", "desc": "ชาวอารยันอพยพผ่านช่องเขาไคเบอร์ นำคัมภีร์พระเวท ภาษาสันสกฤต และระบบวรรณะเข้ามา ต่อมากำเนิดพระพุทธศาสนาและศาสนาเชน"}, {"era": "322 ปีก่อน ค.ศ. – ค.ศ. 550", "title": "จักรวรรดิเมารยะ และ คุปตะ", "desc": "พระเจ้าอโศกมหาราช (เมารยะ) เผยแผ่พระพุทธศาสนาด้วยธรรมวิชัย • สมัยคุปตะเป็น 'ยุคทองของอินเดีย' รุ่งเรืองด้านคณิตศาสตร์ (เลขศูนย์) ดาราศาสตร์ และศิลปะ"}, {"era": "ค.ศ. 1526–1857", "title": "จักรวรรดิโมกุล", "desc": "ราชวงศ์มุสลิมที่ผสานศิลปะเปอร์เซีย–อินเดีย พระเจ้าอักบาร์ทรงส่งเสริมขันติธรรมทางศาสนา พระเจ้าชาห์ชะฮันสร้าง 'ทัชมาฮาล'"}, {"era": "ค.ศ. 1757–1947", "title": "ยุคอาณานิคมและการเรียกร้องเอกราช", "desc": "อังกฤษเข้าปกครองผ่านบริษัทอินเดียตะวันออก • มหาตมะ คานธี นำแนวทาง 'สัตยาเคราะห์–อหิงสา' สู้จนได้เอกราช ค.ศ. 1947 แต่เกิดการแบ่งประเทศเป็นอินเดียและปากีสถาน (ต่อมาบังกลาเทศแยกตัว ค.ศ. 1971)"}], "society_econ": [{"icon": "🕉️", "title": "สังคมและระบบวรรณะ", "desc": "เดิมแบ่ง 4 วรรณะ (พราหมณ์ กษัตริย์ แพศย์ ศูทร) และกลุ่มจัณฑาล ปัจจุบันกฎหมายอินเดียยกเลิกการเลือกปฏิบัติทางวรรณะแล้ว แต่ยังหลงเหลืออิทธิพลในวิถีชีวิตบางพื้นที่"}, {"icon": "🌾", "title": "เกษตรกรรมและการปฏิวัติเขียว", "desc": "พึ่งพาลมมรสุมเป็นหลัก อินเดียใช้ 'การปฏิวัติเขียว' (เมล็ดพันธุ์ใหม่ ชลประทาน ปุ๋ย) จนผลิตอาหารเลี้ยงประชากรพันล้านได้ ส่วนบังกลาเทศเด่นปอกระเจา และศรีลังกาเด่นชาซีลอน"}, {"icon": "💻", "title": "เศรษฐกิจยุคใหม่และซอฟต์แวร์", "desc": "อินเดียก้าวสู่ฐานอุตสาหกรรมซอฟต์แวร์และไอทีระดับโลกที่เมือง 'บังกาลอร์' (ซิลิคอนแวลลีย์แห่งอินเดีย) รวมถึงอุตสาหกรรมยาและภาพยนตร์ 'บอลลีวูด' ที่มุมไบ"}, {"icon": "🌿", "title": "การพัฒนาอย่างยั่งยืนและการท่องเที่ยว", "desc": "ภูฏานใช้ดัชนีความสุขมวลรวมประชาชาติ (GNH) มัลดีฟส์และเนปาลพึ่งพาการท่องเที่ยวทางทะเลและภูเขาหิมาลัย"}]}, "stations": [{"id": 1, "code": "STN-01", "name": "หิมาลัย & ช่องเขาไคเบอร์", "subtitle": "ภูมิประเทศ 3 เขต • ลมมรสุม • 8 ประเทศ", "icon": "🏔️", "relicIcon": "🧭", "relicName": "เข็มทิศมรสุม", "npcName": "นายด่านช่องเขาไคเบอร์", "npcIcon": "👳‍♂️", "color": "#38bdf8"}, {"id": 2, "code": "STN-02", "name": "ลุ่มน้ำสินธุ – คงคา", "subtitle": "ฮารัปปา • อารยัน • เมารยะ • ยุคทองคุปตะ", "icon": "🏛️", "relicIcon": "🏺", "relicName": "ตราประทับสินธุ", "npcName": "นักโบราณคดีโมเฮนโจดาโร", "npcIcon": "🧑‍🏫", "color": "#a78bfa"}, {"id": 3, "code": "STN-03", "name": "เดลี – อัครา", "subtitle": "จักรวรรดิโมกุล • ศิลปะ • ศาสนาและวรรณะ", "icon": "🕌", "relicIcon": "🕌", "relicName": "โมเดลทัชมาฮาล", "npcName": "สถาปนิกหลวงแห่งอัครา", "npcIcon": "🧕", "color": "#f472b6"}, {"id": 4, "code": "STN-04", "name": "โคลอมโบ – มัลดีฟส์", "subtitle": "การค้าทางทะเล • อาณานิคม • คานธี • เอกราช", "icon": "⚓", "relicIcon": "🌶️", "relicName": "หีบเครื่องเทศซีลอน", "npcName": "กัปตันท่าเรือโคลอมโบ", "npcIcon": "⛵", "color": "#2dd4bf"}, {"id": 5, "code": "STN-05", "name": "บังกาลอร์ – มุมไบ", "subtitle": "ปฏิวัติเขียว • ไอทีบังกาลอร์ • บอลลีวูด • GNH", "icon": "💻", "relicIcon": "💾", "relicName": "ชิปไอทีบังกาลอร์", "npcName": "วิศวกรซอฟต์แวร์บังกาลอร์", "npcIcon": "👩‍💻", "color": "#fbbf24"}], "dispatch": [{"id": "d1_01", "station": 1, "domain": "geo", "cargoTitle": "🏔️ ขบวนหินเทือกเขาหิมาลัย", "cargoDesc": "เทือกเขาสูงชันทอดยาวเป็นปราการกั้นความหนาวและเป็นต้นน้ำสายใหญ่", "prompt": "สับรางส่งขบวนนี้เข้าเขตภูมิประเทศใด?", "platforms": ["เขตภูเขาสูงทางตอนเหนือ", "เขตที่ราบลุ่มแม่น้ำตอนกลาง", "เขตที่ราบสูงคาบสมุทรและหมู่เกาะ"], "answer": 0, "hint": "หิมาลัยอยู่ทางเหนือสุดของอนุทวีปอินเดีย", "explain": "เทือกเขาหิมาลัยตั้งอยู่ในเขตภูเขาสูงทางตอนเหนือ ทำหน้าที่กั้นลมหนาวจากเอเชียกลางและเป็นแหล่งต้นน้ำสินธุ–คงคา"}, {"id": "d1_02", "station": 1, "domain": "geo", "cargoTitle": "🌾 ขบวนดินตะกอนสินธุ–คงคา", "cargoDesc": "พื้นที่ราบกว้างใหญ่ ดินอุดมสมบูรณ์ มีประชากรอาศัยหนาแน่นที่สุด", "prompt": "สับรางส่งเข้าเขตภูมิประเทศใด?", "platforms": ["เขตที่ราบลุ่มแม่น้ำตอนกลาง", "เขตภูเขาสูงทางตอนเหนือ", "เขตที่ราบสูงคาบสมุทรและหมู่เกาะ"], "answer": 0, "hint": "เป็นพื้นที่ที่แม่น้ำสินธุ คงคา และพรหมบุตรไหลผ่าน", "explain": "ที่ราบลุ่มแม่น้ำสินธุ–คงคา–พรหมบุตร อยู่ตอนกลางของภูมิภาค เป็นอู่ข้าวอู่น้ำและแหล่งตั้งถิ่นฐานหนาแน่นที่สุด"}, {"id": "d1_03", "station": 1, "domain": "geo", "cargoTitle": "🌋 ขบวนดินลาวาที่ราบสูงเดกข่าน", "cargoDesc": "พื้นที่รูปสามเหลี่ยมทางตอนใต้ของอินเดีย ขนาบด้วยเทือกเขาฆาฏ", "prompt": "สับรางส่งเข้าเขตภูมิประเทศใด?", "platforms": ["เขตที่ราบสูงคาบสมุทรและหมู่เกาะ", "เขตภูเขาสูงทางตอนเหนือ", "เขตที่ราบลุ่มแม่น้ำตอนกลาง"], "answer": 0, "hint": "ที่ราบสูงเดกข่านอยู่บริเวณคาบสมุทรอินเดียตอนใต้", "explain": "ที่ราบสูงเดกข่านอยู่ในเขตที่ราบสูงคาบสมุทรและหมู่เกาะ มีดินลาวาภูเขาไฟสีดำที่เหมาะแก่การปลูกฝ้าย"}, {"id": "d1_04", "station": 1, "domain": "geo", "cargoTitle": "🚪 ขบวนยุทธศาสตร์ช่องเขาไคเบอร์", "cargoDesc": "เส้นทางข้ามเทือกเขาฮินดูกูชที่กลุ่มคนและพ่อค้าใช้เดินทัพเข้าสู่อนุทวีป", "prompt": "ช่องเขาไคเบอร์เชื่อมระหว่างประเทศใด?", "platforms": ["อัฟกานิสถาน – ปากีสถาน", "ศรีลังกา – มัลดีฟส์", "เนปาล – บังกลาเทศ", "ภูฏาน – ศรีลังกา"], "answer": 0, "hint": "ตั้งอยู่ทางตะวันตกเฉียงเหนือของเอเชียใต้", "explain": "ช่องเขาไคเบอร์อยู่บริเวณพรมแดนอัฟกานิสถานและปากีสถาน เป็นประตูประวัติศาสตร์ที่ชาวอารยันและกองทัพต่างๆ ใช้เดินทางเข้าเอเชียใต้"}, {"id": "d1_05", "station": 1, "domain": "geo", "cargoTitle": "⛰️ ขบวนนักปีนเขายอดเอเวอเรสต์", "cargoDesc": "ประเทศไม่มีทางออกทะเล เป็นที่ตั้งยอดเขาสูงที่สุดในโลกและลุมพินีวัน", "prompt": "สับรางส่งเข้าสถานีประเทศใด?", "platforms": ["เนปาล (Nepal)", "ภูฏาน (Bhutan)", "อัฟกานิสถาน (Afghanistan)", "ปากีสถาน (Pakistan)"], "answer": 0, "hint": "เมืองหลวงคือกาฐมาณฑุ และเป็นสถานที่ประสูติของพระพุทธเจ้า", "explain": "เนปาลเป็นที่ตั้งของยอดเขาเอเวอเรสต์และลุมพินีวัน มีภูมิประเทศเป็นภูเขาสูงและไม่มีทางออกสู่ทะเล"}, {"id": "d1_06", "station": 1, "domain": "geo", "cargoTitle": "🌊 ขบวนสามเหลี่ยมปากแม่น้ำคงคา", "cargoDesc": "พื้นที่ราบลุ่มต่ำริมอ่าวเบงกอล เสี่ยงอุทกภัยและพายุไซโคลนบ่อยครั้ง", "prompt": "สับรางส่งเข้าสถานีประเทศใด?", "platforms": ["บังกลาเทศ (Bangladesh)", "เนปาล (Nepal)", "ภูฏาน (Bhutan)", "อัฟกานิสถาน (Afghanistan)"], "answer": 0, "hint": "เมืองหลวงคือธากา อยู่บริเวณปากแม่น้ำคงคา–พรหมบุตร", "explain": "บังกลาเทศตั้งอยู่บนดินดอนสามเหลี่ยมปากแม่น้ำคงคา–พรหมบุตร จึงมีดินอุดมสมบูรณ์มากแต่เผชิญน้ำท่วมและไซโคลนบ่อย"}, {"id": "d1_07", "station": 1, "domain": "geo", "cargoTitle": "🏝️ ขบวนหมู่เกาะปะการังอะทอลล์", "cargoDesc": "ประเทศขนาดเล็กที่สุดในเอเชีย เสี่ยงจมน้ำจากภาวะโลกร้อน", "prompt": "สับรางส่งเข้าสถานีประเทศใด?", "platforms": ["มัลดีฟส์ (Maldives)", "ศรีลังกา (Sri Lanka)", "บังกลาเทศ (Bangladesh)", "ภูฏาน (Bhutan)"], "answer": 0, "hint": "เมืองหลวงคือมาเล ประกอบด้วยหมู่เกาะปะการังกว่าพันเกาะ", "explain": "มัลดีฟส์เป็นประเทศหมู่เกาะปะการังกลางมหาสมุทรอินเดีย มีขนาดพื้นที่เล็กที่สุดในเอเชียและอยู่สูงจากระดับน้ำทะเลไม่มาก"}, {"id": "d1_08", "station": 1, "domain": "geo", "cargoTitle": "🌧️ ขบวนลมมรสุมตะวันตกเฉียงใต้", "cargoDesc": "ลมพัดจากมหาสมุทรอินเดียเข้าสู่แผ่นดินช่วงเดือนมิถุนายน–กันยายน", "prompt": "ลมมรสุมนี้ส่งผลต่อเอเชียใต้อย่างไร?", "platforms": ["นำพาฝนตกชุกหล่อเลี้ยงเกษตรกรรม", "ทำให้หิมะตกหนักทั่วเกาะศรีลังกา", "พัดเอาอากาศแห้งแล้งจากไซบีเรียเข้ามา"], "answer": 0, "hint": "ลมที่พัดมาจากมหาสมุทรจะหอบความชื้นจำนวนมากเข้ามา", "explain": "ลมมรสุมตะวันตกเฉียงใต้พัดความชื้นจากมหาสมุทรอินเดียเข้ามาปะทะภูเขา ทำให้เกิดฤดูฝนที่เป็นหัวใจของการเกษตรในเอเชียใต้"}, {"id": "d1_09", "station": 1, "domain": "geo", "cargoTitle": "🧭 ขบวนคำเรียก 'อนุทวีปอินเดีย'", "cargoDesc": "เหตุใดภูมิภาคเอเชียใต้จึงได้รับสมญานามว่า 'อนุทวีป (Subcontinent)'?", "prompt": "สับรางเลือกเหตุผลทางภูมิศาสตร์ที่ถูกต้อง!", "platforms": ["มีเทือกเขาและมหาสมุทรกั้นแยกเด่นชัด", "เป็นทวีปที่เพิ่งลอยแยกออกจากออสเตรเลีย", "มีประเทศสมาชิกเพียงประเทศเดียวคืออินเดีย"], "answer": 0, "hint": "ทางเหนือมีเทือกเขาหิมาลัยกั้น ทางใต้มีมหาสมุทรอินเดียล้อมรอบ", "explain": "เอเชียใต้มีลักษณะคล้ายทวีปย่อยเพราะมีเทือกเขาสูงกั้นทางเหนือและมหาสมุทรล้อมทางใต้ ทำให้มีเอกลักษณ์ทางภูมิศาสตร์และวัฒนธรรมชัดเจน"}, {"id": "d1_10", "station": 1, "domain": "geo", "cargoTitle": "🗺️ ขบวนตรวจพรมแดน 3 ชาติไร้ทางออกทะเล", "cargoDesc": "กลุ่มประเทศ Landlocked ในเอเชียใต้ที่ต้องพึ่งท่าเรือเพื่อนบ้าน", "prompt": "กลุ่มใดคือประเทศที่ไม่มีทางออกทะเลทั้ง 3 แห่ง?", "platforms": ["เนปาล • ภูฏาน • อัฟกานิสถาน", "อินเดีย • ปากีสถาน • บังกลาเทศ", "ศรีลังกา • มัลดีฟส์ • บังกลาเทศ"], "answer": 0, "hint": "ลองตัดประเทศเกาะและประเทศริมมหาสมุทรอินเดียออก", "explain": "เนปาล ภูฏาน และอัฟกานิสถาน ล้วนตั้งอยู่ในเขตภูเขาสูงและที่ราบสูงตอนใน ไม่มีอาณาเขตติดทะเล"}, {"id": "d2_01", "station": 2, "domain": "hist", "cargoTitle": "🧱 ขบวนผังเมืองตารางและท่อระบายน้ำ", "cargoDesc": "เมืองโบราณสร้างด้วยอิฐเผา มีสระอาบน้ำสาธารณะและยุ้งฉางใหญ่", "prompt": "สับรางส่งเข้ายุคสมัยใด?", "platforms": ["อารยธรรมลุ่มน้ำสินธุ (ฮารัปปา–โมเฮนโจดาโร)", "จักรวรรดิโมกุล", "ยุคอาณานิคมอังกฤษ"], "answer": 0, "hint": "เป็นอารยธรรมเมืองที่เก่าแก่ที่สุดในเอเชียใต้ (ปัจจุบันอยู่ในปากีสถาน)", "explain": "ฮารัปปาและโมเฮนโจดาโรในอารยธรรมลุ่มน้ำสินธุโดดเด่นด้านผังเมืองที่เป็นระเบียบและระบบสุขาภิบาลล้ำยุค"}, {"id": "d2_02", "station": 2, "domain": "hist", "cargoTitle": "📜 ขบวนคัมภีร์พระเวทและภาษาสันสกฤต", "cargoDesc": "ชนกลุ่มอพยพผ่านช่องเขาไคเบอร์ นำความเชื่อพราหมณ์และมหากาพย์เข้ามา", "prompt": "ผู้สร้างสรรค์มรดกชุดนี้คือชนกลุ่มใด?", "platforms": ["ชาวอารยัน (Aryan)", "ชาวมองโกล", "ชาวดราวิเดียนโบราณ", "พ่อค้าโปรตุเกส"], "answer": 0, "hint": "ชนกลุ่มนี้อพยพจากเอเชียกลางเข้ามาตั้งถิ่นฐานในลุ่มน้ำสินธุ–คงคา", "explain": "ชาวอารยันนำภาษาสันสกฤต คัมภีร์พระเวท และระบบวรรณะเข้ามาวางรากฐานวัฒนธรรมอินเดียในยุคพระเวท"}, {"id": "d2_03", "station": 2, "domain": "hist", "cargoTitle": "🦁 ขบวนเสาหินจารึกธรรมวิชัย", "cargoDesc": "จักรพรรดิผู้กลับใจหลังสงครามแคว้นกลิงคะ หันมาเผยแผ่พระพุทธศาสนา", "prompt": "สับรางส่งเข้าสู่ราชวงศ์ใด?", "platforms": ["ราชวงศ์เมารยะ (พระเจ้าอโศกมหาราช)", "ราชวงศ์คุปตะ", "ราชวงศ์โมกุล"], "answer": 0, "hint": "ทรงส่งสมณทูตออกเผยแผ่พระพุทธศาสนารวมถึงดินแดนสุวรรณภูมิ", "explain": "พระเจ้าอโศกมหาราชแห่งราชวงศ์เมารยะทรงเปลี่ยนจากการรบ (ยุทธวิชัย) เป็นการชนะด้วยธรรม (ธรรมวิชัย) และส่งสมณทูตเผยแผ่พุทธศาสนา"}, {"id": "d2_04", "station": 2, "domain": "hist", "cargoTitle": "🔢 ขบวนเลขศูนย์ (0) และระบบทศนิยม", "cargoDesc": "ยุคทองของอินเดีย รุ่งเรืองด้านคณิตศาสตร์ ดาราศาสตร์ แพทย์ และศิลปะ", "prompt": "สับรางส่งเข้าสู่ยุคสมัยใด?", "platforms": ["จักรวรรดิคุปตะ (ยุคทองอินเดีย)", "อารยธรรมฮารัปปา", "สมัยสุลต่านเดลี"], "answer": 0, "hint": "เป็นยุคที่อารยภฏะคำนวณค่าพายและอธิบายการหมุนของโลกได้", "explain": "สมัยจักรวรรดิคุปตะ (ค.ศ. 320–550) ได้รับการยกย่องว่าเป็น 'ยุคทองของอินเดีย' มีความก้าวหน้าสูงสุดด้านวิทยาการและศิลปะ"}, {"id": "d2_05", "station": 2, "domain": "hist", "cargoTitle": "☸️ ขบวนพระพุทธรูปศิลปะคันธาระ", "cargoDesc": "การสร้างพระพุทธรูปรุ่นแรกๆ ที่ได้รับอิทธิพลศิลปะกรีกผสมอินเดีย", "prompt": "เกิดขึ้นโดดเด่นในสมัยราชวงศ์ใด?", "platforms": ["ราชวงศ์กุษาณะ (พระเจ้ากนิษกะ)", "อารยธรรมโมเฮนโจดาโร", "ราชวงศ์โมกุล"], "answer": 0, "hint": "เชื่อมโยงเส้นทางสายไหมทางตะวันตกเฉียงเหนือของอินเดีย", "explain": "ในสมัยราชวงศ์กุษาณะเกิดการผสานศิลปะกรีก–โรมันกับพุทธศิลป์อินเดีย จนเกิดพระพุทธรูปแบบคันธาระ"}, {"id": "d2_06", "station": 2, "domain": "hist", "cargoTitle": "📖 ขบวนมหากาพย์รามายณะและมหาภารตะ", "cargoDesc": "วรรณกรรมสันสกฤตอันยิ่งใหญ่ที่เป็นต้นเค้าของ 'รามเกียรติ์' ในไทย", "prompt": "มหากาพย์ทั้งสองเรื่องถือกำเนิดในยุคใด?", "platforms": ["ยุคมหากาพย์ (หลังยุคพระเวท)", "ยุคอาณานิคมอังกฤษ", "ยุคสาธารณรัฐอินเดีย"], "answer": 0, "hint": "เกิดก่อนสมัยจักรวรรดิโมกุลและสะท้อนวิถีชีวิตชาวอารยัน", "explain": "รามายณะและมหาภารตะเป็นวรรณกรรมสำคัญในยุคมหากาพย์ ซึ่งส่งอิทธิพลต่อวรรณคดีและนาฏศิลป์ทั่วเอเชียตะวันออกเฉียงใต้"}, {"id": "d2_07", "station": 2, "domain": "hist", "cargoTitle": "🏫 ขบวนมหาวิทยาลัยนาลันทา", "cargoDesc": "ศูนย์กลางการศึกษาพระพุทธศาสนาและวิทยาการระดับนานาชาติแห่งแรกๆ ของโลก", "prompt": "รุ่งเรืองอย่างมากตั้งแต่สมัยใด?", "platforms": ["สมัยจักรวรรดิคุปตะ", "สมัยอารยธรรมลุ่มน้ำสินธุ", "สมัยบริษัทอินเดียตะวันออก"], "answer": 0, "hint": "หลวงจีนเหี้ยนจัง (พระถังซัมจั๋ง) เคยเดินทางมาศึกษาที่นี่", "explain": "มหาวิทยาลัยนาลันทาก่อตั้งและรุ่งเรืองตั้งแต่สมัยคุปตะ เป็นแหล่งศึกษาของพระสงฆ์และนักปราชญ์จากทั่วเอเชีย"}, {"id": "d2_08", "station": 2, "domain": "hist", "cargoTitle": "🏺 ขบวนตราประทับหินสบู่รูปสัตว์", "cargoDesc": "หลักฐานสำคัญที่มีอักษรภาพซึ่งนักโบราณคดียังถอดความได้ไม่สมบูรณ์", "prompt": "หลักฐานนี้พบจากอารยธรรมใด?", "platforms": ["อารยธรรมลุ่มน้ำสินธุ", "จักรวรรดิเมารยะ", "จักรวรรดิโมกุล"], "answer": 0, "hint": "พบคู่กับการค้าขายระหว่างลุ่มน้ำสินธุกับเมโสโปเตเมีย", "explain": "ตราประทับหินสบู่เป็นหลักฐานเด่นของอารยธรรมลุ่มน้ำสินธุ ใช้ประทับรับรองสินค้าที่ค้าขายไกลถึงเมโสโปเตเมีย"}, {"id": "d2_09", "station": 2, "domain": "hist", "cargoTitle": "🪷 ขบวนปฏิรูปความเชื่อสู่ทางสายกลาง", "cargoDesc": "ศาสนาที่ปฏิเสธระบบวรรณะและพิธีบูชายัญ เน้นปัญญาและหลักอริยสัจ 4", "prompt": "ศาสนาใดที่ถือกำเนิดในลุ่มน้ำคงคาราวศตวรรษที่ 6 ก่อน ค.ศ.?", "platforms": ["พระพุทธศาสนา", "ศาสนาอิสลาม", "ศาสนาคริสต์"], "answer": 0, "hint": "พระศาสดาคือเจ้าชายสิทธัตถะแห่งกรุงกบิลพัสดุ์", "explain": "พระพุทธศาสนาถือกำเนิดในชมพูทวีป (ลุ่มน้ำคงคา) เป็นการปฏิรูปความเชื่อที่เปิดโอกาสให้คนทุกวรรณะพ้นทุกข์ได้อย่างเท่าเทียม"}, {"id": "d2_10", "station": 2, "domain": "hist", "cargoTitle": "⚔️ ขบวนผู้รวมอินเดียครั้งแรก", "cargoDesc": "กษัตริย์ผู้ขับไล่อิทธิพลกรีกและก่อตั้งจักรวรรดิแรกที่ยิ่งใหญ่ในอินเดีย", "prompt": "สับรางส่งเข้าสู่พระนามผู้สถาปนาราชวงศ์เมารยะ!", "platforms": ["พระเจ้าจันทรคุปต์ เมารยะ", "พระเจ้าชาห์ชะฮัน", "มหาตมะ คานธี"], "answer": 0, "hint": "ทรงเป็นพระอัยกา (ปู่) ของพระเจ้าอโศกมหาราช", "explain": "พระเจ้าจันทรคุปต์ เมารยะ ทรงรวบรวมแคว้นต่างๆ ทางตอนเหนือของอินเดียและสถาปนาจักรวรรดิเมารยะขึ้นเป็นครั้งแรก"}, {"id": "d3_01", "station": 3, "domain": "hist", "cargoTitle": "🕌 ขบวนหินอ่อนสีขาวทัชมาฮาล", "cargoDesc": "อนุสรณ์สถานแห่งความรักริมแม่น้ำยมุนา เมืองอัครา ศิลปะเปอร์เซีย–อินเดีย", "prompt": "สร้างขึ้นในสมัยจักรวรรดิใด?", "platforms": ["จักรวรรดิโมกุล (พระเจ้าชาห์ชะฮัน)", "จักรวรรดิคุปตะ", "จักรวรรดิเมารยะ"], "answer": 0, "hint": "สร้างเพื่อรำลึกถึงพระนางมุมตัซ มะฮัล", "explain": "ทัชมาฮาลสร้างในสมัยพระเจ้าชาห์ชะฮันแห่งจักรวรรดิโมกุล เป็นสุดยอดสถาปัตยกรรมอินโด–อิสลามของโลก"}, {"id": "d3_02", "station": 3, "domain": "hist", "cargoTitle": "⚖️ ขบวนนโยบายขันติธรรมทางศาสนา", "cargoDesc": "จักรพรรดิโมกุลผู้ยกเลิกภาษีชาวฮินดูและเปิดโอกาสให้คนต่างศาสนาเข้ารับราชการ", "prompt": "สับรางส่งเข้าสู่รัชสมัยของจักรพรรดิพระองค์ใด?", "platforms": ["พระเจ้าอักบาร์มหาราช", "พระเจ้าอโศกมหาราช", "พระเจ้าออรังเซบ"], "answer": 0, "hint": "ทรงได้รับสมญานามว่า 'มหาราช' แห่งราชวงศ์โมกุล", "explain": "พระเจ้าอักบาร์มหาราชทรงสร้างความสมานฉันท์ระหว่างชาวมุสลิมและฮินดู ทำให้จักรวรรดิโมกุลมั่นคงและรุ่งเรืองที่สุด"}, {"id": "d3_03", "station": 3, "domain": "hist", "cargoTitle": "🏰 ขบวนหอคอยกุตับมินาร์ (Qutb Minar)", "cargoDesc": "หลักฐานการแผ่ขยายอำนาจของรัฐอิสลามยุคแรกในอินเดียตอนเหนือ", "prompt": "สร้างขึ้นในยุคใดก่อนสมัยโมกุล?", "platforms": ["สมัยสุลต่านแห่งเดลี", "สมัยอารยธรรมลุ่มน้ำสินธุ", "สมัยอาณานิคมอังกฤษ"], "answer": 0, "hint": "เป็นยุครัฐอิสลามที่มีศูนย์กลางอยู่ที่เมืองเดลี (ค.ศ. 1206–1526)", "explain": "สมัยสุลต่านแห่งเดลีเป็นช่วงที่วัฒนธรรมและสถาปัตยกรรมอิสลามเริ่มหยั่งรากลึกในอินเดียตอนเหนือ ก่อนเข้าสู่สมัยโมกุล"}, {"id": "d3_04", "station": 3, "domain": "hist", "cargoTitle": "📉 ขบวนความแตกแยกปลายยุคโมกุล", "cargoDesc": "นโยบายเคร่งครัดทางศาสนาและเก็บภาษีชาวฮินดูใหม่ ทำให้แคว้นต่างๆ กบฏ", "prompt": "เหตุการณ์นี้เร่งความเสื่อมของโมกุลในสมัยใด?", "platforms": ["สมัยพระเจ้าออรังเซบ", "สมัยพระเจ้าอักบาร์มหาราช", "สมัยพระเจ้าบาร์บูร์"], "answer": 0, "hint": "ทรงเป็นกษัตริย์องค์สุดท้ายในกลุ่ม 'โมกุลผู้ยิ่งใหญ่ทั้ง 6'", "explain": "การยกเลิกนโยบายขันติธรรมและการทำสงครามยืดเยื้อในสมัยพระเจ้าออรังเซบทำให้จักรวรรดิโมกุลอ่อนแอและเปิดช่องให้ชาติตะวันตกแทรกแซง"}, {"id": "d3_05", "station": 3, "domain": "soc", "cargoTitle": "📿 ขบวนผู้ประกอบพิธีกรรมและนักบวช", "cargoDesc": "ชนชั้นสูงสุดในระบบวรรณะดั้งเดิม มีหน้าที่ศึกษาคัมภีร์พระเวทและสั่งสอน", "prompt": "สับรางส่งเข้าวรรณะใด?", "platforms": ["วรรณะพราหมณ์", "วรรณะกษัตริย์", "วรรณะแพศย์", "วรรณะศูทร"], "answer": 0, "hint": "เชื่อว่ากำเนิดจากพระโอษฐ์ของพระพรหม", "explain": "วรรณะพราหมณ์คือกลุ่มนักบวชและผู้รู้คัมภีร์ ทำหน้าที่ประกอบพิธีกรรมและถ่ายทอดความรู้ทางศาสนา"}, {"id": "d3_06", "station": 3, "domain": "soc", "cargoTitle": "🛡️ ขบวนนักรบและผู้ปกครองบ้านเมือง", "cargoDesc": "ชนชั้นที่มีหน้าที่ป้องกันอาณาจักร บริหารราชการ และรักษาความสงบ", "prompt": "สับรางส่งเข้าวรรณะใด?", "platforms": ["วรรณะกษัตริย์", "วรรณะพราหมณ์", "วรรณะแพศย์", "วรรณะศูทร"], "answer": 0, "hint": "เชื่อว่ากำเนิดจากพระพาหา (แขน) ของพระพรหม", "explain": "วรรณะกษัตริย์มีบทบาทเป็นนักรบและผู้ปกครอง เพื่อคุ้มครองประชาชนและบริหารบ้านเมือง"}, {"id": "d3_07", "station": 3, "domain": "soc", "cargoTitle": "⚖️ ขบวนพ่อค้าและเกษตรกรผู้สร้างเศรษฐกิจ", "cargoDesc": "กลุ่มผู้ทำการค้าขาย คหบดี ช่างฝีมือ และเกษตรกรรมในสังคมโบราณ", "prompt": "สับรางส่งเข้าวรรณะใด?", "platforms": ["วรรณะแพศย์", "วรรณะพราหมณ์", "วรรณะกษัตริย์", "วรรณะศูทร"], "answer": 0, "hint": "อยู่ลำดับที่ 3 ในระบบวรรณะ 4", "explain": "วรรณะแพศย์คือกลุ่มพ่อค้า เกษตรกร และผู้ประกอบอาชีพด้านเศรษฐกิจที่เป็นกำลังสำคัญในการผลิต"}, {"id": "d3_08", "station": 3, "domain": "soc", "cargoTitle": "🔨 ขบวนกรรมกรและผู้ใช้แรงงานรับใช้", "cargoDesc": "ชนชั้นลำดับที่ 4 ในระบบวรรณะเดิม ทำหน้าที่รับจ้างและใช้แรงงาน", "prompt": "สับรางส่งเข้าวรรณะใด?", "platforms": ["วรรณะศูทร", "วรรณะแพศย์", "วรรณะกษัตริย์", "วรรณะพราหมณ์"], "answer": 0, "hint": "เป็นวรรณะล่างสุดใน 4 วรรณะหลัก (ไม่นับกลุ่มนอกวรรณะ)", "explain": "วรรณะศูทรคือกลุ่มผู้ใช้แรงงานและผู้รับใช้ ส่วนผู้ที่อยู่นอกระบบ 4 วรรณะเรียกว่า จัณฑาล (หรือดาลิต)"}, {"id": "d3_09", "station": 3, "domain": "soc", "cargoTitle": "🕌 ขบวนศาสนาหลักของปากีสถานและบังกลาเทศ", "cargoDesc": "ประชากรส่วนใหญ่ของปากีสถาน บังกลาเทศ มัลดีฟส์ และอัฟกานิสถานนับถือ", "prompt": "สับรางส่งเข้าศาสนาใด?", "platforms": ["ศาสนาอิสลาม", "ศาสนาพราหมณ์–ฮินดู", "พระพุทธศาสนา", "ศาสนาซิกข์"], "answer": 0, "hint": "เป็นปัจจัยสำคัญที่นำไปสู่การแบ่งแยกประเทศเมื่อปี ค.ศ. 1947", "explain": "ศาสนาอิสลามเป็นศาสนาหลักของปากีสถาน บังกลาเทศ มัลดีฟส์ และอัฟกานิสถาน ส่วนอินเดียและเนปาลส่วนใหญ่นับถือฮินดู"}, {"id": "d3_10", "station": 3, "domain": "soc", "cargoTitle": "☸️ ขบวนศาสนาหลักของศรีลังกาและภูฏาน", "cargoDesc": "ศรีลังกานับถือนิกายเถรวาท ส่วนภูฏานนับถือนิกายวัชรยาน (มหายาน)", "prompt": "สับรางส่งเข้าศาสนาใด?", "platforms": ["พระพุทธศาสนา", "ศาสนาอิสลาม", "ศาสนาพราหมณ์–ฮินดู"], "answer": 0, "hint": "เป็นศาสนาที่แพร่จากอินเดียไปเจริญรุ่งเรืองมั่นคงในสองประเทศนี้", "explain": "แม้พระพุทธศาสนาจะเสื่อมลงในอินเดียช่วงหนึ่ง แต่ยังคงเป็นศาสนาหลักและรากฐานวัฒนธรรมของศรีลังกาและภูฏานจนถึงปัจจุบัน"}, {"id": "d4_01", "station": 4, "domain": "geo", "cargoTitle": "⛵ ขบวนเรือใบเส้นทางมหาสมุทรอินเดีย", "cargoDesc": "เกาะรูปหยดน้ำจุดแวะพักเรือสินค้ายุโรป–เอเชีย แหล่งอบเชยและชาชั้นดี", "prompt": "เมืองท่าโคลอมโบตั้งอยู่ในประเทศใด?", "platforms": ["ศรีลังกา (Sri Lanka)", "มัลดีฟส์ (Maldives)", "บังกลาเทศ (Bangladesh)", "ปากีสถาน (Pakistan)"], "answer": 0, "hint": "เดิมฝรั่งเรียกว่า 'ซีลอน (Ceylon)'", "explain": "ศรีลังกา (เดิมชื่อซีลอน) ตั้งอยู่บนจุดยุทธศาสตร์การเดินเรือในมหาสมุทรอินเดีย จึงเป็นที่หมายปองของชาติตะวันตก"}, {"id": "d4_02", "station": 4, "domain": "geo", "cargoTitle": "🌴 ขบวนประมงและรีสอร์ตกลางทะเล", "cargoDesc": "ประเทศในมหาสมุทรอินเดียที่ไม่มีแม่น้ำสายใหญ่ อาศัยการกลั่นน้ำทะเลและฝน", "prompt": "สับรางส่งเข้าประเทศใด?", "platforms": ["มัลดีฟส์ (Maldives)", "เนปาล (Nepal)", "อัฟกานิสถาน (Afghanistan)"], "answer": 0, "hint": "เป็นประเทศหมู่เกาะปะการังทางตะวันตกเฉียงใต้ของอินเดีย", "explain": "มัลดีฟส์ประกอบด้วยหมู่เกาะปะการังขนาดเล็ก จึงไม่มีแม่น้ำสายยาว และพึ่งพาเศรษฐกิจการท่องเที่ยวทางทะเลเป็นหลัก"}, {"id": "d4_03", "station": 4, "domain": "geo", "cargoTitle": "🚢 ขบวนเส้นทางเดินเรืออ้อมแหลมกู๊ดโฮป", "cargoDesc": "นักเดินเรือยุโรปคนแรกที่แล่นเรือมาถึงเมืองกาลิกัต (อินเดีย) ในปี ค.ศ. 1498", "prompt": "สับรางเลือกชาติตะวันตกชาติแรกที่เข้าถึงอินเดียทางทะเล!", "platforms": ["โปรตุเกส (วาสโก ดา กามา)", "อังกฤษ", "ฝรั่งเศส", "สเปน"], "answer": 0, "hint": "นำโดย วาสโก ดา กามา เปิดฉากยุคการค้าเครื่องเทศทางทะเล", "explain": "วาสโก ดา กามา ชาวโปรตุเกส เดินเรืออ้อมทวีปแอฟริกามาถึงอินเดียได้สำเร็จในปี ค.ศ. 1498 เปิดเส้นทางการค้ายุโรป–เอเชียใต้"}, {"id": "d4_04", "station": 4, "domain": "hist", "cargoTitle": "🏢 ขบวนบริษัทอินเดียตะวันออก (EIC)", "cargoDesc": "เริ่มต้นจากบริษัทการค้า ก่อนขยายอำนาจยึดครองดินแดนและเก็บภาษีในอินเดีย", "prompt": "เป็นเครื่องมือขยายอำนาจของชาติมหาอำนาจใด?", "platforms": ["อังกฤษ (สหราชอาณาจักร)", "รัสเซีย", "สเปน", "เยอรมนี"], "answer": 0, "hint": "ต่อมาอินเดียถูกยกเป็น 'เพชรยอดมงกุฎ' ของจักรวรรดินี้", "explain": "บริษัทอินเดียตะวันออกของอังกฤษ (British East India Company) เริ่มจากการค้าขายแล้วก้าวสู่การปกครองอินเดียก่อนโอนให้รัฐบาลอังกฤษ"}, {"id": "d4_05", "station": 4, "domain": "hist", "cargoTitle": "🔫 ขบวนกบฏซีปอย (ค.ศ. 1857)", "cargoDesc": "ทหารอินเดียลุกฮือต่อต้านบริษัทอินเดียตะวันออกเพราะชนวนปลอกกระสุนทาไขมันสัตว์", "prompt": "ผลลัพธ์สำคัญหลังปราบกบฏซีปอยคือข้อใด?", "platforms": ["รัฐบาลอังกฤษเข้าปกครองอินเดียโดยตรง", "อินเดียได้รับเอกราชทันทีในปี 1858", "ฝรั่งเศสเข้ามายึดอินเดียแทนอังกฤษ"], "answer": 0, "hint": "ราชวงศ์โมกุลสิ้นสุดลงและสมเด็จพระราชินีนาถวิกตอเรียทรงปกครองแทนบริษัท", "explain": "หลังกบฏซีปอย ค.ศ. 1857 อังกฤษยุบอำนาจบริษัทอินเดียตะวันออกและให้รัฐบาลอังกฤษปกครองอินเดียโดยตรง (British Raj)"}, {"id": "d4_06", "station": 4, "domain": "hist", "cargoTitle": "🧂 ขบวนเดินเท้าผลิตเกลือ (Salt March)", "cargoDesc": "การประท้วงกฎหมายผูกขาดเกลือของอังกฤษด้วยวิธีสันติ ไม่ใช้ความรุนแรง", "prompt": "การเคลื่อนไหวนี้ใช้หลักการใดของมหาตมะ คานธี?", "platforms": ["สัตยาเคราะห์และอหิงสา", "สงครามกองโจรติดอาวุธ", "การปฏิวัติอุตสาหกรรม"], "answer": 0, "hint": "แปลว่า การยึดมั่นในความจริงและการไม่เบียดเบียน", "explain": "มหาตมะ คานธี ใช้หลักสัตยาเคราะห์ (ดื้อแพ่งอย่างสันติ) และอหิงสา (ไม่ใช้ความรุนแรง) เพื่อต่อต้านการผูกขาดของอังกฤษ"}, {"id": "d4_07", "station": 4, "domain": "hist", "cargoTitle": "🧵 ขบวนล้อปั่นฝ้าย (Swadeshi)", "cargoDesc": "รณรงค์ให้ชาวอินเดียทอผ้าฝ้ายใช้เองและคว่ำบาตรสินค้าสิ่งทอจากอังกฤษ", "prompt": "เป้าหมายหลักของการรณรงค์นี้คืออะไร?", "platforms": ["พึ่งพาตนเองและลดอำนาจเศรษฐกิจอังกฤษ", "ส่งออกผ้าฝ้ายไปขายแข่งกับญี่ปุ่น", "บังคับให้ทุกคนเปลี่ยนอาชีพเป็นช่างทอผ้า"], "answer": 0, "hint": "อังกฤษส่งผ้าโรงงานมาขายจนช่างทอผ้าพื้นเมืองอินเดียตกงาน", "explain": "ขบวนการสวเทศี (Swadeshi) ปลุกจิตสำนึกชาตินิยม ให้พึ่งพาตนเองทางเศรษฐกิจและกดดันจักรวรรดิอังกฤษโดยไม่เสียเลือดเนื้อ"}, {"id": "d4_08", "station": 4, "domain": "hist", "cargoTitle": "✂️ ขบวนแบ่งเส้นพรมแดน ค.ศ. 1947", "cargoDesc": "เมื่ออังกฤษมอบเอกราช ดินแดนถูกแยกออกเป็น 2 ประเทศตามความขัดแย้งทางศาสนา", "prompt": "2 ประเทศที่ถือกำเนิดขึ้นในปี ค.ศ. 1947 คือข้อใด?", "platforms": ["อินเดีย และ ปากีสถาน", "เนปาล และ ภูฏาน", "ศรีลังกา และ มัลดีฟส์"], "answer": 0, "hint": "ตอนนั้นบังกลาเทศยังเป็นส่วนหนึ่งของปากีสถาน (ปากีสถานตะวันออก)", "explain": "ปี ค.ศ. 1947 บริติชอินเดียได้รับเอกราชพร้อมการแบ่งประเทศเป็นอินเดีย (ฮินดูเป็นหลัก) และปากีสถาน (มุสลิมเป็นหลัก)"}, {"id": "d4_09", "station": 4, "domain": "hist", "cargoTitle": "🇧🇩 ขบวนแยกประเทศ ค.ศ. 1971", "cargoDesc": "ปากีสถานตะวันออกเรียกร้องเอกราชเพราะความเหลื่อมล้ำด้านภาษาและการปกครอง", "prompt": "ดินแดนนี้ประกาศเอกราชเป็นประเทศใด?", "platforms": ["บังกลาเทศ (Bangladesh)", "ศรีลังกา (Sri Lanka)", "อัฟกานิสถาน (Afghanistan)"], "answer": 0, "hint": "ใช้ภาษาเบงกาลีและมีเมืองหลวงคือธากา", "explain": "ในปี ค.ศ. 1971 ปากีสถานตะวันออกแยกตัวเป็นเอกราชด้วยความช่วยเหลือจากอินเดีย กลายเป็นประเทศบังกลาเทศ"}, {"id": "d4_10", "station": 4, "domain": "hist", "cargoTitle": "❄️ ขบวนดินแดนพิพาท 'แคชเมียร์'", "cargoDesc": "พื้นที่ภูเขางดงามทางตอนเหนือที่เกิดสงครามและความตึงเครียดเรื้อรังตั้งแต่ปี 1947", "prompt": "เป็นข้อพิพาทหลักระหว่างประเทศใด?", "platforms": ["อินเดีย – ปากีสถาน", "ภูฏาน – ศรีลังกา", "เนปาล – มัลดีฟส์"], "answer": 0, "hint": "เป็นปมความขัดแย้งที่ตกค้างจากการแบ่งประเทศหลังได้เอกราช", "explain": "แคว้นแคชเมียร์เป็นจุดพิพาทเรื้อรังระหว่างอินเดียและปากีสถาน (รวมถึงบางส่วนกับจีน) ตั้งแต่การแบ่งประเทศ ค.ศ. 1947"}, {"id": "d5_01", "station": 5, "domain": "soc", "cargoTitle": "💻 ขบวนซิลิคอนแวลลีย์แห่งอินเดีย", "cargoDesc": "เมืองศูนย์กลางพัฒนาซอฟต์แวร์ ไอที และบริการเอาต์ซอร์สระดับโลก", "prompt": "สับรางส่งขบวนนี้เข้าสู่เมืองใด?", "platforms": ["เมืองบังกาลอร์ (เบงกาลูรู)", "เมืองอัครา", "เมืองกาฐมาณฑุ", "เมืองทิมพู"], "answer": 0, "hint": "เป็นเมืองหลวงของรัฐกรณาฏกะทางตอนใต้ของอินเดีย", "explain": "บังกาลอร์ (เบงกาลูรู) เป็นศูนย์กลางอุตสาหกรรมซอฟต์แวร์และเทคโนโลยีสารสนเทศที่ใหญ่ที่สุดของเอเชียใต้"}, {"id": "d5_02", "station": 5, "domain": "soc", "cargoTitle": "🎬 ขบวนอุตสาหกรรมภาพยนตร์บอลลีวูด", "cargoDesc": "ศูนย์กลางการเงินและผลิตภาพยนตร์ภาษาฮินดีที่ใหญ่ที่สุดแห่งหนึ่งของโลก", "prompt": "สับรางส่งเข้าสู่เมืองใดของอินเดีย?", "platforms": ["เมืองมุมไบ (Mumbai)", "เมืองโคลอมโบ", "เมืองธากา", "เมืองอิสลามาบัด"], "answer": 0, "hint": "เดิมชื่อ 'บอมเบย์' จึงนำมาผสมกับฮอลลีวูดเป็น 'บอลลีวูด'", "explain": "มุมไบ (เดิมชื่อบอมเบย์) เป็นศูนย์กลางการเงิน การค้า และอุตสาหกรรมภาพยนตร์บอลลีวูดของอินเดีย"}, {"id": "d5_03", "station": 5, "domain": "soc", "cargoTitle": "🌾 ขบวนการปฏิวัติเขียว (Green Revolution)", "cargoDesc": "โครงการนำพันธุ์ข้าวสาลี–ข้าวเจ้าให้ผลผลิตสูง ปุ๋ย และชลประทานมาใช้ในอินเดีย", "prompt": "ผลสำเร็จสำคัญของการปฏิวัติเขียวคืออะไร?", "platforms": ["แก้ปัญหาขาดแคลนอาหารและเพิ่มผลผลิตเกษตร", "เปลี่ยนพื้นที่เกษตรทั้งหมดเป็นโรงงานรถยนต์", "ยกเลิกการปลูกข้าวแล้วหันไปนำเข้าอาหารแทน"], "answer": 0, "hint": "ช่วยให้ประเทศที่มีประชากรกว่าพันล้านคนพึ่งพาตนเองด้านอาหารได้", "explain": "การปฏิวัติเขียวช่วยเพิ่มผลผลิตธัญพืชอย่างก้าวกระโดด ทำให้อินเดียพ้นจากภาวะทุพภิกขภัยและก้าวเป็นผู้ส่งออกข้าวรายใหญ่"}, {"id": "d5_04", "station": 5, "domain": "soc", "cargoTitle": "😊 ขบวนดัชนีความสุขมวลรวมประชาชาติ (GNH)", "cargoDesc": "นโยบายวัดความเจริญจากความสุข สิ่งแวดล้อม และวัฒนธรรม แทนการมองแค่ตัวเงิน GDP", "prompt": "สับรางส่งเข้าสู่ประเทศเจ้าของแนวคิดนี้!", "platforms": ["ภูฏาน (Bhutan)", "ปากีสถาน (Pakistan)", "บังกลาเทศ (Bangladesh)", "ศรีลังกา (Sri Lanka)"], "answer": 0, "hint": "ประเทศในหิมาลัยที่มีนโยบายรักษาพื้นที่ป่าไม่ต่ำกว่า 60%", "explain": "ภูฏานริเริ่มแนวคิด Gross National Happiness (GNH) เพื่อสร้างสมดุลระหว่างเศรษฐกิจ สิ่งแวดล้อม วัฒนธรรม และธรรมาภิบาล"}, {"id": "d5_05", "station": 5, "domain": "soc", "cargoTitle": "🧶 ขบวนปอกระเจาและเสื้อผ้าสำเร็จรูป", "cargoDesc": "สินค้าส่งออกหลักที่สร้างรายได้มหาศาลและจ้างแรงงานจำนวนมากในเขตสามเหลี่ยมปากแม่น้ำ", "prompt": "เป็นเศรษฐกิจเด่นของประเทศใด?", "platforms": ["บังกลาเทศ (Bangladesh)", "มัลดีฟส์ (Maldives)", "ภูฏาน (Bhutan)", "เนปาล (Nepal)"], "answer": 0, "hint": "เป็นหนึ่งในผู้ผลิตปอกระเจาและผู้ส่งออกเสื้อผ้าสำเร็จรูปรายใหญ่ของโลก", "explain": "บังกลาเทศมีพื้นที่ชุ่มน้ำเหมาะแก่การปลูกปอกระเจา และเติบโตอย่างรวดเร็วในอุตสาหกรรมสิ่งทอ–เสื้อผ้าสำเร็จรูปส่งออกทั่วโลก"}, {"id": "d5_06", "station": 5, "domain": "soc", "cargoTitle": "🍵 ขบวนใบชาซีลอนและเครื่องเทศ", "cargoDesc": "ไร่ชาบนพื้นที่สูงตอนกลางของเกาะที่สร้างชื่อเสียงไปทั่วโลก", "prompt": "สับรางส่งเข้าสู่ประเทศผู้ส่งออกหลัก!", "platforms": ["ศรีลังกา (Sri Lanka)", "มัลดีฟส์ (Maldives)", "อัฟกานิสถาน (Afghanistan)"], "answer": 0, "hint": "คำว่า 'ซีลอน' คือชื่อเดิมของประเทศเกาะนี้", "explain": "ศรีลังกาเป็นผู้ผลิตและส่งออกชาซีลอน อบเชย และอัญมณีคุณภาพสูงรายสำคัญของโลก"}, {"id": "d5_07", "station": 5, "domain": "soc", "cargoTitle": "💊 ขบวน 'ร้านขายยาของโลก'", "cargoDesc": "อินเดียผลิตวัคซีนและยาสามัญราคาเข้าถึงได้ส่งออกไปยังประเทศกำลังพัฒนาทั่วโลก", "prompt": "สะท้อนจุดแข็งเศรษฐกิจอินเดียในด้านใด?", "platforms": ["อุตสาหกรรมเภสัชกรรมและเทคโนโลยีชีวภาพ", "อุตสาหกรรมขุดเจาะน้ำมันดิบในทะเลทราย", "อุตสาหกรรมต่อเรือบรรทุกน้ำแข็ง"], "answer": 0, "hint": "เกี่ยวกับการผลิตยาและวัคซีน", "explain": "อินเดียเป็นฐานการผลิตยาและวัคซีนรายใหญ่ที่สุดแห่งหนึ่งของโลก จนได้รับสมญานามว่า 'Pharmacy of the World'"}, {"id": "d5_08", "station": 5, "domain": "soc", "cargoTitle": "🤝 ขบวนความร่วมมือกลุ่ม SAARC", "cargoDesc": "สมาคมความร่วมมือแห่งภูมิภาคเอเชียใต้ (8 ประเทศสมาชิก) เพื่อพัฒนาเศรษฐกิจและสังคม", "prompt": "เป้าหมายหลักของกลุ่ม SAARC คืออะไร?", "platforms": ["ส่งเสริมความร่วมมือเศรษฐกิจ สังคม และยกระดับคุณภาพชีวิต", "จัดตั้งกองทัพร่วมไปยึดครองทวีปยุโรป", "บังคับให้ทุกประเทศใช้สกุลเงินและภาษาเดียวกัน"], "answer": 0, "hint": "คล้ายบทบาทของอาเซียน (ASEAN) ในภูมิภาคของเรา", "explain": "SAARC (South Asian Association for Regional Cooperation) ก่อตั้งขึ้นเพื่อส่งเสริมการค้า การพัฒนา และการช่วยเหลือกันในหมู่ 8 ชาติเอเชียใต้"}, {"id": "d5_09", "station": 5, "domain": "soc", "cargoTitle": "🚀 ขบวนโครงการอวกาศจันทรายาน", "cargoDesc": "อินเดียส่งยานลงจอดบริเวณขั้วใต้ของดวงจันทร์ได้สำเร็จด้วยงบประมาณประหยัด", "prompt": "เหตุการณ์นี้สะท้อนพัฒนาการด้านใดของเอเชียใต้ยุคใหม่?", "platforms": ["ความก้าวหน้าด้านวิทยาศาสตร์และวิศวกรรมอวกาศ", "การกลับไปใช้ระบบเศรษฐกิจแบบเลี้ยงสัตว์เร่ร่อน", "การพึ่งพาเฉพาะการส่งออกวัตถุดิบเกษตร"], "answer": 0, "hint": "องค์การ ISRO ของอินเดียก้าวขึ้นเป็นมหาอำนาจด้านอวกาศ", "explain": "ความสำเร็จของยานจันทรายาน-3 สะท้อนศักยภาพด้านวิทยาศาสตร์ เทคโนโลยี และบุคลากรวิศวกรรมระดับสูงของอินเดีย"}, {"id": "d5_10", "station": 5, "domain": "soc", "cargoTitle": "👥 ขบวนความท้าทายประชากรหนาแน่น", "cargoDesc": "เอเชียใต้มีประชากรรวมกันกว่า 2 พันล้านคน (เกือบ 1 ใน 4 ของโลก)", "prompt": "ปัญหาสังคม–เศรษฐกิจใดที่ภูมิภาคนี้ต้องเร่งจัดการมากที่สุด?", "platforms": ["ความเหลื่อมล้ำ ชุมชนแออัด และการจัดการทรัพยากร", "ภาวะขาดแคลนแรงงานวัยหนุ่มสาวอย่างรุนแรง", "พื้นที่รกร้างไม่มีคนอาศัยตามลุ่มแม่น้ำ"], "answer": 0, "hint": "เมื่อประชากรเพิ่มเร็ว เมืองใหญ่และโครงสร้างพื้นฐานมักรองรับไม่ทัน", "explain": "จำนวนประชากรที่มหาศาลสร้างทั้งพลังแรงงานและปัญหาความเหลื่อมล้ำ ความยากจน มลพิษ และชุมชนแออัดในเมืองใหญ่"}], "negotiation": [{"id": "n1_01", "station": 1, "domain": "geo", "title": "ปริศนาปราการหิมาลัย", "dialogue": "พ่อค้าต่างถิ่นสงสัยว่า ทำไมตอนเหนือของอินเดียถึงไม่หนาวจัดเท่าไซบีเรีย และมีแม่น้ำไหลตลอดทั้งปีแม้ในหน้าแล้ง?", "options": ["เทือกเขาหิมาลัยช่วยกั้นลมหนาวจากตอนเหนือ และหิมะบนยอดเขาละลายเป็นต้นน้ำตลอดปี", "เพราะมีภูเขาไฟปะทุให้ความอบอุ่นอยู่ใต้ดินตลอดแนวพรมแดนเนปาล", "เพราะกระแสน้ำอุ่นจากมหาสมุทรแปซิฟิกไหลผ่านช่องเขาไคเบอร์เข้ามา", "เพราะพื้นที่ตอนเหนือทั้งหมดเป็นทะเลทรายที่กักเก็บความร้อนไว้ได้นาน"], "answer": 0, "hint": "นึกถึง 2 บทบาทสำคัญของเทือกเขาสูงที่มีหิมะปกคลุมตลอดปี", "explain": "เทือกเขาหิมาลัยเป็นกำแพงธรรมชาติกั้นมวลอากาศเย็นจากเอเชียกลาง และธารน้ำแข็งบนยอดเขาเป็นต้นกำเนิดน้ำให้แม่น้ำสินธุ คงคา และพรหมบุตร"}, {"id": "n1_02", "station": 1, "domain": "geo", "title": "เส้นทางประวัติศาสตร์ช่องเขาไคเบอร์", "dialogue": "หากกองคาราวานจากเอเชียกลางหรือเปอร์เซียต้องการเดินทางเข้าสู่ลุ่มน้ำสินธุโดยไม่ต้องปีนยอดเขาหิมาลัย ต้องวิเคราะห์เลือกเส้นทางใด?", "options": ["ผ่านช่องเขาไคเบอร์ทางตะวันตกเฉียงเหนือ ซึ่งเป็นช่องทางธรรมชาติเชื่อมสู่ที่ราบลุ่มน้ำสินธุ", "ล่องแพข้ามมหาสมุทรอาร์กติกลงมาที่เกาะศรีลังกาโดยตรง", "ตัดตรงผ่านยอดเขาเอเวอเรสต์ที่มีความสูงกว่า 8,800 เมตร", "เดินข้ามสะพานบกจากมัลดีฟส์เข้าสู่ประเทศภูฏาน"], "answer": 0, "hint": "ช่องเขานี้คือ 'ประตูหลังบ้าน' ที่สำคัญที่สุดทางประวัติศาสตร์ของอินเดีย", "explain": "ช่องเขาไคเบอร์เป็นช่องทางบกสำคัญเพียงไม่กี่แห่งที่ทะลุแนวเทือกเขาฮินดูกูชได้ จึงเป็นเส้นทางค้าขายและการอพยพของชาวอารยัน เปอร์เซีย และโมกุล"}, {"id": "n1_03", "station": 1, "domain": "geo", "title": "วิกฤตมรสุมแปรปรวน", "dialogue": "ปีนี้ลมมรสุมตะวันตกเฉียงใต้มาล่าช้ากว่าปกติ 2 เดือน หากคุณเป็นที่ปรึกษาเกษตรของที่ราบสูงเดกข่าน จะคาดการณ์ผลกระทบใดเป็นอันดับแรก?", "options": ["เกิดภัยแล้ง ขาดแคลนน้ำชลประทาน ส่งผลให้ผลผลิตพืชไร่และรายได้เกษตรกรลดลง", "เกิดคลื่นสึนามิพัดถล่มยอดเขาหิมาลัยในประเทศเนปาลทันที", "ทำให้การขุดเจาะน้ำมันดิบในภูฏานต้องหยุดชะงัก", "ทำให้พื้นที่ทะเลทรายธาร์กลายเป็นป่าดิบชื้นภายในหนึ่งสัปดาห์"], "answer": 0, "hint": "ลมมรสุมตะวันตกเฉียงใต้คือแหล่งน้ำฝนหลักของเอเชียใต้", "explain": "เกษตรกรรมเอเชียใต้พึ่งพาน้ำฝนจากลมมรสุมตะวันตกเฉียงใต้สูงมาก หากมรสุมล่าช้าจะเกิดภัยแล้งและกระทบความมั่นคงทางอาหารโดยตรง"}, {"id": "n1_04", "station": 1, "domain": "geo", "title": "สองหน้าของสามเหลี่ยมปากแม่น้ำ", "dialogue": "ชาวบังกลาเทศเล่าว่าพื้นที่บ้านเกิดทั้ง 'ให้ชีวิต' และ 'น่ากลัว' ในเวลาเดียวกัน คำกล่าวนี้สอดคล้องกับลักษณะภูมิศาสตร์ข้อใด?", "options": ["ดินตะกอนแม่น้ำอุดมสมบูรณ์เหมาะแก่การเพาะปลูก แต่เป็นที่ราบลุ่มต่ำจึงเกิดน้ำท่วมและพายุไซโคลนบ่อย", "มีภูเขาไฟที่ให้แร่ทองคำจำนวนมาก แต่มีหิมะถล่มทุกเดือน", "เป็นเกาะปะการังที่มีปลามาก แต่ไม่มีแหล่งน้ำจืดและแม่น้ำเลย", "ตั้งอยู่บนที่ราบสูงแห้งแล้ง แต่มีหิมะตกหนักจนปลูกข้าวไม่ได้"], "answer": 0, "hint": "บังกลาเทศตั้งอยู่ตรงปากแม่น้ำคงคา–พรหมบุตรที่ติดอ่าวเบงกอล", "explain": "สามเหลี่ยมปากแม่น้ำคงคา–พรหมบุตรอุดมด้วยดินตะกอนที่ปลูกข้าวและปอกระเจาได้ดีเยี่ยม แต่ความต่ำของพื้นที่ทำให้เสี่ยงอุทกภัยและไซโคลนจากอ่าวเบงกอล"}, {"id": "n1_05", "station": 1, "domain": "geo", "title": "ข้อจำกัดการค้าของประเทศไร้ทางออกทะเล", "dialogue": "ผู้ประกอบการจากเนปาลและภูฏานพบว่าต้นทุนขนส่งสินค้าระหว่างประเทศสูงกว่าศรีลังกา ปัจจัยทางภูมิศาสตร์ใดอธิบายเรื่องนี้ได้ดีที่สุด?", "options": ["เป็นประเทศไม่มีทางออกทะเลและมีภูมิประเทศเป็นภูเขาสูง ต้องขนส่งผ่านพรมแดนและท่าเรือของอินเดีย", "เพราะเนปาลและภูฏานไม่มีทรัพยากรป่าไม้และแม่น้ำเลย", "เพราะทั้งสองประเทศตั้งอยู่กลางมหาสมุทรอินเดียห่างไกลจากแผ่นดินใหญ่", "เพราะอากาศร้อนจัดตลอดปีจนรถบรรทุกไม่สามารถวิ่งได้"], "answer": 0, "hint": "เปรียบเทียบข้อได้เปรียบของประเทศเกาะ (ศรีลังกา) กับประเทศบนภูเขาสูง (Landlocked)", "explain": "ประเทศที่ไม่มีทางออกทะเล (Landlocked) ในเขตหิมาลัยต้องพึ่งเส้นทางบกที่คดเคี้ยวและอาศัยท่าเรือของอินเดีย ทำให้ต้นทุนขนส่งสูงกว่าประเทศเกาะ"}, {"id": "n1_06", "station": 1, "domain": "geo", "title": "ภัยคุกคามแห่งมัลดีฟส์", "dialogue": "ผู้นำมัลดีฟส์เคยจัดการประชุมคณะรัฐมนตรีใต้น้ำเพื่อส่งสารถึงชาวโลก เป้าหมายสำคัญของการรณรงค์นี้คือเรื่องใด?", "options": ["เตือนภัยภาวะโลกร้อนที่ทำให้ระดับน้ำทะเลสูงขึ้นจนเสี่ยงจมหมู่เกาะปะการังทั้งประเทศ", "โปรโมตการสร้างทางรถไฟใต้ทะเลเชื่อมมัลดีฟส์กับเทือกเขาหิมาลัย", "คัดค้านการปลูกข้าวสาลีในที่ราบลุ่มแม่น้ำสินธุ", "รณรงค์ให้ย้ายเมืองหลวงไปตั้งบนยอดเขาเอเวอเรสต์"], "answer": 0, "hint": "พื้นที่ส่วนใหญ่ของมัลดีฟส์สูงจากระดับน้ำทะเลเฉลี่ยเพียงไม่กี่เมตร", "explain": "มัลดีฟส์เป็นประเทศหมู่เกาะปะการังที่อยู่ต่ำกว่าระดับความเสี่ยงน้ำทะเลหนุน จึงเป็นประเทศแนวหน้าที่ได้รับผลกระทบจากภาวะโลกร้อนโดยตรง"}, {"id": "n2_01", "station": 2, "domain": "hist", "title": "ปริศนาผังเมืองโมเฮนโจดาโร", "dialogue": "จากการขุดค้นพบถนนตัดกันเป็นตาราง บ้านอิฐเผามีห้องน้ำและท่อระบายน้ำเชื่อมถึงท่อหลักใต้ถนน สิ่งนี้สะท้อนสังคมลุ่มน้ำสินธุอย่างไร?", "options": ["มีองค์กรปกครองที่เป็นระบบ มีความรู้ด้านวิศวกรรม และให้ความสำคัญกับสุขอนามัยสาธารณะ", "เป็นชนเผ่าเร่ร่อนที่ย้ายที่อยู่ทุกสัปดาห์ตามฝูงสัตว์", "ไม่รู้จักการค้าขายและไม่เคยติดต่อกับอารยธรรมภายนอกเลย", "สร้างเมืองด้วยไม้ไผ่ทั้งหมดเพื่อรับมือแผ่นดินไหว"], "answer": 0, "hint": "การวางผังเมืองขนาดใหญ่พร้อมท่อระบายน้ำต้องอาศัยการจัดการส่วนกลางที่ดี", "explain": "ผังเมืองและระบบสุขาภิบาลของโมเฮนโจดาโรแสดงถึงความก้าวหน้าทางวิศวกรรมและการบริหารจัดการเมืองที่มีประสิทธิภาพสูงตั้งแต่กว่า 4,000 ปีก่อน"}, {"id": "n2_02", "station": 2, "domain": "hist", "title": "มรดกที่ชาวอารยันทิ้งไว้", "dialogue": "เมื่อชาวอารยันอพยพเข้ามาในชมพูทวีป เหตุใดจึงเกิดการแบ่งชนชั้นทางสังคมที่เข้มงวดขึ้นจนกลายเป็น 'ระบบวรรณะ'?", "options": ["เพื่อแบ่งหน้าที่การทำงานและรักษาสถานะทางสังคมของกลุ่มผู้ปกครอง (อารยัน) แยกจากชนพื้นเมืองเดิม", "เพื่อแจกจ่ายที่ดินให้ชาวต่างชาติจากยุโรปเข้ามาเช่าทำไร่ชา", "เพราะคำสอนในพระพุทธศาสนากำหนดให้แบ่งคนตามสายเลือด", "เพราะบริษัทอินเดียตะวันออกของอังกฤษเป็นผู้บัญญัติขึ้นครั้งแรก"], "answer": 0, "hint": "คำว่า 'วรรณะ' เดิมหมายถึง สีผิวหรือลักษณะที่แยกกลุ่มผู้มาใหม่กับชนพื้นเมือง", "explain": "ชาวอารยันจัดระเบียบสังคมแบ่งหน้าที่เป็น 4 วรรณะ เพื่อควบคุมโครงสร้างสังคมและรักษาวัฒนธรรมของกลุ่มตนเหนือชนพื้นเมืองดราวิเดียน"}, {"id": "n2_03", "station": 2, "domain": "hist", "title": "จุดเปลี่ยนหลังสงครามแคว้นกลิงคะ", "dialogue": "หลังชนะสงครามแคว้นกลิงคะ พระเจ้าอโศกมหาราชทอดพระเนตรเห็นผู้คนล้มตายมหาศาล พระองค์จึงทรงเปลี่ยนนโยบายปกครองอย่างไร?", "options": ["เปลี่ยนจากการใช้กำลังรบ (ยุทธวิชัย) มาใช้หลักธรรม (ธรรมวิชัย) และส่งสมณทูตเผยแผ่พระพุทธศาสนา", "สั่งปิดพรมแดนห้ามค้าขายและห้ามเผยแผ่ศาสนาทุกชนิดออกนอกจักรวรรดิ", "ทรงประกาศสงครามขยายอาณาเขตต่อไปจนถึงทวีปยุโรป", "ทรงยกเลิกการสร้างสาธารณูปโภคทั้งหมดเพื่อนำเงินไปซื้ออาวุธเพิ่ม"], "answer": 0, "hint": "ทรงจารึกหลักธรรมไว้ตามเสาหินและส่งพระโสณะ–พระอุตตระมายังสุวรรณภูมิ", "explain": "พระเจ้าอโศกทรงสลดพระทัยจากสงครามกลิงคะ จึงหันมาทำนุบำรุงพระพุทธศาสนา ปกครองด้วยธรรมวิชัย สร้างโรงพยาบาล และเผยแผ่ศาสนาไปทั่วเอเชีย"}, {"id": "n2_04", "station": 2, "domain": "hist", "title": "ทำไมสมัยคุปตะจึงเป็น 'ยุคทอง'?", "dialogue": "นักประวัติศาสตร์ยกย่องสมัยจักรวรรดิคุปตะว่าเป็นยุคทองของอินเดีย ข้อใดคือผลงานวิทยาการจากยุคนี้ที่โลกปัจจุบันยังใช้อยู่ทุกวัน?", "options": ["แนวคิดเลขศูนย์ (0) ระบบฐานสิบ และตัวเลขอินดู–อารบิก", "การประดิษฐ์เครื่องจักรไอน้ำและทางรถไฟสายแรกของโลก", "การค้นพบกระดาษ เข็มทิศ และดินปืนเป็นชาติแรก", "การคิดค้นอินเทอร์เน็ตและดาวเทียมสื่อสาร"], "answer": 0, "hint": "ผลงานคณิตศาสตร์ที่ต่อมาพ่อค้าอาหรับนำไปเผยแพร่ต่อในยุโรป", "explain": "นักคณิตศาสตร์อินเดียสมัยคุปตะคิดค้นแนวคิดเลขศูนย์และระบบทศนิยม ซึ่งชาวอาหรับรับไปเผยแพร่สู่ยุโรปจนกลายเป็นตัวเลขอินดู–อารบิกที่ใช้ทั่วโลก"}, {"id": "n2_05", "station": 2, "domain": "hist", "title": "อิทธิพลอินเดียในเอเชียตะวันออกเฉียงใต้", "dialogue": "พ่อค้าและสมณทูตจากเอเชียใต้เดินทางตามลมมรสุมมายังสุวรรณภูมิ ก่อให้เกิดผลทางวัฒนธรรมใดที่เด่นชัดในสังคมไทยจนปัจจุบัน?", "options": ["รับพระพุทธศาสนา ภาษาบาลี–สันสกฤต อักษรปัลลวะ และวรรณคดีรามเกียรติ์มาปรับให้เข้ากับท้องถิ่น", "ไทยถูกจักรวรรดิเมารยะส่งกองทัพเข้ามายึดครองเป็นเมืองขึ้นนาน 500 ปี", "ไทยยกเลิกภาษาไทยทั้งหมดและเปลี่ยนมาใช้ภาษาฮินดีในราชการ", "ไม่มีการแลกเปลี่ยนวัฒนธรรมเพราะหิมาลัยขวางเส้นทางเดินเรือ"], "answer": 0, "hint": "เป็นการรับวัฒนธรรมอย่างสันติผ่านการค้าและศาสนา แล้วนำมาผสมผสาน", "explain": "อารยธรรมอินเดียเผยแพร่เข้าสู่เอเชียตะวันออกเฉียงใต้อย่างสันติผ่านการค้าและศาสนา เช่น พุทธ–พราหมณ์ บาลี–สันสกฤต และวรรณกรรมรามายณะ"}, {"id": "n2_06", "station": 2, "domain": "hist", "title": "ทางเลือกใหม่ในสมัยพุทธกาล", "dialogue": "เหตุใดพระพุทธศาสนาและศาสนาเชนจึงได้รับการตอบรับอย่างกว้างขวางจากกลุ่มพ่อค้า (วรรณะแพศย์) และคนทั่วไปในสมัยพุทธกาล?", "options": ["เพราะเน้นคุณค่าของบุคคลที่การกระทำ (กรรม) ไม่ยึดติดชาติกำเนิดในระบบวรรณะและไม่สิ้นเปลืองพิธีบูชายัญ", "เพราะสัญญาว่าจะแจกที่ดินและยกเว้นภาษีการค้าให้ทุกคนที่นับถือ", "เพราะบังคับใช้กฎหมายลงโทษผู้ที่ประกอบอาชีพเกษตรกรรม", "เพราะเป็นศาสนาที่นำเข้ามาโดยพ่อค้าชาวยุโรป"], "answer": 0, "hint": "เปรียบเทียบความเสมอภาคในพระพุทธศาสนากับความเข้มงวดของระบบวรรณะ", "explain": "พระพุทธศาสนาสอนว่าคนจะประเสริฐหรือต่ำทรามเพราะการกระทำ ไม่ใช่เพราะชาติกำเนิด ทำให้กลุ่มพ่อค้าและประชาชนที่ถูกกดทับในระบบวรรณะหันมานับถือมาก"}, {"id": "n3_01", "station": 3, "domain": "hist", "title": "ศิลปะผสานสองอารยธรรม", "dialogue": "เมื่อมองดูทัชมาฮาลที่เมืองอัครา จะเห็นทั้งโดมหัวหอม หอคอยมินาเรต อักษรอาหรับ คู่กับลวดลายดอกบัวและศาลาแบบอินเดีย สิ่งนี้สะท้อนความจริงข้อใด?", "options": ["การผสมผสานทางวัฒนธรรมอย่างงดงามระหว่างศิลปะอิสลาม–เปอร์เซียกับศิลปะอินเดียพื้นเมืองในสมัยโมกุล", "การลอกเลียนแบบวิหารกรีกโบราณทั้งหมดโดยไม่ปรับแต่ง", "การที่จักรวรรดิโมกุลสั่งทำลายศิลปะอินเดียทั้งหมดแล้วนำช่างจากอังกฤษมาสร้าง", "เป็นการก่อสร้างในยุคสาธารณรัฐอินเดียหลังได้รับเอกราชปี 1947"], "answer": 0, "hint": "เรียกศิลปะรูปแบบนี้ว่า 'อินโด–อิสลาม (Indo-Islamic)'", "explain": "จักรวรรดิโมกุลนำภูมิปัญญาสถาปัตยกรรมเปอร์เซีย–อิสลามมาหลอมรวมกับฝีมือช่างและลวดลายอินเดีย จนเกิดเอกลักษณ์ศิลปะโมกุลระดับโลก"}, {"id": "n3_02", "station": 3, "domain": "hist", "title": "บทเรียนการปกครองของพระเจ้าอักบาร์ vs ออรังเซบ", "dialogue": "เหตุใดรัชสมัยพระเจ้าอักบาร์มหาราชจึงมั่นคงสงบสุข แต่สมัยพระเจ้าออรังเซบกลับเกิดการกบฏของชาวฮินดูและชาวซิกข์ไปทั่ว?", "options": ["อักบาร์ใช้ขันติธรรมให้เสรีภาพและดึงชาวฮินดูร่วมปกครอง ส่วนออรังเซบเข้มงวดทางศาสนาและเก็บภาษีคนต่างศาสนา", "อักบาร์ไม่เคยทำสงครามเลย ส่วนออรังเซบสั่งปิดแม่น้ำคงคาไม่ให้เดินเรือ", "อักบาร์เปลี่ยนไปนับถือศาสนาคริสต์ ส่วนออรังเซบยกดินแดนให้เนปาล", "เพราะในสมัยออรังเซบเกิดแผ่นดินไหวทำลายเมืองหลวงเดลีจนหมดสิ้น"], "answer": 0, "hint": "อินเดียเป็นสังคมพหุวัฒนธรรมที่มีประชากรส่วนใหญ่เป็นชาวฮินดู", "explain": "การปกครองดินแดนที่มีคนหลากหลายศาสนาต้องอาศัยความใจกว้าง (ขันติธรรม) แบบพระเจ้าอักบาร์ เมื่อออรังเซบเปลี่ยนมาใช้นโยบายกดดันจึงนำไปสู่ความแตกแยก"}, {"id": "n3_03", "station": 3, "domain": "soc", "title": "ระบบวรรณะในอินเดียยุคปัจจุบัน", "dialogue": "นักท่องเที่ยวถามว่า 'ทุกวันนี้อินเดียยังมีกฎหมายบังคับระบบวรรณะอยู่หรือไม่?' คำตอบที่ถูกต้องตามข้อเท็จจริงคือข้อใด?", "options": ["รัฐธรรมนูญอินเดียยกเลิกการเลือกปฏิบัติทางวรรณะแล้วและให้โควตาช่วยเหลือกลุ่มด้อยโอกาส แต่ยังมีอิทธิพลทางสังคมหลงเหลือบางพื้นที่", "ยังมีกฎหมายบังคับให้ลูกทุกคนต้องทำอาชีพเดียวกับพ่อแม่ห้ามเปลี่ยนอาชีพเด็ดขาด", "ระบบวรรณะหายไปหมดสิ้นตั้งแต่สมัยอารยธรรมลุ่มน้ำสินธุแล้ว", "กฎหมายอินเดียห้ามวรรณะศูทรเรียนหนังสือในมหาวิทยาลัยของรัฐ"], "answer": 0, "hint": "แยกแยะระหว่าง 'กฎหมายสมัยใหม่' กับ 'ค่านิยมทางสังคมที่ค่อยๆ เปลี่ยนแปลง'", "explain": "รัฐธรรมนูญอินเดีย (ร่างโดย ดร.อัมเบดการ์) ห้ามการเลือกปฏิบัติทางวรรณะและเปิดโอกาสทางการศึกษา แต่ค่านิยมเดิมยังคงปรากฏอยู่บ้างโดยเฉพาะในชนบทและการแต่งงาน"}, {"id": "n3_04", "station": 3, "domain": "soc", "title": "ความหลากหลายของภาษาและศาสนา", "dialogue": "อินเดียมีภาษาพูดหลายร้อยภาษาและมีภาษาราชการระดับรัฐมากกว่า 20 ภาษา รัฐบาลอินเดียจัดการการสื่อสารและการศึกษาอย่างไรเพื่อให้ประเทศเชื่อมต่อกับโลกได้?", "options": ["ใช้ภาษาฮินดีและภาษาอังกฤษเป็นภาษากลางร่วมกัน ควบคู่กับการเคารพภาษาท้องถิ่นของแต่ละรัฐ", "สั่งห้ามพูดภาษาท้องถิ่นทุกภาษาและบังคับใช้ภาษาบาลีเพียงภาษาเดียว", "แบ่งแยกประเทศออกเป็น 28 ประเทศอิสระตามจำนวนภาษา", "ยกเลิกการสอนภาษาอังกฤษทั้งหมดหลังได้รับเอกราชจากอังกฤษ"], "answer": 0, "hint": "จุดแข็งหนึ่งที่ทำให้คนอินเดียเก่งด้านไอทีระดับโลกคือทักษะภาษาอังกฤษ", "explain": "อินเดียใช้ระบบพหุภาษาโดยมีภาษาฮินดีและอังกฤษช่วยเชื่อมโยงภายในและระดับสากล ซึ่งกลายเป็นแต้มต่อสำคัญในอุตสาหกรรมซอฟต์แวร์และการบริการทั่วโลก"}, {"id": "n3_05", "station": 3, "domain": "soc", "title": "วิถีชีวิตกับความเชื่อทางศาสนา", "dialogue": "ร้านอาหารฟาสต์ฟู้ดระดับโลกเมื่อมาเปิดสาขาในอินเดีย มักปรับเมนูโดยไม่ขายเนื้อวัวและเพิ่มเมนูมังสวิรัติจำนวนมาก เพราะเหตุใด?", "options": ["ชาวฮินดูส่วนใหญ่เคารพวัวเป็นสัตว์ศักดิ์สิทธิ์และจำนวนมากนิยมรับประทานมังสวิรัติ", "เพราะในประเทศอินเดียไม่มีการเลี้ยงวัวและไม่สามารถเลี้ยงโคได้", "เพราะรัฐบาลอินเดียห้ามนำเข้าเครื่องปรุงรสจากต่างประเทศทั้งหมด", "เพราะภูมิอากาศร้อนจัดทำให้ไม่สามารถเก็บรักษาผักผลไม้ได้"], "answer": 0, "hint": "เชื่อมโยงความเชื่อทางศาสนาพราหมณ์–ฮินดูกับการปรับตัวของธุรกิจ", "explain": "ความเชื่อทางศาสนาฮินดูยกย่องวัวและหลักอหิงสา ทำให้ธุรกิจอาหารต้องปรับตัวตามบริบทวัฒนธรรมท้องถิ่น (Glocalization)"}, {"id": "n3_06", "station": 3, "domain": "soc", "title": "กำเนิดศาสนาซิกข์ในปัญจาบ", "dialogue": "ในยุคที่สังคมอินเดียมีความตึงเครียดระหว่างชาวฮินดูกับชาวมุสลิม คุรุนานักได้ก่อตั้งศาสนาซิกข์ขึ้น โดยมีแนวคิดสำคัญอย่างไร?", "options": ["เชื่อในพระเจ้าองค์เดียว ปฏิเสธระบบวรรณะ ส่งเสริมความเสมอภาคและการแบ่งปันอาหารแก่ทุกคน (ลังกัร)", "บังคับให้ทุกคนต้องแบ่งชนชั้นตามระบบวรรณะให้เคร่งครัดยิ่งขึ้น", "ห้ามศาสนิกชนประกอบอาชีพค้าขายและห้ามแต่งงานตลอดชีวิต", "แยกตัวไปตั้งถิ่นฐานบนเกาะมัลดีฟส์เพียงแห่งเดียว"], "answer": 0, "hint": "ศาสนสถานสำคัญคือวิหารทองคำ (Golden Temple) เมืองอมฤตสาร์ ที่แจกอาหารฟรีแก่ทุกคนไม่เลือกชนชั้น", "explain": "ศาสนาซิกข์ผสานแนวคิดอันดีงามเรื่องความเสมอภาค ไม่แบ่งวรรณะ การเคารพพระเจ้าองค์เดียว และการช่วยเหลือเพื่อนมนุษย์"}, {"id": "n4_01", "station": 4, "domain": "geo", "title": "ทำเลทองท่าเรือโคลอมโบ", "dialogue": "ตั้งแต่สมัยโปรตุเกส ฮอลันดา จนถึงอังกฤษ ทำไมชาติมหาอำนาจทางทะเลทุกชาติจึงแย่งชิงเกาะศรีลังกากันอย่างดุเดือด?", "options": ["เป็นจุดยุทธศาสตร์กึ่งกลางเส้นทางเดินเรือมหาสมุทรอินเดีย และอุดมด้วยเครื่องเทศอบเชย–ชาชั้นดี", "เพราะมีแหล่งขุดเจาะน้ำมันดิบและก๊าซธรรมชาติมากที่สุดในเอเชีย", "เพราะเป็นเส้นทางบกสายเดียวที่เดินทัพข้ามไปประเทศจีนได้", "เพราะเป็นศูนย์กลางผลิตซอฟต์แวร์คอมพิวเตอร์ตั้งแต่คริสต์ศตวรรษที่ 16"], "answer": 0, "hint": "มองตำแหน่งเกาะศรีลังกาบนแผนที่เดินเรือระหว่างยุโรปกับเอเชียตะวันออก", "explain": "ศรีลังกาเป็นสถานีเติมเสบียงและจุดควบคุมเส้นทางเดินเรือยุทธศาสตร์ในมหาสมุทรอินเดีย ทั้งยังเป็นแหล่งอบเชย เครื่องเทศ และชาที่ตลาดยุโรปต้องการสูง"}, {"id": "n4_02", "station": 4, "domain": "hist", "title": "กลยุทธ์ 'แบ่งแยกแล้วปกครอง' (Divide and Rule)", "dialogue": "อังกฤษมีจำนวนทหารน้อยกว่าประชากรอินเดียหลายร้อยเท่า แต่สามารถปกครองอนุทวีปได้นานเกือบ 200 ปี กลยุทธ์สำคัญที่ใช้คืออะไร?", "options": ["ใช้ความแตกต่างทางศาสนาและเจ้าผู้ครองแคว้นให้คานอำนาจกันเอง ควบคู่กับการสร้างทางรถไฟและการบริหารแบบรวมศูนย์", "ส่งพลเมืองอังกฤษเกือบทั้งประเทศย้ายมาตั้งรกรากในอินเดีย", "แจกจ่ายอาวุธทันสมัยให้ทุกแคว้นปกครองตนเองอย่างอิสระเต็มที่", "ยกเลิกการเก็บภาษีทั้งหมดเพื่อให้ชาวอินเดียพอใจ"], "answer": 0, "hint": "กลยุทธ์ Divide and Rule อาศัยรอยร้าวภายในระหว่างกลุ่มต่างๆ", "explain": "อังกฤษใช้กลยุทธ์แบ่งแยกแล้วปกครอง สร้างพันธมิตรกับมหาราชาท้องถิ่นบางส่วน และใช้เครือข่ายรถไฟ–โทรเลขช่วยเคลื่อนกำลังและขนส่งวัตถุดิบอย่างรวดเร็ว"}, {"id": "n4_03", "station": 4, "domain": "hist", "title": "ผลกระทบสองด้านของยุคอาณานิคมอังกฤษ", "dialogue": "การปกครองของอังกฤษทิ้งมรดกทั้งด้านบวกและด้านลบต่อเอเชียใต้ ข้อใดสรุปผลกระทบสองด้านนี้ได้ถูกต้องที่สุด?", "options": ["ด้านบวก: ระบบรถไฟ กฎหมาย การศึกษาภาษาอังกฤษ / ด้านลบ: สูญเสียทรัพยากร ช่างทอพื้นเมืองล้มละลาย และเกิดรอยร้าวทางศาสนา", "ด้านบวก: ยุติความขัดแย้งทุกศาสนาได้ถาวร / ด้านลบ: ไม่มีระบบรถไฟและโรงเรียนเกิดขึ้นเลย", "ด้านบวก: ทำให้ทุกประเทศในเอเชียใต้รวมเป็นประเทศเดียว / ด้านลบ: ภาษาอังกฤษถูกห้ามใช้", "ด้านบวก: ค้นพบอารยธรรมฮารัปปาแล้วแจกทองให้ทุกคน / ด้านลบ: อินเดียไม่มีทางออกทะเล"], "answer": 0, "hint": "อังกฤษสร้างโครงสร้างพื้นฐานเพื่อขนส่งสินค้า แต่ก็กอบโกยเศรษฐกิจพื้นเมือง", "explain": "ยุคล่าอาณานิคมวางโครงสร้างรถไฟ ระบบราชการ และภาษาอังกฤษไว้ให้ แต่แลกมาด้วยการดูดซับทรัพยากร ความเสื่อมของอุตสาหกรรมพื้นเมือง และความแตกแยกที่นำไปสู่การแบ่งประเทศ"}, {"id": "n4_04", "station": 4, "domain": "hist", "title": "พลังของสัตยาเคราะห์โดยมหาตมะ คานธี", "dialogue": "เหตุใดการเดินเท้าผลิตเกลือ (Salt March) ที่ดูเรียบง่ายของคานธี จึงสร้างแรงสั่นสะเทือนต่อจักรวรรดิอังกฤษได้มากกว่าการก่อจลาจลด้วยอาวุธ?", "options": ["เกลือเป็นสิ่งจำเป็นของคนทุกชนชั้น ทำให้ชาวอินเดียทั้งประเทศร่วมมือกันอย่างสันติและได้รับความเห็นใจจากประชาคมโลก", "เพราะเกลือมีราคาแพงกว่าทองคำและเพชรในตลาดลอนดอน", "เพราะคานธีแอบซ่อนกองทัพเรือไว้ตามชายฝั่งทะเลอาหรับ", "เพราะอังกฤษไม่มีกองทัพประจำการอยู่ในอินเดียเลยในขณะนั้น"], "answer": 0, "hint": "ทุกบ้านไม่ว่ารวยหรือจนต้องกินเกลือ และภาพความสันติทำให้ผู้ปราบปรามเสียความชอบธรรม", "explain": "เกลือเป็นสัญลักษณ์ที่เข้าถึงคนทุกวรรณะและทุกศาสนา เมื่อชาวอินเดียร่วมอารยะขัดขืนอย่างสงบ อังกฤษจึงสูญเสียความชอบธรรมทั้งในอินเดียและสายตาชาวโลก"}, {"id": "n4_05", "station": 4, "domain": "hist", "title": "โศกนาฏกรรมหลังการแบ่งประเทศ ค.ศ. 1947", "dialogue": "เหตุใดการประกาศเอกราชในปี ค.ศ. 1947 ที่ควรเป็นวันแห่งความสุข จึงกลับกลายเป็นวิกฤตผู้ลี้ภัยครั้งใหญ่ที่สุดครั้งหนึ่งในประวัติศาสตร์โลก?", "options": ["การขีดเส้นแบ่งพรมแดนเร่งด่วนทำให้ชาวฮินดู ซิกข์ และมุสลิมนับสิบล้านคนต้องอพยพสลับถิ่นและเกิดการปะทะรุนแรง", "เพราะเกิดแผ่นดินไหวครั้งใหญ่ทำลายเมืองหลวงพร้อมกันทั้ง 8 ประเทศ", "เพราะอังกฤษสั่งปิดท่าเรือทั้งหมดห้ามนำเข้าอาหารเป็นเวลา 10 ปี", "เพราะสหประชาชาติสั่งให้ชาวอินเดียทุกคนย้ายไปอยู่เกาะศรีลังกา"], "answer": 0, "hint": "นึกถึงผู้คนที่อาศัยปะปนกันมานานแล้วจู่ๆ มีเส้นพรมแดนตัดผ่านบ้านเกิด", "explain": "การแบ่งบริติชอินเดียเป็นอินเดียและปากีสถานอย่างเร่งรีบก่อให้เกิดการอพยพย้ายถิ่นกว่า 14 ล้านคน และความรุนแรงทางศาสนาที่คร่าชีวิตผู้คนจำนวนมาก"}, {"id": "n4_06", "station": 4, "domain": "hist", "title": "จากปากีสถานตะวันออกสู่บังกลาเทศ", "dialogue": "เดิมบังกลาเทศเคยเป็น 'ปากีสถานตะวันออก' เหตุใดทั้งสองฝั่งจึงไม่สามารถอยู่ร่วมเป็นประเทศเดียวกันได้จนแยกตัวในปี ค.ศ. 1971?", "options": ["พื้นที่ถูกอินเดียคั่นกลางห่างกันกว่า 1,600 กม. ต่างกันทั้งภาษา (เบงกาลี vs อูรดู) และเกิดความเหลื่อมล้ำทางการเมือง–เศรษฐกิจ", "เพราะปากีสถานตะวันออกเปลี่ยนไปนับถือศาสนาพุทธทั้งหมด", "เพราะประเทศเนปาลส่งกองทัพเข้ามายึดครองปากีสถานตะวันออก", "เพราะปากีสถานตะวันตกประกาศยกดินแดนให้เป็นเขตอุทยานแห่งชาติ"], "answer": 0, "hint": "ดูแผนที่ปากีสถานกับบังกลาเทศที่อยู่คนละฟากของอินเดีย + ประเด็นภาษาและสิทธิทางการเมือง", "explain": "ระยะทางที่ถูกอินเดียคั่นกลาง ความแตกต่างทางภาษาและวัฒนธรรมเบงกาลี รวมถึงการผูกขาดอำนาจของฝั่งตะวันตก ทำให้เกิดสงครามแยกประเทศเป็นบังกลาเทศในปี ค.ศ. 1971"}, {"id": "n5_01", "station": 5, "domain": "soc", "title": "เบื้องหลังความสำเร็จของไอทีบังกาลอร์", "dialogue": "ทำไมบริษัทเทคโนโลยีระดับโลกจากสหรัฐฯ และยุโรป จึงนิยมจ้างบริษัทและตั้งศูนย์วิจัยซอฟต์แวร์ที่เมืองบังกาลอร์ของอินเดีย?", "options": ["มีบุคลากรวิศวกร–โปรแกรมเมอร์จำนวนมาก สื่อสารภาษาอังกฤษได้ดี มีต้นทุนแข่งขันได้ และโซนเวลาช่วยทำงานต่อเนื่อง 24 ชม.", "เพราะบังกาลอร์ตั้งอยู่บนยอดเขาหิมาลัยที่มีอากาศติดลบช่วยระบายความร้อนเซิร์ฟเวอร์", "เพราะอินเดียแจกคอมพิวเตอร์ฟรีให้ทุกบริษัทต่างชาติโดยไม่คิดค่าจ้าง", "เพราะอินเดียเป็นประเทศเดียวในโลกที่ผลิตไฟฟ้าจากพลังงานนิวเคลียร์ได้"], "answer": 0, "hint": "พิจารณา 3 จุดแข็งของแรงงานอินเดีย: ทักษะ STEM + ภาษาอังกฤษ + ต้นทุน", "explain": "การลงทุนด้านสถาบันเทคโนโลยี (เช่น IIT) ทักษะภาษาอังกฤษที่เป็นมรดกยุคอาณานิคม และจำนวนวิศวกรคุณภาพสูง ทำให้อินเดียก้าวสู่ผู้นำด้าน IT และซอฟต์แวร์ระดับโลก"}, {"id": "n5_02", "station": 5, "domain": "soc", "title": "บทเรียนสองด้านของการปฏิวัติเขียว", "dialogue": "การปฏิวัติเขียวช่วยให้อินเดียมีข้าวเลี้ยงประชากรพันล้านคนได้สำเร็จ แต่เกษตรกรยุคใหม่เริ่มพบผลข้างเคียงใดที่ต้องเร่งแก้ไข?", "options": ["การใช้ปุ๋ยเคมี ยาฆ่าแมลง และสูบน้ำบาดาลมากเกินไป ทำให้ดินเสื่อมโทรมและเกษตรกรรายย่อยมีหนี้สินสูง", "ทำให้ผลผลิตข้าวลดลงจนไม่มีใครทำอาชีพเกษตรกรรมอีกเลย", "ทำให้เทือกเขาหิมาลัยหยุดมีหิมะตกในฤดูหนาว", "ทำให้ประเทศต้องห้ามส่งออกซอฟต์แวร์และภาพยนตร์ทั้งหมด"], "answer": 0, "hint": "เกษตรสมัยใหม่ที่พึ่งปุ๋ยเคมีและน้ำมากมักตามมาด้วยต้นทุนและปัญหาสิ่งแวดล้อม", "explain": "แม้การปฏิวัติเขียวจะแก้ปัญหาอดอยากได้สำเร็จ แต่การใช้สารเคมีและน้ำใต้ดินอย่างเข้มข้นก่อให้เกิดปัญหาดินเค็ม น้ำบาดาลลดระดับ และต้นทุนผลิตที่สูงขึ้น"}, {"id": "n5_03", "station": 5, "domain": "soc", "title": "โมเดลท่องเที่ยวของภูฏาน", "dialogue": "ภูฏานเลือกเก็บค่าธรรมเนียมการพัฒนาอย่างยั่งยืน (SDF) จากนักท่องเที่ยวต่างชาติ แทนการเปิดรับทัวร์ราคาถูกจำนวนมหาศาล แนวทางนี้สอดคล้องกับหลักใด?", "options": ["การท่องเที่ยวคุณภาพสูง–ผลกระทบต่ำ ตามแนวคิดความสุขมวลรวมประชาชาติ (GNH) เพื่อรักษาป่าไม้และวัฒนธรรม", "การปิดประเทศไม่ต้อนรับนักท่องเที่ยวต่างชาติเลยตลอดทั้งปี", "การมุ่งเน้นเพิ่มตัวเลข GDP สูงสุดโดยไม่คำนึงถึงสิ่งแวดล้อม", "การส่งเสริมอุตสาหกรรมหนักและโรงงานเคมีกลางหุบเขา"], "answer": 0, "hint": "ภูฏานเน้น 'High Value, Low Volume' เพื่อปกป้องธรรมชาติและวิถีชีวิต", "explain": "นโยบายท่องเที่ยวของภูฏานสะท้อนแก่นของ GNH ที่ยอมรับรายได้แบบยั่งยืนเพื่อรักษาสมดุลสิ่งแวดล้อม (Carbon Negative) และอัตลักษณ์วัฒนธรรม"}, {"id": "n5_04", "station": 5, "domain": "soc", "title": "อุปสรรคความร่วมมือของกลุ่ม SAARC", "dialogue": "แม้เอเชียใต้จะตั้งกลุ่ม SAARC คล้ายกับอาเซียนเพื่อส่งเสริมการค้าเสรี แต่ทำไมการค้าระหว่างประเทศในภูมิภาคนี้จึงยังเติบโตช้ากว่าอาเซียน?", "options": ["ความขัดแย้งทางการเมืองและข้อพิพาทพรมแดนเรื้อรัง โดยเฉพาะระหว่างอินเดียกับปากีสถาน ส่งผลต่อความไว้วางใจ", "เพราะทั้ง 8 ประเทศไม่มีสินค้าเกษตรหรืออุตสาหกรรมใดๆ ที่จะแลกเปลี่ยนกันเลย", "เพราะไม่มีประเทศใดในเอเชียใต้ที่มีทางออกสู่ทะเลสำหรับขนส่งสินค้า", "เพราะกลุ่ม SAARC ห้ามประเทศสมาชิกติดต่อค้าขายกันเอง"], "answer": 0, "hint": "การเมืองระหว่างประเทศพี่ใหญ่สองประเทศในภูมิภาคส่งผลต่อการประชุมระดับภูมิภาค", "explain": "ความตึงเครียดทางประวัติศาสตร์และข้อพิพาทแคชเมียร์ระหว่างอินเดียกับปากีสถานเป็นอุปสรรคสำคัญที่ทำให้การเชื่อมโยงเศรษฐกิจของ SAARC เดินหน้าได้ช้า"}, {"id": "n5_05", "station": 5, "domain": "soc", "title": "พลังซอฟต์พาวเวอร์ของบอลลีวูด", "dialogue": "ภาพยนตร์อินเดีย (บอลลีวูด) ถูกส่งออกฉายทั่วเอเชีย ตะวันออกกลาง แอฟริกา และยุโรป สิ่งนี้สร้างประโยชน์ต่อเศรษฐกิจและสังคมอินเดียอย่างไร?", "options": ["สร้างรายได้มหาศาล กระตุ้นการจ้างงาน เผยแพร่วัฒนธรรม ดนตรี แฟชั่น และดึงดูดการท่องเที่ยวเข้าประเทศ", "ทำให้อินเดียต้องปิดโรงงานผลิตยาและซอฟต์แวร์ทั้งหมด", "ทำให้ประชากรอินเดียเลิกใช้ภาษาฮินดีและภาษาท้องถิ่น", "ลดจำนวนนักท่องเที่ยวต่างชาติที่เดินทางมาชมทัชมาฮาล"], "answer": 0, "hint": "นึกถึงบทบาทของ Soft Power ที่สร้างทั้งมูลค่าเศรษฐกิจและภาพลักษณ์วัฒนธรรม", "explain": "บอลลีวูดเป็นอุตสาหกรรมสร้างสรรค์ขนาดใหญ่ที่สร้างงานนับล้านตำแหน่ง และเป็นสื่อกลางเผยแพร่วัฒนธรรมอินเดียไปทั่วโลก"}, {"id": "n5_06", "station": 5, "domain": "soc", "title": "โอกาสทองจากโครงสร้างประชากรวัยทำงาน", "dialogue": "ขณะที่หลายประเทศพัฒนาแล้วเข้าสู่สังคมผู้สูงอายุ แต่อินเดียและบังกลาเทศยังมีสัดส่วนวัยหนุ่มสาวสูงมาก หากบริหารจัดการได้ดีจะเกิดผลอย่างไร?", "options": ["เกิด 'ปันผลทางประชากร' มีกำลังแรงงานและตลาดผู้บริโภคขนาดใหญ่ช่วยขับเคลื่อนเศรษฐกิจ หากลงทุนด้านการศึกษาและทักษะได้ทั่วถึง", "ทำให้เศรษฐกิจต้องหดตัวทันทีเพราะมีวัยรุ่นมากเกินไป", "บังคับให้ต้องเลิกใช้เทคโนโลยีดิจิทัลแล้วกลับไปใช้แรงงานสัตว์ทั้งหมด", "ทำให้ทั้งภูมิภาคไม่จำเป็นต้องสร้างโรงเรียนและโรงพยาบาลเพิ่ม"], "answer": 0, "hint": "วัยแรงงานจำนวนมากจะกลายเป็น 'พลังเศรษฐกิจ' เมื่อได้รับการพัฒนาทักษะ", "explain": "ประชากรวัยหนุ่มสาวจำนวนมากเป็นจุดแข็ง (Demographic Dividend) ที่ช่วยผลักดันเศรษฐกิจและดึงดูดการลงทุน หากภาครัฐพัฒนาการศึกษาและสาธารณสุขควบคู่กัน"}]};
+const STATIONS = GAME_DATA.stations;
+
+// No-repeat session bags
+const usedDispatch = new Set();
+const usedNegotiate = new Set();
+
+let soundOn = true;
+let audioCtx = null;
+
+// Active Run State
+let run = null;
+
+// ---------- Sound Engine (Offline Web Audio) ----------
+function playSound(kind) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.connect(g); g.connect(audioCtx.destination);
+    if (kind === 'ok') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      g.gain.setValueAtTime(0.15, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now); osc.stop(now + 0.26);
+    } else if (kind === 'no') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(210, now);
+      osc.frequency.linearRampToValueAtTime(125, now + 0.22);
+      g.gain.setValueAtTime(0.12, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now); osc.stop(now + 0.3);
+    } else if (kind === 'whistle') {
+      // Train whistle two-tone
+      [622.25, 783.99].forEach(f => {
+        const o = audioCtx.createOscillator();
+        const gn = audioCtx.createGain();
+        o.type = 'triangle'; o.connect(gn); gn.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now);
+        gn.gain.setValueAtTime(0.09, now);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        o.start(now); o.stop(now + 0.28);
+      });
+    } else if (kind === 'relic' || kind === 'win') {
+      const notes = kind === 'relic' ? [523.25, 659.25, 783.99] : [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, i) => {
+        const o = audioCtx.createOscillator();
+        const gn = audioCtx.createGain();
+        o.type = 'sine'; o.connect(gn); gn.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now + i * 0.085);
+        gn.gain.setValueAtTime(0.14, now + i * 0.085);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + 0.3);
+        o.start(now + i * 0.085); o.stop(now + i * 0.085 + 0.32);
+      });
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('soundBtn').textContent = soundOn ? '🔊 เสียง' : '🔇 ปิดเสียง';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.style.display = 'none', 2300);
+}
+
+// ---------- Profile & HUB Sync ----------
+function loadProfile() {
+  try {
+    const raw = localStorage.getItem('kruart_student_profile');
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        name: p.name || p.fullname || '',
+        room: p.room || p.classroom || 'ม.2',
+        number: p.number || p.no || ''
+      };
+    }
+  } catch (e) {}
+  return { name: '', room: 'ม.2', number: '' };
+}
+
+function refreshHome() {
+  const p = loadProfile();
+  if (p.name) {
+    document.getElementById('profName').textContent = p.name;
+    document.getElementById('profSub').textContent = `${p.room || 'ม.2'}${p.number ? ' • เลขที่ ' + p.number : ''}`;
+  } else {
+    document.getElementById('profName').textContent = 'นักเรียน (ยังไม่ได้ระบุชื่อ)';
+    document.getElementById('profSub').textContent = 'แตะแก้ไขเพื่อใส่ชื่อ–ห้อง–เลขที่ สำหรับบัตรคะแนน';
+  }
+  const best = Number(localStorage.getItem('m2_u8_south_best_score') || 0);
+  const stars = Number(localStorage.getItem('m2_u8_south_best_stars') || 0);
+  const prac = Number(localStorage.getItem('m2_u8_south_practice_runs') || 0);
+  document.getElementById('homeBest').textContent = best > 0 ? (stars > 0 ? `₹${best.toLocaleString()} (${'★'.repeat(stars)})` : `₹${best.toLocaleString()}`) : '₹0';
+  document.getElementById('homePrac').textContent = prac > 0 ? `ฝึกแล้ว ${prac} รอบ` : 'ยังไม่ฝึก';
+}
+
+function openProfileModal() {
+  const p = loadProfile();
+  document.getElementById('inName').value = p.name;
+  document.getElementById('inRoom').value = p.room;
+  document.getElementById('inNo').value = p.number;
+  document.getElementById('profileModal').classList.add('open');
+}
+function closeProfileModal() {
+  document.getElementById('profileModal').classList.remove('open');
+}
+function saveProfile() {
+  const name = document.getElementById('inName').value.trim();
+  const room = document.getElementById('inRoom').value.trim() || 'ม.2';
+  const number = document.getElementById('inNo').value.trim();
+  let existing = {};
+  try { existing = JSON.parse(localStorage.getItem('kruart_student_profile') || '{}'); } catch (e) {}
+  localStorage.setItem('kruart_student_profile', JSON.stringify(Object.assign({}, existing, { name, room, number, grade: existing.grade || 'm2' })));
+  closeProfileModal();
+  refreshHome();
+  showToast('บันทึกข้อมูลนักเรียนแล้ว ✓');
+}
+
+function syncHubProgress(score, stars, acc) {
+  const prevBest = Number(localStorage.getItem('m2_u8_south_best_score') || 0);
+  const prevStars = Number(localStorage.getItem('m2_u8_south_best_stars') || 0);
+  if (score > prevBest) localStorage.setItem('m2_u8_south_best_score', String(score));
+  if (stars > prevStars) localStorage.setItem('m2_u8_south_best_stars', String(stars));
+
+  // Sync to HUB under both m2_u8_south (9-unit plan) and m2_unit1 (initial HUB slot)
+  ['kruart_hub_progress', 'kruart_game_progress'].forEach(key => {
+    try {
+      const obj = JSON.parse(localStorage.getItem(key) || '{}');
+      ['m2_u8_south', 'm2_unit1'].forEach(sid => {
+        const cur = obj[sid] || { score: 0, stars: 0 };
+        obj[sid] = {
+          score: Math.max(cur.score || 0, score),
+          stars: Math.max(cur.stars || 0, stars),
+          accuracy: Math.max(cur.accuracy || 0, acc),
+          cleared: true,
+          updatedAt: new Date().toISOString()
+        };
+      });
+      localStorage.setItem(key, JSON.stringify(obj));
+    } catch (e) {}
+  });
+}
+
+// ---------- Navigation ----------
+function clearRunTimer() {
+  if (run && run.timerId) {
+    clearInterval(run.timerId);
+    run.timerId = null;
+  }
+}
+
+function showScreen(id) {
+  clearRunTimer();
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'screenHome') refreshHome();
+}
+
+// ---------- Atlas Guide ----------
+function openAtlas() {
+  renderAtlas('geo');
+  showScreen('screenAtlas');
+}
+
+function renderAtlas(tab) {
+  ['Geo', 'Hist', 'Soc'].forEach(t => document.getElementById('at' + t).classList.remove('active'));
+  document.getElementById('at' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+  const box = document.getElementById('atlasContent');
+  const a = GAME_DATA.atlas;
+  if (tab === 'geo') {
+    box.innerHTML =
+      `<div style="font-size:0.84rem; font-weight:700; color:#7dd3fc; margin-bottom:8px;">⛰️ ภูมิประเทศ 3 เขตหลัก</div>` +
+      a.terrains.map(t => `
+        <div class="atlas-card">
+          <div class="atlas-head"><span>${t.icon} ${t.title}</span></div>
+          <div class="atlas-body">${t.desc}</div>
+        </div>
+      `).join('') +
+      `<div style="font-size:0.84rem; font-weight:700; color:#7dd3fc; margin:12px 0 8px;">🏳️ 8 ประเทศในภูมิภาคเอเชียใต้</div>` +
+      a.countries.map(c => `
+        <div class="atlas-card">
+          <div class="atlas-head"><span>${c.flag} ${c.name}</span><span class="atlas-cap">เมืองหลวง: ${c.capital}</span></div>
+          <div class="atlas-body">${c.note}</div>
+        </div>
+      `).join('');
+  } else if (tab === 'hist') {
+    box.innerHTML = a.timeline.map(t => `
+      <div class="atlas-card">
+        <span class="era-pill">${t.era}</span>
+        <div class="atlas-head"><span>${t.title}</span></div>
+        <div class="atlas-body">${t.desc}</div>
+      </div>
+    `).join('');
+  } else {
+    box.innerHTML = a.society_econ.map(s => `
+      <div class="atlas-card">
+        <div class="atlas-head"><span>${s.icon} ${s.title}</span></div>
+        <div class="atlas-body">${s.desc}</div>
+      </div>
+    `).join('');
+  }
+}
+
+// ---------- Smart Random Sampler (No-Repeat) ----------
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function drawFromPool(pool, usedSet, count) {
+  const fresh = pool.filter(q => !usedSet.has(q.id));
+  let picked = [];
+  if (fresh.length >= count) {
+    picked = shuffle(fresh).slice(0, count);
+  } else {
+    picked = shuffle(fresh);
+    // Clear only IDs belonging to this pool so other stations stay unrepeated
+    const poolIds = new Set(pool.map(q => q.id));
+    for (const id of Array.from(usedSet)) {
+      if (poolIds.has(id)) usedSet.delete(id);
+    }
+    const pickedIds = new Set(picked.map(q => q.id));
+    const rest = shuffle(pool.filter(q => !pickedIds.has(q.id))).slice(0, count - picked.length);
+    picked = picked.concat(rest);
+  }
+  picked.forEach(q => usedSet.add(q.id));
+  return picked;
+}
+
+function prepDispatch(q) {
+  const indexed = q.platforms.map((text, idx) => ({ text, ok: idx === q.answer }));
+  const sh = shuffle(indexed);
+  return Object.assign({}, q, {
+    kind: 'dispatch',
+    shuffledChoices: sh.map(x => x.text),
+    correctIdx: sh.findIndex(x => x.ok)
+  });
+}
+
+function prepNegotiate(q) {
+  const indexed = q.options.map((text, idx) => ({ text, ok: idx === q.answer }));
+  const sh = shuffle(indexed);
+  return Object.assign({}, q, {
+    kind: 'negotiate',
+    shuffledChoices: sh.map(x => x.text),
+    correctIdx: sh.findIndex(x => x.ok)
+  });
+}
+
+// ---------- Start Journey ----------
+function startJourney(mode, scope) {
+  clearRunTimer();
+  let stationPlans = [];
+  let flatTasks = [];
+
+  if (scope === 'full') {
+    for (let s = 1; s <= 5; s++) {
+      const dPool = GAME_DATA.dispatch.filter(q => q.station === s);
+      const nPool = GAME_DATA.negotiation.filter(q => q.station === s);
+      const dispatches = drawFromPool(dPool, usedDispatch, 2).map(prepDispatch);
+      const neg = drawFromPool(nPool, usedNegotiate, 1).map(prepNegotiate)[0];
+      stationPlans.push({
+        stationIdx: s - 1,
+        dispatches,
+        negotiation: neg
+      });
+    }
+  } else if (scope === 'dispatch') {
+    flatTasks = drawFromPool(GAME_DATA.dispatch, usedDispatch, 10).map(prepDispatch);
+  } else if (scope === 'negotiate') {
+    flatTasks = drawFromPool(GAME_DATA.negotiation, usedNegotiate, 10).map(prepNegotiate);
+  }
+
+  run = {
+    mode,           // 'comp' | 'prac'
+    scope,          // 'full' | 'dispatch' | 'negotiate'
+    stationPlans,
+    flatTasks,
+    flatIdx: 0,
+    stIdx: 0,       // 0..4
+    phase: 'track', // 'track' | 'dispatch' | 'negotiate'
+    dispatchSub: 0, // 0..1
+    trackType: 'safe', // 'safe' | 'boost'
+    isGoldenCargo: false,
+    rupees: 0,
+    fuel: 4,
+    combo: 0,
+    maxCombo: 0,
+    relics: [],     // station ids collected (1..5)
+    locked: false,
+    timerId: null,
+    timeLeft: 0,
+    timeMax: 16,
+    domainStats: {
+      geo: { right: 0, total: 0 },
+      hist: { right: 0, total: 0 },
+      soc: { right: 0, total: 0 }
+    },
+    mistakes: []
+  };
+
+  // Setup HUD & Route Map visibility
+  document.getElementById('routeMap').style.display = scope === 'full' ? 'flex' : 'none';
+  const pill = document.getElementById('hudMode');
+  if (mode === 'prac') {
+    pill.textContent = '🛠️ โหมดฝึกเดินรถ';
+    pill.className = 'hud-pill pill-prac';
+    document.getElementById('hudCombo').style.display = 'none';
+  } else {
+    pill.textContent = '🏆 โหมดแข่งขัน';
+    pill.className = 'hud-pill pill-comp';
+    document.getElementById('hudCombo').style.display = 'inline';
+  }
+
+  showScreen('screenPlay');
+  if (scope === 'full') {
+    renderRouteMap();
+    updateHud();
+    if (mode === 'comp') {
+      renderTrackChoice();
+    } else {
+      // Practice full run skips boost risk prompt and goes straight into station 1 dispatch
+      run.trackType = 'safe';
+      run.phase = 'dispatch';
+      run.dispatchSub = 0;
+      renderCurrentTask();
+    }
+  } else {
+    updateHud();
+    renderFlatTask();
+  }
+}
+
+function getComboMult() {
+  return Math.min(2.4, 1 + run.combo * 0.2);
+}
+
+function updateHud() {
+  const totalRight = run.domainStats.geo.right + run.domainStats.hist.right + run.domainStats.soc.right;
+  const totalAsked = run.domainStats.geo.total + run.domainStats.hist.total + run.domainStats.soc.total;
+  if (run.mode === 'prac') {
+    document.getElementById('hudFuel').textContent = '♾️ ไม่จำกัด';
+    document.getElementById('hudRupees').textContent = `ถูก ${totalRight}/${totalAsked}`;
+  } else {
+    document.getElementById('hudFuel').textContent = '🔥'.repeat(Math.max(0, run.fuel)) + '⚫'.repeat(Math.max(0, 4 - run.fuel));
+    document.getElementById('hudCombo').textContent = `x${getComboMult().toFixed(1)}`;
+    document.getElementById('hudRupees').textContent = `₹${run.rupees.toLocaleString()}`;
+  }
+}
+
+function renderRouteMap() {
+  const pct = (run.stIdx / 4) * 100;
+  document.getElementById('routeLineFill').style.width = `${pct}%`;
+  const shortNames = ['หิมาลัย', 'สินธุ-คงคา', 'เดลี-อัครา', 'โคลอมโบ', 'บังกาลอร์'];
+  document.getElementById('routeNodes').innerHTML = STATIONS.map((s, i) => {
+    const cls = i < run.stIdx ? 'done' : (i === run.stIdx ? 'active' : '');
+    const gotRelic = run.relics.includes(s.id);
+    return `
+      <div class="st-node ${cls}">
+        <div class="st-dot">${i < run.stIdx ? (gotRelic ? s.relicIcon : '✓') : s.icon}</div>
+        <div class="st-lbl">${shortNames[i]}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ---------- BEAT 1: Track Choice (Competition Full Journey) ----------
+function renderTrackChoice() {
+  clearRunTimer();
+  renderRouteMap();
+  updateHud();
+  const st = STATIONS[run.stIdx];
+  const panel = document.getElementById('playPanel');
+  panel.innerHTML = `
+    <div style="text-align:center;">
+      <span class="era-pill" style="background:rgba(56,189,248,0.2); color:#7dd3fc;">สถานีที่ ${st.id} / 5 • ${st.code}</span>
+      <h2 style="margin:6px 0 4px; font-size:1.22rem;">${st.icon} ${st.name}</h2>
+      <p style="margin:0; font-size:0.82rem; color:var(--muted);">${st.subtitle}</p>
+      <div style="margin-top:8px; font-size:0.8rem; color:#fde68a;">
+        ของวิเศษประจำสถานี: <b>${st.relicIcon} ${st.relicName}</b>
+      </div>
+    </div>
+
+    <div style="margin-top:14px; font-size:0.84rem; font-weight:700; text-align:center; color:#cbd5e1;">
+      เลือกเส้นทางเดินรถเข้าสู่สถานีนี้:
+    </div>
+
+    <div class="track-grid">
+      <button class="track-card safe" onclick="chooseTrack('safe')">
+        <div class="track-ico">🟢🚂</div>
+        <div class="track-name">รางสายปลอดภัย</div>
+        <div class="track-meta">ความเร็วปกติ (16 วิ/ขบวน)<br>อ่านสบาย สับรางชัวร์</div>
+        <span class="track-tag" style="background:rgba(34,197,94,0.22); color:#86efac;">กำไรมาตรฐาน x1.0</span>
+      </button>
+
+      <button class="track-card boost" onclick="chooseTrack('boost')">
+        <div class="track-ico">⚡🚄</div>
+        <div class="track-name">สายด่วนมรสุม</div>
+        <div class="track-meta">วิ่งเร็วขึ้น (11 วิ/ขบวน)<br>ลุ้นขบวนทองคำโบนัส!</div>
+        <span class="track-tag" style="background:rgba(245,158,11,0.28); color:#fde68a;">กำไรรูปี x1.5 🔥</span>
+      </button>
+    </div>
+  `;
+}
+
+function chooseTrack(type) {
+  playSound('whistle');
+  run.trackType = type;
+  run.phase = 'dispatch';
+  run.dispatchSub = 0;
+  renderCurrentTask();
+}
+
+// ---------- BEAT 2 & 3: Task Renderer (Full Journey) ----------
+function getActiveQuestion() {
+  if (run.scope !== 'full') return run.flatTasks[run.flatIdx];
+  const plan = run.stationPlans[run.stIdx];
+  return run.phase === 'dispatch' ? plan.dispatches[run.dispatchSub] : plan.negotiation;
+}
+
+function renderCurrentTask() {
+  clearRunTimer();
+  if (run.mode === 'comp' && run.fuel <= 0) { finishJourney(); return; }
+  if (run.stIdx >= 5) { finishJourney(); return; }
+  renderRouteMap();
+  updateHud();
+  run.locked = false;
+
+  const st = STATIONS[run.stIdx];
+  const q = getActiveQuestion();
+  const isBoost = (run.mode === 'comp' && run.trackType === 'boost');
+  run.isGoldenCargo = (run.phase === 'dispatch' && isBoost && Math.random() < 0.45);
+
+  if (run.phase === 'dispatch') {
+    const stepNum = run.stIdx * 3 + run.dispatchSub + 1;
+    renderDispatchUI(q, st, `สถานี ${st.id}: สับรางขบวน ${run.dispatchSub + 1}/2`, `ภารกิจ ${stepNum}/15`, isBoost);
+  } else {
+    const stepNum = run.stIdx * 3 + 3;
+    renderNegotiateUI(q, st, `สถานี ${st.id}: เจรจารับ ${st.relicIcon} ${st.relicName}`, `ภารกิจ ${stepNum}/15`);
+  }
+}
+
+function renderFlatTask() {
+  clearRunTimer();
+  if (run.flatIdx >= run.flatTasks.length) { finishJourney(); return; }
+  updateHud();
+  run.locked = false;
+  const q = run.flatTasks[run.flatIdx];
+  const st = STATIONS[q.station - 1];
+  if (q.kind === 'dispatch') {
+    renderDispatchUI(q, st, `ฝึกสับราง • โซน${st.name}`, `ข้อ ${run.flatIdx + 1}/${run.flatTasks.length}`, false);
+  } else {
+    renderNegotiateUI(q, st, `ฝึกเจรจา • โซน${st.name}`, `ข้อ ${run.flatIdx + 1}/${run.flatTasks.length}`);
+  }
+}
+
+function renderDispatchUI(q, st, labelLeft, labelRight, isBoost) {
+  const panel = document.getElementById('playPanel');
+  const platLetters = ['A', 'B', 'C', 'D'];
+
+  panel.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:#c7d2fe; font-weight:600; margin-bottom:9px;">
+      <span>🔀 ${labelLeft}</span>
+      <span>${labelRight}</span>
+    </div>
+
+    <div class="rail-stage">
+      <div class="rail-top-row">
+        <span>ขบวนสินค้ากำลังเข้าชุมทาง...</span>
+        <div class="rail-badges">
+          ${isBoost ? '<span class="boost-badge">⚡ มรสุม x1.5</span>' : ''}
+          ${run.isGoldenCargo ? '<span class="gold-badge">✨ ขบวนทองคำ +₹80</span>' : ''}
+        </div>
+      </div>
+
+      <div class="cargo-box">
+        <div class="cargo-title">${q.cargoTitle}</div>
+        <div class="cargo-desc">${q.cargoDesc}</div>
+      </div>
+
+      <div class="track-visual">
+        <div class="track-progress" id="railProg"></div>
+        <div class="train-runner" id="trainRunner"><span class="flip-x">${run.isGoldenCargo ? '🚂🚃✨' : (isBoost ? '🚄🚃💨' : '🚂🚃')}</span></div>
+        <div class="junction-flag">🏁</div>
+      </div>
+    </div>
+
+    <div style="font-size:0.88rem; font-weight:700; color:#e2e8f0; margin-bottom:9px;">${q.prompt}</div>
+
+    ${run.mode === 'prac' ? `
+      <div class="hint-row">
+        <button class="hint-btn" id="hintBtn" onclick="showHint()">💡 ดูคำใบ้ก่อนสับราง</button>
+        <div class="hint-box" id="hintBox" style="display:none;">💡 คำใบ้: ${q.hint}</div>
+      </div>
+    ` : ''}
+
+    <div class="switch-grid" id="choiceBox">
+      ${q.shuffledChoices.map((txt, i) => `
+        <button class="switch-btn" onclick="submitChoice(${i})">
+          <span class="plat-num">ราง ${platLetters[i]}</span>
+          <span class="switch-txt">${txt}</span>
+        </button>
+      `).join('')}
+    </div>
+
+    <div id="feedbackBox"></div>
+    <button class="btn btn-prac" id="nextBtn" style="display:none; margin-top:12px;" onclick="advanceStep()">ไปต่อ →</button>
+  `;
+
+  if (run.mode === 'comp') {
+    const sec = isBoost ? 11 : 16;
+    startRailTimer(sec, true);
+  }
+}
+
+function renderNegotiateUI(q, st, labelLeft, labelRight) {
+  const panel = document.getElementById('playPanel');
+  panel.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:#e9d5ff; font-weight:600; margin-bottom:9px;">
+      <span>🤝 ${labelLeft}</span>
+      <span>${labelRight}</span>
+    </div>
+
+    ${run.mode === 'comp' ? `
+      <div style="height:6px; background:rgba(255,255,255,0.1); border-radius:999px; overflow:hidden; margin-bottom:11px;">
+        <div id="negTimerFill" style="height:100%; width:100%; background:linear-gradient(90deg, #22c55e, #f59e0b, #ef4444); transition:width .1s linear;"></div>
+      </div>
+    ` : ''}
+
+    <div class="npc-card">
+      <div class="npc-head">
+        <div class="npc-avatar">${st.npcIcon}</div>
+        <div>
+          <div class="npc-name">${st.npcName}</div>
+          <div class="npc-title">📌 ${q.title}</div>
+        </div>
+      </div>
+      <div class="npc-dialogue">“${q.dialogue}”</div>
+    </div>
+
+    ${run.mode === 'prac' ? `
+      <div class="hint-row">
+        <button class="hint-btn" id="hintBtn" onclick="showHint()">💡 ดูคำใบ้ก่อนเจรจา</button>
+        <div class="hint-box" id="hintBox" style="display:none;">💡 คำใบ้: ${q.hint}</div>
+      </div>
+    ` : ''}
+
+    <div id="choiceBox">
+      ${q.shuffledChoices.map((txt, i) => `
+        <button class="opt-btn" onclick="submitChoice(${i})">${txt}</button>
+      `).join('')}
+    </div>
+
+    <div id="feedbackBox"></div>
+    <button class="btn btn-prac" id="nextBtn" style="display:none; margin-top:12px;" onclick="advanceStep()">ไปต่อ →</button>
+  `;
+
+  if (run.mode === 'comp') {
+    startRailTimer(28, false);
+  }
+}
+
+function showHint() {
+  document.getElementById('hintBox').style.display = 'block';
+  document.getElementById('hintBtn').style.display = 'none';
+}
+
+function startRailTimer(sec, isRail) {
+  run.timeMax = sec;
+  run.timeLeft = sec;
+  run.timerId = setInterval(() => {
+    run.timeLeft = Math.max(0, run.timeLeft - 0.1);
+    const ratio = run.timeLeft / run.timeMax;
+    if (isRail) {
+      const moved = 2 + (1 - ratio) * 76; // 2% -> 78% across track
+      const runner = document.getElementById('trainRunner');
+      const prog = document.getElementById('railProg');
+      if (runner) runner.style.left = `${moved}%`;
+      if (prog) prog.style.width = `${(1 - ratio) * 100}%`;
+    } else {
+      const bar = document.getElementById('negTimerFill');
+      if (bar) bar.style.width = `${ratio * 100}%`;
+    }
+    if (run.timeLeft <= 0) {
+      clearRunTimer();
+      submitChoice(-1, true);
+    }
+  }, 100);
+}
+
+// ---------- Submit Choice ----------
+function submitChoice(idx, timedOut = false) {
+  if (run.locked) return;
+  run.locked = true;
+  clearRunTimer();
+
+  const q = getActiveQuestion();
+  const isCorrect = !timedOut && (idx === q.correctIdx);
+  const dStat = run.domainStats[q.domain];
+  dStat.total++;
+
+  const btns = Array.from(document.querySelectorAll('#choiceBox button'));
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.correctIdx) b.classList.add('correct');
+    else if (!timedOut && i === idx) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+
+  let rewardMsg = '';
+  let relicHtml = '';
+
+  if (isCorrect) {
+    dStat.right++;
+    if (run.mode === 'comp') {
+      const speedBonus = Math.round((run.timeLeft / run.timeMax) * 50);
+      if (q.kind === 'dispatch') {
+        const trackMult = run.trackType === 'boost' ? 1.5 : 1.0;
+        const goldExtra = run.isGoldenCargo ? 80 : 0;
+        const pts = Math.round((100 * trackMult + speedBonus) * getComboMult()) + goldExtra;
+        run.rupees += pts;
+        rewardMsg = ` (+₹${pts})`;
+        playSound('ok');
+      } else {
+        const pts = Math.round((200 + speedBonus) * getComboMult());
+        run.rupees += pts;
+        rewardMsg = ` (+₹${pts})`;
+        if (run.scope === 'full') {
+          const st = STATIONS[run.stIdx];
+          if (!run.relics.includes(st.id)) run.relics.push(st.id);
+          relicHtml = `<div class="relic-banner">🎉 ปลดล็อกของวิเศษประจำสถานี: ${st.relicIcon} ${st.relicName}</div>`;
+          playSound('relic');
+        } else {
+          playSound('ok');
+        }
+      }
+      run.combo++;
+      if (run.combo > run.maxCombo) run.maxCombo = run.combo;
+    } else {
+      playSound('ok');
+    }
+  } else {
+    playSound('no');
+    run.mistakes.push({
+      qText: q.kind === 'dispatch' ? `${q.cargoTitle} — ${q.cargoDesc}` : `${q.title}: ${q.dialogue}`,
+      correct: q.shuffledChoices[q.correctIdx],
+      explain: q.explain
+    });
+    if (run.mode === 'comp') {
+      run.combo = 0;
+      run.fuel--;
+    }
+  }
+
+  updateHud();
+
+  const fb = document.getElementById('feedbackBox');
+  fb.innerHTML = `
+    <div class="feedback ${isCorrect ? 'ok' : 'no'}">
+      <div style="font-weight:800; font-size:0.94rem; margin-bottom:4px;">
+        ${isCorrect
+          ? (q.kind === 'dispatch' ? '✅ สับรางสำเร็จ! ขบวนถึงชานชาลาปลอดภัย' : '✅ เจรจาสำเร็จ! วิเคราะห์ได้เฉียบคม') + rewardMsg
+          : (timedOut ? '⏰ หมดเวลา! ขบวนเลยชุมทางแล้ว' : '❌ สับราง/คำตอบยังไม่ตรง (เสียเชื้อเพลิง 1 ก้อน)')}
+      </div>
+      <div>${q.explain}</div>
+      ${relicHtml}
+    </div>
+  `;
+
+  const nextBtn = document.getElementById('nextBtn');
+  const fuelOut = (run.mode === 'comp' && run.fuel <= 0);
+  const isLastFull = (run.scope === 'full' && run.stIdx === 4 && run.phase === 'negotiate');
+  const isLastFlat = (run.scope !== 'full' && run.flatIdx + 1 >= run.flatTasks.length);
+
+  if (fuelOut || isLastFull || isLastFlat) {
+    nextBtn.textContent = fuelOut ? 'เชื้อเพลิงหมด • ดูสรุปผล →' : '🏁 เข้าสู่สถานีปลายทาง • ดูสรุปผล →';
+  } else if (run.scope === 'full' && run.phase === 'dispatch' && run.dispatchSub === 1) {
+    nextBtn.textContent = '🤝 เทียบชานชาลา • เจรจาหน้าสถานี →';
+  } else if (run.scope === 'full' && run.phase === 'negotiate') {
+    nextBtn.textContent = `🚂 มุ่งหน้าสถานีที่ ${run.stIdx + 2} →`;
+  } else {
+    nextBtn.textContent = 'ขบวนถัดไป →';
+  }
+
+  nextBtn.style.display = 'flex';
+  if (run.mode === 'comp' && !isCorrect) {
+    // 1.2s signal repair cooldown to discourage blind clicking
+    nextBtn.disabled = true;
+    setTimeout(() => { nextBtn.disabled = false; }, 1200);
+  } else {
+    nextBtn.disabled = false;
+  }
+}
+
+function advanceStep() {
+  if (run.mode === 'comp' && run.fuel <= 0) { finishJourney(); return; }
+  if (run.scope !== 'full') {
+    run.flatIdx++;
+    renderFlatTask();
+    return;
+  }
+  if (run.phase === 'dispatch') {
+    if (run.dispatchSub === 0) {
+      run.dispatchSub = 1;
+      renderCurrentTask();
+    } else {
+      run.phase = 'negotiate';
+      renderCurrentTask();
+    }
+  } else {
+    run.stIdx++;
+    if (run.stIdx >= 5) {
+      finishJourney();
+    } else if (run.mode === 'comp') {
+      renderTrackChoice();
+    } else {
+      run.phase = 'dispatch';
+      run.dispatchSub = 0;
+      renderCurrentTask();
+    }
+  }
+}
+
+function confirmQuit() {
+  if (confirm('ต้องการออกจากการเดินรถรอบนี้และกลับหน้าหลักใช่ไหม?')) {
+    showScreen('screenHome');
+  }
+}
+
+// ---------- Finish & Summary ----------
+function finishJourney() {
+  clearRunTimer();
+  playSound('win');
+
+  const d = run.domainStats;
+  const totalRight = d.geo.right + d.hist.right + d.soc.right;
+  const totalAsked = d.geo.total + d.hist.total + d.soc.total;
+  const acc = totalAsked ? Math.round((totalRight / totalAsked) * 100) : 0;
+
+  let stars = 0;
+  if (acc >= 85 && run.fuel > 0) stars = 3;
+  else if (acc >= 65) stars = 2;
+  else if (acc >= 40) stars = 1;
+
+  let rank = 'พนักงานตรวจตั๋วฝึกหัด';
+  if (acc >= 90 && run.relics.length >= 4) rank = 'ราชันย์รถไฟมรสุม';
+  else if (acc >= 75) rank = 'นายสถานีอนุทวีป';
+  else if (acc >= 55) rank = 'พนักงานสับรางมือโปร';
+
+  if (run.mode === 'prac') {
+    const prev = Number(localStorage.getItem('m2_u8_south_practice_runs') || 0);
+    localStorage.setItem('m2_u8_south_practice_runs', String(prev + 1));
+
+    document.getElementById('sumRank').textContent = '🛠️ สรุปผลการฝึกเดินรถ';
+    document.getElementById('sumStars').textContent = acc >= 80 ? '🌟 พร้อมแข่งจริงแล้ว!' : '💪 ซ้อมอีกนิดคล่องแน่!';
+    document.getElementById('sumScore').textContent = `${totalRight} / ${totalAsked} ข้อ`;
+    document.getElementById('sumSub').textContent = `ความแม่นยำ ${acc}% • โหมดฝึกซ้อมไม่บันทึกคะแนนแข่งขัน`;
+    document.getElementById('sumRelics').innerHTML = '';
+    document.getElementById('certSection').style.display = 'none';
+    document.getElementById('pracCta').style.display = 'block';
+    document.getElementById('replayCompBtn').style.display = 'none';
+  } else {
+    syncHubProgress(run.rupees, stars, acc);
+    document.getElementById('sumRank').textContent = `🏆 แรงก์: ${rank}`;
+    document.getElementById('sumStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+    document.getElementById('sumScore').textContent = `₹${run.rupees.toLocaleString()}`;
+    document.getElementById('sumSub').textContent = `ตอบถูก ${totalRight}/${totalAsked} ข้อ (${acc}%) • คอมโบสูงสุด ${run.maxCombo} • ของวิเศษ ${run.relics.length}/5 ชิ้น`;
+
+    document.getElementById('sumRelics').innerHTML = STATIONS.map(s => {
+      const got = run.relics.includes(s.id);
+      return `<span class="relic-chip ${got ? 'got' : ''}">${got ? s.relicIcon : '🔒'} ${s.relicName}</span>`;
+    }).join('');
+
+    document.getElementById('certSection').style.display = 'block';
+    document.getElementById('pracCta').style.display = 'none';
+    document.getElementById('replayCompBtn').style.display = 'flex';
+    drawScoreCard(rank, stars, totalRight, totalAsked, acc);
+  }
+
+  // 3 Domain Bars
+  const domains = [
+    { key: 'geo', name: '🗺️ ภูมิประเทศและ 8 ประเทศเอเชียใต้', color: '#38bdf8' },
+    { key: 'hist', name: '📜 ประวัติศาสตร์ (สินธุ–โมกุล–เอกราช)', color: '#a855f7' },
+    { key: 'soc', name: '💹 สังคม วรรณะ และเศรษฐกิจยุคใหม่', color: '#f59e0b' }
+  ].filter(item => d[item.key].total > 0);
+
+  document.getElementById('skillBars').innerHTML = domains.map(item => {
+    const st = d[item.key];
+    const p = Math.round((st.right / st.total) * 100);
+    return `
+      <div class="skill-row">
+        <div class="skill-head">
+          <span>${item.name}</span>
+          <b>${st.right}/${st.total} (${p}%)</b>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:${p}%; background:${item.color};"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Mistakes review
+  const mp = document.getElementById('mistakesPanel');
+  if (run.mistakes.length > 0) {
+    mp.style.display = 'block';
+    document.getElementById('mistakesList').innerHTML = run.mistakes.map((m, i) => `
+      <div class="mistake-card">
+        <div><b>${i + 1}. โจทย์:</b> ${m.qText}</div>
+        <div style="color:#86efac; margin-top:3px;"><b>คำตอบที่ถูก:</b> ${m.correct}</div>
+        <div style="color:#cbd5e1; margin-top:2px;">${m.explain}</div>
+      </div>
+    `).join('');
+  } else {
+    mp.style.display = 'none';
+  }
+
+  showScreen('screenSummary');
+}
+
+// ---------- High-Res PNG Score Card ----------
+function drawScoreCard(rank, stars, right, total, acc) {
+  const canvas = document.getElementById('scoreCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const prof = loadProfile();
+
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, '#271947');
+  grad.addColorStop(0.5, '#0f172a');
+  grad.addColorStop(1, '#080d18');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = 'rgba(253,230,138,0.55)';
+  ctx.lineWidth = 6;
+  roundRect(ctx, 28, 28, W - 56, H - 56, 36);
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#fde68a';
+  ctx.font = '700 26px Prompt, sans-serif';
+  ctx.fillText('วิชาประวัติศาสตร์ ม.2 • หน่วยที่ 8 เอเชียใต้ • ครูอ๊าท', W / 2, 96);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 52px Prompt, sans-serif';
+  ctx.fillText('ด่วนมรสุมอนุทวีป', W / 2, 162);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '500 24px Prompt, sans-serif';
+  ctx.fillText('Monsoon Express • ภารกิจ 5 สถานีเอเชียใต้', W / 2, 202);
+
+  // Student Card
+  ctx.fillStyle = 'rgba(30,41,59,0.92)';
+  roundRect(ctx, 68, 234, W - 136, 126, 24);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '500 22px Prompt, sans-serif';
+  ctx.fillText('นายสถานีผู้เข้าแข่งขัน', W / 2, 274);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 35px Prompt, sans-serif';
+  ctx.fillText(prof.name || 'นักเรียน (ไม่ระบุชื่อ)', W / 2, 320);
+  ctx.fillStyle = '#7dd3fc';
+  ctx.font = '600 23px Prompt, sans-serif';
+  ctx.fillText(`${prof.room || 'ม.2'}${prof.number ? '  •  เลขที่ ' + prof.number : ''}`, W / 2, 348);
+
+  // Score Box
+  ctx.fillStyle = 'rgba(245,158,11,0.15)';
+  roundRect(ctx, 68, 386, W - 136, 250, 28);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(253,230,138,0.48)';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#fde68a';
+  ctx.font = '700 28px Prompt, sans-serif';
+  ctx.fillText(`แรงก์: ${rank}`, W / 2, 434);
+
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = '700 50px Prompt, sans-serif';
+  ctx.fillText('★'.repeat(stars) + '☆'.repeat(3 - stars), W / 2, 492);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 64px Prompt, sans-serif';
+  ctx.fillText(`₹${run.rupees.toLocaleString()}`, W / 2, 560);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '500 23px Prompt, sans-serif';
+  ctx.fillText(`ตอบถูก ${right}/${total} ข้อ (${acc}%)  •  คอมโบสูงสุด ${run.maxCombo}  •  ของวิเศษ ${run.relics.length}/5`, W / 2, 608);
+
+  // Relics line
+  const relicNames = STATIONS.map(s => (run.relics.includes(s.id) ? '✓' : '○') + ' ' + s.relicName).join('   ');
+  ctx.fillStyle = '#99f6e4';
+  ctx.font = '600 20px Prompt, sans-serif';
+  ctx.fillText(relicNames, W / 2, 680);
+
+  // 3 Domain Bars
+  const d = run.domainStats;
+  const rows = [
+    { key: 'geo', label: 'ภูมิประเทศ & 8 ประเทศเอเชียใต้', color: '#38bdf8' },
+    { key: 'hist', label: 'ประวัติศาสตร์ (สินธุ–โมกุล–เอกราช)', color: '#a855f7' },
+    { key: 'soc', label: 'สังคม วรรณะ & เศรษฐกิจยุคใหม่', color: '#f59e0b' }
+  ];
+  let y = 746;
+  ctx.textAlign = 'left';
+  rows.forEach(r => {
+    const st = d[r.key];
+    const pct = st.total ? Math.round((st.right / st.total) * 100) : 0;
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '600 24px Prompt, sans-serif';
+    ctx.fillText(r.label, 78, y);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(`${st.right}/${st.total} (${pct}%)`, W - 78, y);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    roundRect(ctx, 78, y + 14, W - 156, 22, 11);
+    ctx.fill();
+    if (pct > 0) {
+      ctx.fillStyle = r.color;
+      roundRect(ctx, 78, y + 14, Math.max(22, ((W - 156) * pct) / 100), 22, 11);
+      ctx.fill();
+    }
+    y += 92;
+  });
+
+  // Footer + Verify Code
+  const now = new Date();
+  const ts = now.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+  const code = 'ME-' + ((run.rupees * 7 + right * 37 + run.relics.length * 19 + now.getMinutes() * 11) % 9000 + 1000);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '500 22px Prompt, sans-serif';
+  ctx.fillText(`วันที่บันทึก: ${ts}   |   Verify Code: ${code}`, W / 2, 1080);
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = '500 20px Prompt, sans-serif';
+  ctx.fillText('สื่อการเรียนรู้วิชาประวัติศาสตร์ ม.2 • ครูอ๊าท นราธร แว่นแก้ว', W / 2, 1126);
+
+  document.getElementById('certPreview').src = canvas.toDataURL('image/png');
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function downloadScoreCard() {
+  const canvas = document.getElementById('scoreCanvas');
+  const prof = loadProfile();
+  const safeName = (prof.name || 'student').replace(/[^a-zA-Z0-9ก-๙_-]/g, '_');
+  const a = document.createElement('a');
+  a.download = `monsoon_express_${safeName}.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  showToast('กำลังดาวน์โหลดบัตรคะแนน PNG...');
+}
+
+refreshHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ถอดรหัสพุทธพจน์ (Pali Codebreaker) • ม.4 | ครูอ๊าท</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-soft: #1e293b;
+    --card: #1e293b;
+    --card-2: #263349;
+    --border: rgba(255,255,255,0.1);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --gold: #f59e0b;
+    --gold-light: #fcd34d;
+    --teal: #14b8a6;
+    --teal-dark: #0f766e;
+    --indigo: #6366f1;
+    --purple: #a855f7;
+    --green: #22c55e;
+    --red: #ef4444;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #090d16 100%);
+    color: var(--text);
+    font-family: 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body { padding-bottom: 32px; }
+
+  .app {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 12px 14px 28px;
+  }
+
+  /* Top Nav */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 14px;
+  }
+  .btn-icon {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-family: inherit; font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: transform .12s, background .15s;
+  }
+  .btn-icon:active { transform: scale(0.96); background: rgba(255,255,255,0.14); }
+  .topbar-right { display: flex; gap: 6px; align-items: center; }
+
+  /* Cards & Panels */
+  .panel {
+    background: rgba(30, 41, 59, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    margin-bottom: 14px;
+  }
+  .hero {
+    text-align: center;
+    background: linear-gradient(145deg, rgba(99,102,241,0.22), rgba(245,158,11,0.15) 60%, rgba(15,23,42,0.92));
+    border: 1px solid rgba(252,211,77,0.28);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(245,158,11,0.2);
+    border: 1px solid rgba(252,211,77,0.45);
+    color: var(--gold-light);
+    font-size: 0.76rem; font-weight: 600;
+    padding: 4px 12px; border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 4px 0 4px;
+    font-size: 1.55rem; font-weight: 800; line-height: 1.25;
+    background: linear-gradient(90deg, #fff, #fde68a, #93c5fd);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    margin: 0; font-size: 0.88rem; color: #cbd5e1;
+  }
+
+  /* Stats strip */
+  .stats-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-top: 14px;
+  }
+  .stat-box {
+    background: rgba(15,23,42,0.65);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 8px 6px; text-align: center;
+  }
+  .stat-val { font-size: 1.05rem; font-weight: 700; color: var(--gold-light); }
+  .stat-lbl { font-size: 0.72rem; color: var(--muted); }
+
+  /* Profile bar */
+  .profile-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: rgba(15,23,42,0.55);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+  .profile-info { font-size: 0.86rem; line-height: 1.35; }
+  .profile-name { font-weight: 700; color: #fff; }
+  .profile-sub { font-size: 0.76rem; color: var(--muted); }
+
+  /* Buttons */
+  .btn {
+    width: 100%;
+    border: none; border-radius: 14px;
+    padding: 14px 16px;
+    font-family: inherit; font-size: 1rem; font-weight: 700;
+    color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform .12s, filter .15s, box-shadow .15s;
+    margin-bottom: 10px;
+  }
+  .btn:last-child { margin-bottom: 0; }
+  .btn:active { transform: scale(0.97); }
+  .btn-test {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    box-shadow: 0 8px 22px rgba(234,88,12,0.35);
+  }
+  .btn-practice {
+    background: linear-gradient(135deg, #14b8a6, #0284c7);
+    box-shadow: 0 8px 22px rgba(20,184,166,0.32);
+  }
+  .btn-guide {
+    background: rgba(99,102,241,0.22);
+    border: 1px solid rgba(129,140,248,0.45);
+    color: #e0e7ff;
+  }
+  .btn-secondary {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid var(--border);
+    color: #f1f5f9;
+  }
+  .btn-sm {
+    padding: 9px 12px; font-size: 0.85rem; width: auto; margin: 0;
+    border-radius: 10px;
+  }
+
+  .mode-sub {
+    display: block; font-size: 0.74rem; font-weight: 400; opacity: 0.92;
+  }
+  .btn-stack { flex-direction: column; gap: 2px; padding: 13px 16px; }
+
+  /* Screens */
+  .screen { display: none; animation: fadeIn .22s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Mode chips / Practice picker */
+  .stage-grid {
+    display: grid; grid-template-columns: 1fr; gap: 10px;
+  }
+  .stage-card {
+    background: rgba(15,23,42,0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+    text-align: left; color: var(--text);
+    font-family: inherit;
+    transition: border-color .15s, transform .12s, background .15s;
+  }
+  .stage-card:active { transform: scale(0.98); background: rgba(20,184,166,0.16); border-color: var(--teal); }
+  .stage-ico {
+    width: 46px; height: 46px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .stage-title { font-weight: 700; font-size: 0.96rem; }
+  .stage-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  /* Guide / Compendium */
+  .filter-tabs {
+    display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1; min-width: 85px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 10px; border-radius: 10px;
+    font-family: inherit; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: rgba(245,158,11,0.22);
+    border-color: rgba(252,211,77,0.55);
+    color: var(--gold-light);
+  }
+  .flashcard-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(20,184,166,0.12);
+    border: 1px solid rgba(20,184,166,0.35);
+    border-radius: 12px; padding: 9px 12px; margin-bottom: 12px;
+    font-size: 0.83rem;
+  }
+  .proverb-item {
+    background: rgba(15,23,42,0.75);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px; margin-bottom: 10px;
+  }
+  .p-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .p-pali { font-size: 1.08rem; font-weight: 700; color: var(--gold-light); }
+  .p-tag {
+    font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .p-tag.core { background: rgba(245,158,11,0.2); color: #fcd34d; }
+  .p-tag.extra { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+  .p-read { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .p-mean {
+    margin-top: 8px; font-size: 0.95rem; font-weight: 600; color: #fff;
+    padding: 7px 10px; border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+  }
+  .p-detail {
+    margin-top: 8px; font-family: 'Sarabun', sans-serif;
+    font-size: 0.88rem; line-height: 1.5; color: #cbd5e1;
+  }
+  .p-ex {
+    margin-top: 6px; font-size: 0.83rem; color: #99f6e4;
+    background: rgba(20,184,166,0.1);
+    border-left: 3px solid var(--teal);
+    padding: 6px 10px; border-radius: 0 8px 8px 0;
+  }
+  .hidden-blur {
+    filter: blur(7px); user-select: none; cursor: pointer;
+    transition: filter .2s;
+  }
+  .hidden-blur.revealed { filter: none; }
+
+  /* HUD during gameplay */
+  .hud {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(15,23,42,0.85);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px; margin-bottom: 10px;
+  }
+  .hud-pill {
+    font-size: 0.8rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .pill-practice { background: rgba(20,184,166,0.22); color: #5eead4; border: 1px solid rgba(20,184,166,0.45); }
+  .pill-test { background: rgba(245,158,11,0.22); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+  .hud-metrics { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 700; }
+  .hearts { letter-spacing: 2px; }
+
+  /* Progress & Timer bar */
+  .progress-wrap {
+    height: 7px; background: rgba(255,255,255,0.1);
+    border-radius: 999px; overflow: hidden; margin-bottom: 8px;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8, #f59e0b);
+    width: 0%; transition: width .3s ease;
+  }
+  .timer-wrap {
+    height: 6px; background: rgba(255,255,255,0.08);
+    border-radius: 999px; overflow: hidden; margin-bottom: 12px;
+  }
+  .timer-fill {
+    height: 100%; background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444);
+    width: 100%; transition: width .1s linear;
+  }
+
+  /* Question UI */
+  .stage-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.8rem; font-weight: 600; color: #c7d2fe;
+    margin-bottom: 10px;
+  }
+  .q-prompt {
+    font-size: 0.86rem; color: var(--muted); margin-bottom: 8px;
+  }
+  .q-display {
+    background: linear-gradient(145deg, rgba(15,23,42,0.9), rgba(30,41,59,0.9));
+    border: 1px solid rgba(252,211,77,0.3);
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+    font-size: 1.24rem; font-weight: 700; color: var(--gold-light);
+    margin-bottom: 14px; line-height: 1.45;
+  }
+  .q-statement {
+    background: rgba(15,23,42,0.85);
+    border: 1px solid rgba(168,85,247,0.38);
+    border-radius: 14px;
+    padding: 16px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1.04rem; line-height: 1.6; color: #f8fafc;
+    margin-bottom: 14px;
+  }
+
+  /* Social Chat Bubble for Stage 3 */
+  .chat-card {
+    background: #0b1220;
+    border: 1px solid rgba(56,189,248,0.35);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .chat-head {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(56,189,248,0.12);
+    padding: 9px 13px;
+    font-size: 0.8rem;
+  }
+  .chat-sender { font-weight: 700; color: #7dd3fc; }
+  .chat-tag {
+    font-size: 0.72rem; background: rgba(255,255,255,0.1);
+    padding: 2px 8px; border-radius: 999px; color: #e2e8f0;
+  }
+  .chat-body {
+    padding: 14px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1.02rem; line-height: 1.6; color: #f8fafc;
+  }
+
+  /* Hint box (Practice Mode) */
+  .hint-row { margin-bottom: 12px; }
+  .hint-btn {
+    background: rgba(245,158,11,0.14);
+    border: 1px dashed rgba(252,211,77,0.5);
+    color: #fde68a;
+    padding: 7px 12px; border-radius: 10px;
+    font-family: inherit; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer;
+  }
+  .hint-box {
+    margin-top: 8px;
+    background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(252,211,77,0.35);
+    border-radius: 12px; padding: 10px 12px;
+    font-size: 0.85rem; color: #fef3c7; line-height: 1.45;
+  }
+
+  /* Options */
+  .options { display: flex; flex-direction: column; gap: 9px; }
+  .options-tf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.13);
+    border-radius: 13px;
+    padding: 13px 14px;
+    color: #f8fafc;
+    font-family: 'Prompt', 'Sarabun', sans-serif;
+    font-size: 0.94rem; font-weight: 500; line-height: 1.45;
+    cursor: pointer;
+    transition: transform .1s, background .15s, border-color .15s;
+  }
+  .opt-btn:active:not(:disabled) { transform: scale(0.985); background: rgba(255,255,255,0.12); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.tf {
+    text-align: center; padding: 16px 10px; font-size: 1rem; font-weight: 700;
+  }
+  .opt-btn.correct {
+    background: rgba(34,197,94,0.22);
+    border-color: #22c55e; color: #dcfce7;
+  }
+  .opt-btn.wrong {
+    background: rgba(239,68,68,0.22);
+    border-color: #ef4444; color: #fee2e2;
+  }
+  .opt-btn.dim { opacity: 0.45; }
+
+  /* Feedback box */
+  .feedback {
+    margin-top: 14px;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 0.88rem; line-height: 1.55;
+    animation: fadeIn .2s ease;
+  }
+  .feedback.ok {
+    background: rgba(34,197,94,0.14);
+    border: 1px solid rgba(34,197,94,0.45);
+    color: #dcfce7;
+  }
+  .feedback.no {
+    background: rgba(239,68,68,0.14);
+    border: 1px solid rgba(239,68,68,0.45);
+    color: #fee2e2;
+  }
+  .feedback-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+  .feedback-pali {
+    margin-top: 6px; padding-top: 6px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.82rem; color: #fde68a;
+  }
+
+  /* Summary */
+  .rank-badge {
+    display: inline-block;
+    padding: 6px 16px; border-radius: 999px;
+    font-weight: 800; font-size: 0.95rem;
+    background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(168,85,247,0.3));
+    border: 1px solid rgba(252,211,77,0.5);
+    color: #fde68a; margin-bottom: 6px;
+  }
+  .stars-big { font-size: 2rem; letter-spacing: 6px; margin: 4px 0; }
+  .score-big { font-size: 2.3rem; font-weight: 800; color: #fff; line-height: 1.1; }
+
+  .skill-row { margin-bottom: 10px; }
+  .skill-head { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
+  .skill-bar { height: 9px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 999px; transition: width .5s ease; }
+
+  .mistake-card {
+    background: rgba(239,68,68,0.09);
+    border: 1px solid rgba(239,68,68,0.28);
+    border-radius: 12px; padding: 11px 12px; margin-bottom: 8px;
+    font-size: 0.84rem; line-height: 1.5;
+  }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 100;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 400px;
+    background: #1e293b; border: 1px solid var(--border);
+    border-radius: 18px; padding: 18px;
+  }
+  .modal h3 { margin: 0 0 12px; font-size: 1.1rem; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  .field input {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: #0f172a; color: #fff;
+    font-family: inherit; font-size: 0.94rem;
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; border: 1px solid var(--gold);
+    color: #fef3c7; padding: 9px 16px; border-radius: 999px;
+    font-size: 0.84rem; font-weight: 600;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+    display: none; z-index: 200; white-space: nowrap;
+  }
+  .card-preview {
+    width: 100%; border-radius: 14px; border: 1px solid var(--border);
+    margin: 10px 0; display: block;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <a href="index.html" class="btn-icon" id="hubBackBtn">← กลับหน้า HUB</a>
+    <div class="topbar-right">
+      <button class="btn-icon" id="soundBtn" onclick="toggleSound()">🔊 เสียง</button>
+      <button class="btn-icon" onclick="openProfileModal()">👤 ชื่อ</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: HOME -->
+  <div id="screenHome" class="screen active">
+    <div class="panel hero">
+      <span class="hero-badge">สังคมศึกษา (พระพุทธศาสนา) ม.4 • ครูอ๊าท</span>
+      <h1>ถอดรหัสพุทธพจน์</h1>
+      <p>Pali Codebreaker • ครบ 10 พุทธพจน์ (จำ → เข้าใจ → นำไปใช้)</p>
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-val" id="homeBankCount">90 ข้อ</div>
+          <div class="stat-lbl">คลังสุ่มไม่ซ้ำ</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="homeBestScore">0</div>
+          <div class="stat-lbl">สถิติสูงสุด</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="homePracticeBadge">ยังไม่ฝึก</div>
+          <div class="stat-lbl">โหมดฝึกซ้อม</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-bar">
+      <div class="profile-info">
+        <div class="profile-name" id="profNameDisp">นักเรียน (ยังไม่ได้ระบุชื่อ)</div>
+        <div class="profile-sub" id="profSubDisp">กดปุ่มแก้ไข เพื่อใส่ชื่อ-ห้อง-เลขที่ สำหรับบัตรคะแนน</div>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="openProfileModal()">แก้ไข</button>
+    </div>
+
+    <div class="panel">
+      <button class="btn btn-guide btn-stack" onclick="showGuide()">
+        <span>📖 คัมภีร์ฉบับพกพา (10 พุทธพจน์)</span>
+        <span class="mode-sub">อ่านทบทวน 4 ข้อหลัก ม.4 + 6 ข้อควรรู้ พร้อมโหมดปิดคำแปลฝึกท่อง</span>
+      </button>
+
+      <button class="btn btn-practice btn-stack" onclick="showPracticeMenu()">
+        <span>🥋 โหมดฝึกซ้อม (เรียนรู้ก่อนทดสอบ)</span>
+        <span class="mode-sub">ไม่จับเวลา • ไม่เสียหัวใจ • มีคำใบ้และเฉลยละเอียด • เลือกซ้อมทีละด่านได้</span>
+      </button>
+
+      <button class="btn btn-test btn-stack" onclick="startGame('test', 'all')">
+        <span>🏆 โหมดทดสอบแข่งขัน (15 ข้อสุ่ม)</span>
+        <span class="mode-sub">จำ 5 • เข้าใจ 5 • นำไปใช้ 5 • จับเวลา คอมโบ และออกบัตรคะแนน PNG ส่งครู</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: GUIDE (10 PROVERBS) -->
+  <div id="screenGuide" class="screen">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0; font-size:1.15rem;">📖 คัมภีร์ 10 พุทธพจน์</h2>
+        <button class="btn btn-secondary btn-sm" onclick="showScreen('screenHome')">กลับหน้าหลัก</button>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="tab-btn active" id="tabAll" onclick="renderGuide('all')">ทั้งหมด (10)</button>
+        <button class="tab-btn" id="tabCore" onclick="renderGuide('core')">หลัก ม.4 (4)</button>
+        <button class="tab-btn" id="tabExtra" onclick="renderGuide('extra')">ควรรู้ (6)</button>
+      </div>
+
+      <div class="flashcard-toggle">
+        <span>🧠 โหมดแฟลชการ์ด (ซ่อนคำแปล แตะเพื่อเฉลย)</span>
+        <input type="checkbox" id="hideMeaningChk" onchange="renderGuide(currentGuideFilter)" style="width:20px; height:20px; accent-color:#14b8a6;">
+      </div>
+
+      <div id="guideList"></div>
+
+      <button class="btn btn-practice" onclick="showPracticeMenu()" style="margin-top:8px;">
+        🥋 อ่านจบแล้ว ลองเข้าโหมดฝึกซ้อม →
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: PRACTICE MENU -->
+  <div id="screenPracticeMenu" class="screen">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 style="margin:0; font-size:1.15rem;">🥋 เลือกหัวข้อฝึกซ้อม</h2>
+        <button class="btn btn-secondary btn-sm" onclick="showScreen('screenHome')">กลับ</button>
+      </div>
+      <p style="margin:0 0 14px; font-size:0.84rem; color:var(--muted);">
+        โหมดฝึกซ้อมจะไม่จับเวลา ไม่หักหัวใจ มีปุ่ม <b>💡 คำใบ้</b> และอธิบายเหตุผลทุกข้อ เพื่อเตรียมความพร้อมก่อนสอบจริง
+      </p>
+
+      <div class="stage-grid">
+        <button class="stage-card" onclick="startGame('practice', 'all')">
+          <div class="stage-ico" style="background:rgba(20,184,166,0.2);">🎯</div>
+          <div>
+            <div class="stage-title">ซ้อมครบทั้ง 3 ด่าน (15 ข้อสุ่ม)</div>
+            <div class="stage-desc">จำ 5 ข้อ → เข้าใจ 5 ข้อ → นำไปใช้ 5 ข้อ จำลองเหมือนสอบจริงแต่ไม่กดดัน</div>
+          </div>
+        </button>
+
+        <button class="stage-card" onclick="startGame('practice', 's1')">
+          <div class="stage-ico" style="background:rgba(56,189,248,0.2);">🧩</div>
+          <div>
+            <div class="stage-title">เจาะจงด่าน 1: สานต่อพุทธพจน์ (ทักษะจำ)</div>
+            <div class="stage-desc">สุ่ม 10 ข้อจากคลัง 30 ข้อ — เติมคำบาลีและจับคู่คำแปลให้แม่น</div>
+          </div>
+        </button>
+
+        <button class="stage-card" onclick="startGame('practice', 's2')">
+          <div class="stage-ico" style="background:rgba(168,85,247,0.2);">🕵️</div>
+          <div>
+            <div class="stage-title">เจาะจงด่าน 2: จับโป๊ะความหมาย (ทักษะเข้าใจ)</div>
+            <div class="stage-desc">สุ่ม 10 ข้อจากคลัง 30 ข้อ — แยกแยะความเข้าใจผิดที่ออกสอบบ่อย</div>
+          </div>
+        </button>
+
+        <button class="stage-card" onclick="startGame('practice', 's3')">
+          <div class="stage-ico" style="background:rgba(245,158,11,0.2);">💬</div>
+          <div>
+            <div class="stage-title">เจาะจงด่าน 3: แชทเตือนสติ (ทักษะนำไปใช้)</div>
+            <div class="stage-desc">สุ่ม 10 ข้อจากคลัง 30 ข้อ — ฝึกเลือกพุทธพจน์ตอบสถานการณ์วัยรุ่น</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: GAMEPLAY -->
+  <div id="screenPlay" class="screen">
+    <div class="hud">
+      <span class="hud-pill" id="hudModePill">โหมดทดสอบ</span>
+      <div class="hud-metrics">
+        <span id="hudHearts" class="hearts">❤️❤️❤️</span>
+        <span id="hudCombo" style="color:#38bdf8;">x1.0</span>
+        <span id="hudScore" style="color:#fcd34d;">0</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="timer-wrap" id="timerWrap"><div class="timer-fill" id="timerFill"></div></div>
+
+    <div class="panel" id="questionPanel">
+      <div class="stage-banner">
+        <span id="stageLabel">ด่าน 1: สานต่อพุทธพจน์</span>
+        <span id="qCounter">ข้อ 1 / 15</span>
+      </div>
+
+      <div id="questionBody"></div>
+
+      <div class="hint-row" id="hintRow" style="display:none;">
+        <button class="hint-btn" id="hintBtn" onclick="revealHint()">💡 ดูคำใบ้ก่อนตอบ</button>
+        <div class="hint-box" id="hintBox" style="display:none;"></div>
+      </div>
+
+      <div id="optionsContainer"></div>
+
+      <div id="feedbackBox"></div>
+
+      <button class="btn btn-practice" id="nextBtn" style="display:none; margin-top:12px;" onclick="nextQuestion()">
+        ข้อถัดไป →
+      </button>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="btn btn-secondary btn-sm" onclick="confirmQuit()">ออกจากรอบนี้</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: SUMMARY -->
+  <div id="screenSummary" class="screen">
+    <div class="panel" style="text-align:center;">
+      <div class="rank-badge" id="sumModeTag">ผลการทดสอบ</div>
+      <div class="stars-big" id="sumStars">⭐⭐⭐</div>
+      <div class="score-big" id="sumScore">0</div>
+      <div id="sumSubtext" style="font-size:0.88rem; color:var(--muted); margin-top:4px;"></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 12px; font-size:1rem;">📊 วิเคราะห์ทักษะ 3 ด้าน</h3>
+      <div id="skillBreakdown"></div>
+    </div>
+
+    <!-- PNG Score Card Section (Test Mode only) -->
+    <div class="panel" id="certSection">
+      <h3 style="margin:0 0 6px; font-size:1rem;">🪪 บัตรคะแนนส่งครูอ๊าท (PNG)</h3>
+      <p style="margin:0 0 10px; font-size:0.8rem; color:var(--muted);">
+        ระบบบันทึกสถิติลงเครื่องและเชื่อมหน้า HUB แล้ว กดดาวน์โหลดรูปด้านล่างเพื่อส่งงานได้เลย
+      </p>
+      <canvas id="scoreCanvas" width="960" height="1140" style="display:none;"></canvas>
+      <img id="certPreview" class="card-preview" alt="บัตรคะแนน">
+      <button class="btn btn-test" onclick="downloadScoreCard()">⬇️ ดาวน์โหลดบัตรคะแนน (PNG)</button>
+    </div>
+
+    <!-- Practice completion CTA -->
+    <div class="panel" id="practiceCta" style="display:none; text-align:center;">
+      <h3 style="margin:0 0 6px; font-size:1.05rem; color:#5eead4;">🥋 ฝึกซ้อมจบรอบแล้ว!</h3>
+      <p style="margin:0 0 12px; font-size:0.85rem; color:#cbd5e1;">
+        พร้อมลุยโหมดทดสอบจริงเพื่อเก็บดาวและออกบัตรคะแนนส่งครูหรือยัง?
+      </p>
+      <button class="btn btn-test" onclick="startGame('test', 'all')">🔥 ลุยโหมดทดสอบจริงเลย!</button>
+      <button class="btn btn-practice" onclick="showPracticeMenu()">🥋 ซ้อมรอบใหม่อีกครั้ง (สุ่มข้อใหม่)</button>
+    </div>
+
+    <!-- Mistakes Review -->
+    <div class="panel" id="mistakesPanel" style="display:none;">
+      <h3 style="margin:0 0 10px; font-size:1rem; color:#fca5a5;">🔎 ทบทวนเฉพาะข้อที่พลาด</h3>
+      <div id="mistakesList"></div>
+    </div>
+
+    <div class="panel">
+      <button class="btn btn-test" id="replayTestBtn" onclick="startGame('test', 'all')">🔄 ทดสอบรอบใหม่ (สุ่มข้อไม่ซ้ำ)</button>
+      <button class="btn btn-secondary" onclick="showScreen('screenHome')">🏠 กลับหน้าหลักเกม</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-bg" id="profileModal">
+  <div class="modal">
+    <h3>👤 ข้อมูลนักเรียน</h3>
+    <div class="field">
+      <label>ชื่อ - นามสกุล</label>
+      <input type="text" id="inName" placeholder="เช่น นายสมชาย ใจดี">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>ห้อง (เช่น ม.4/1)</label>
+        <input type="text" id="inRoom" placeholder="ม.4/1">
+      </div>
+      <div class="field">
+        <label>เลขที่</label>
+        <input type="number" id="inNo" placeholder="12">
+      </div>
+    </div>
+    <button class="btn btn-practice" onclick="saveProfile()">บันทึกข้อมูล</button>
+    <button class="btn btn-secondary" onclick="closeProfileModal()">ยกเลิก</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>const GAME_DATA = {"proverbs": [{"id": "p1", "group": "core", "pali": "จิตฺตํ ทนฺตํ สุขาวหํ", "reading": "จิต-ตัง ทัน-ตัง สุ-ขา-วะ-หัง", "meaning": "จิตที่ฝึกดีแล้ว นำสุขมาให้", "essence": "ความสุขที่แท้จริงไม่ได้เกิดจากการบังคับโลกภายนอกให้ได้ดั่งใจ แต่เกิดจากการฝึกควบคุมจิตใจตนเองไม่ให้ฟุ้งซ่าน โกรธ หรือหลงไปตามอารมณ์", "example": "ฝึกหายใจลึกๆ ก่อนตอบโต้เมื่อโดนเพื่อนแซะ ทำให้ไม่ทะเลาะและสบายใจกว่าเดิม", "keywords": ["ฝึกจิต", "ควบคุมอารมณ์", "สมาธิ", "ไม่วู่วาม"]}, {"id": "p2", "group": "core", "pali": "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ", "reading": "นะ อุจ-จา-วะ-จัง ปัน-ฑิ-ตา ทัด-สะ-ยัน-ติ", "meaning": "บัณฑิตย่อมไม่แสดงอาการขึ้นๆ ลงๆ", "essence": "ผู้มีปัญญาย่อมมีจิตใจมั่นคง รู้เท่าทันโลกธรรม 8 ไม่เหลิงจนลืมตัวเมื่อได้ลาภยศคำชม และไม่ท้อแท้ดิ่งจนเสียหลักเมื่อเจอกับความผิดหวังหรือคำนินทา", "example": "สอบได้ท็อปก็ไม่โอ้อวดดูถูกใคร สอบตกวิชานึงก็ไม่ดิ่ง แต่เอามาปรับปรุงรอบหน้า", "keywords": ["มั่นคง", "ไม่ขึ้นๆ ลงๆ", "โลกธรรม 8", "อุเบกขา", "ไม่เหลิงไม่ดิ่ง"]}, {"id": "p3", "group": "core", "pali": "นตฺถิ สนฺติปรํ สุขํ", "reading": "นัด-ถิ สัน-ติ-ปะ-รัง สุ-ขัง", "meaning": "สุขอื่นยิ่งกว่าความสงบไม่มี", "essence": "ความสุขจากวัตถุหรือความตื่นเต้นชั่วคราวมักตามมาด้วยความเหนื่อยและความอยากไม่สิ้นสุด แต่ความสงบเย็นทางใจคือความสุขที่ประณีตและยั่งยืนที่สุด", "example": "ปิดแจ้งเตือนดราม่าในโซเชียลแล้วนั่งพักเงียบๆ ใจกลับโล่งและมีความสุขกว่าไถฟีดทั้งคืน", "keywords": ["ความสงบ", "สันติ", "ไม่วุ่นวาย", "ใจสงบเย็น"]}, {"id": "p4", "group": "core", "pali": "นิพฺพานํ ปรมํ สุขํ", "reading": "นิบ-พา-นัง ปะ-ระ-มัง สุ-ขัง", "meaning": "นิพพานเป็นสุขอย่างยิ่ง", "essence": "ภาวะที่จิตดับกิเลส (โลภ โกรธ หลง) และความยึดมั่นถือมั่นได้อย่างสิ้นเชิง เป็นอิสรภาพทางใจสูงสุดที่ปราศจากความทุกข์ใดๆ เจือปน", "example": "เข้าใจว่าการปล่อยวางความยึดติดและความอยากที่เป็นพิษ คือเส้นทางสู่ความสุขสูงสุดอันเป็นอิสระ", "keywords": ["นิพพาน", "ดับกิเลส", "ปล่อยวาง", "พ้นทุกข์สิ้นเชิง"]}, {"id": "p5", "group": "extra", "pali": "อตฺตา หิ อตฺตโน นาโถ", "reading": "อัด-ตา หิ อัด-ตะ-โน นา-โถ", "meaning": "ตนแลเป็นที่พึ่งแห่งตน", "essence": "ความสำเร็จหรือการแก้ปัญหาชีวิตต้องเริ่มจากการลงมือทำและรับผิดชอบตัวเองก่อน ไม่ใช่รอพึ่งพาโชคชะตาหรือรอให้คนอื่นทำให้ตลอดเวลา", "example": "แบ่งเวลาอ่านหนังสือและสรุปเนื้อหาด้วยตัวเอง แทนที่จะรอลอกเพื่อนหรือรอขอพรอย่างเดียว", "keywords": ["พึ่งตนเอง", "รับผิดชอบตัวเอง", "ลงมือทำเอง"]}, {"id": "p6", "group": "extra", "pali": "วิริเยน ทุกฺขมจฺเจติ", "reading": "วิ-ริ-เย-นะ ทุก-ขะ-มัด-เจ-ติ", "meaning": "คนจะล่วงทุกข์ได้เพราะความเพียร", "essence": "อุปสรรคและความยากลำบากจะผ่านพ้นไปได้ด้วยความขยันหมั่นเพียร อดทน และไม่ยอมแพ้ต่อความล้มเหลวกลางทาง", "example": "ทำโจทย์คณิตผิดซ้ำหลายรอบแต่ไม่ท้อ ฝึกทำวันละนิดจนสุดท้ายสอบผ่านด้วยคะแนนดี", "keywords": ["ความเพียร", "ไม่ยอมแพ้", "พากเพียร", "อดทนฝ่าฟัน"]}, {"id": "p7", "group": "extra", "pali": "สุสฺสูสํ ลภเต ปญฺญํ", "reading": "สุด-สู-สัง ละ-พะ-เต ปัน-ยัง", "meaning": "ผู้ฟังด้วยดีย่อมได้ปัญญา", "essence": "การเปิดใจตั้งใจฟังอย่างมีสมาธิและคิดตามอย่างมีเหตุผล ไม่ด่วนตัดสินหรือขัดคอ จะช่วยให้เกิดความรู้ความเข้าใจที่ลึกซึ้งยิ่งขึ้น", "example": "ตั้งใจฟังคำแนะนำของครูและฟังความคิดเห็นต่างของเพื่อนในกลุ่มงาน ทำให้ได้ไอเดียที่ดีกว่าเดิม", "keywords": ["ฟังด้วยดี", "เปิดใจรับฟัง", "ตั้งใจเรียน", "เกิดปัญญา"]}, {"id": "p8", "group": "extra", "pali": "นตฺถิ ปญฺญา สมา อาภา", "reading": "นัด-ถิ ปัน-ยา สะ-มา อา-ภา", "meaning": "แสงสว่างเสมอด้วยปัญญาไม่มี", "essence": "แสงไฟส่องสว่างได้เพียงภายนอก แต่ปัญญาช่วยส่องให้เห็นความจริง แยกแยะถูกผิด และมองเห็นทางออกในยามที่ชีวิตมืดมนหรือถูกหลอกลวง", "example": "เช็กข้อมูลและคิดวิเคราะห์ก่อนโอนเงินหรือแชร์ข่าวปลอม ทำให้ไม่ตกเป็นเหยื่อมิจฉาชีพ", "keywords": ["ปัญญา", "แสงสว่าง", "รู้เท่าทัน", "แยกแยะถูกผิด"]}, {"id": "p9", "group": "extra", "pali": "อโรคยา ปรมา ลาภา", "reading": "อะ-โร-คะ-ยา ปะ-ระ-มา ลา-ภา", "meaning": "ความไม่มีโรคเป็นลาภอันประเสริฐ", "essence": "สุขภาพกายและใจที่แข็งแรงปราศจากโรคภัย คือทรัพย์สมบัติและโชคลาภที่มีค่ามากที่สุด ยิ่งกว่าเงินทองหรือสิ่งของภายนอก", "example": "เลือกนอนให้พอ ออกกำลังกาย และไม่หักโหมอดนอนปั่นงานจนล้มป่วยเข้าโรงพยาบาล", "keywords": ["สุขภาพดี", "ไม่มีโรค", "ดูแลร่างกาย", "ลาภอันประเสริฐ"]}, {"id": "p10", "group": "extra", "pali": "สติ โลกสฺมิ ชาคโร", "reading": "สะ-ติ โล-กัด-สะ-มิ ชา-คะ-โร", "meaning": "สติเป็นเครื่องตื่นอยู่ในโลก", "essence": "สติคือความระลึกรู้ตัวอยู่เสมอ ช่วยปลุกใจให้ตื่นจากความประมาท เผลอไผล หรือหลงมัวเมา ทำให้ทำสิ่งต่างๆ ได้อย่างรอบคอบปลอดภัย", "example": "ไม่เล่นมือถือขณะข้ามถนน และเช็กความเรียบร้อยของกระดาษคำตอบก่อนส่งเสมอ", "keywords": ["สติ", "รู้ตัว", "ไม่ประมาท", "เครื่องตื่น"]}], "stage1": [{"id": "s1_01", "pid": "p1", "type": "fill", "prompt": "เติมคำบาลีที่หายไปให้สมบูรณ์", "display": "จิตฺตํ [ _____ ] สุขาวหํ", "options": ["ทนฺตํ", "ปรมํ", "สนฺติปรํ", "ชาคโร"], "answer": 0, "hint": "แปลว่า 'จิตที่ฝึกดีแล้ว นำสุขมาให้' คำที่หายไปแปลว่า 'ที่ฝึกดีแล้ว'", "explain": "จิตฺตํ ทนฺตํ สุขาวหํ — คำว่า 'ทนฺตํ' แปลว่า ที่ฝึกดีแล้ว"}, {"id": "s1_02", "pid": "p2", "type": "fill", "prompt": "เติมคำบาลีที่หายไปให้สมบูรณ์", "display": "น อุจฺจาวจํ [ _____ ] ทสฺสยนฺติ", "options": ["ปณฺฑิตา", "อตฺตโน", "ลาภา", "ปญฺญํ"], "answer": 0, "hint": "แปลว่า 'บัณฑิตย่อมไม่แสดงอาการขึ้นๆ ลงๆ' คำที่หายไปแปลว่า 'บัณฑิตทั้งหลาย'", "explain": "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ — คำว่า 'ปณฺฑิตา' หมายถึง บัณฑิตหรือผู้มีปัญญา"}, {"id": "s1_03", "pid": "p3", "type": "fill", "prompt": "เติมคำบาลีที่หายไปให้สมบูรณ์", "display": "นตฺถิ [ _____ ] สุขํ", "options": ["สนฺติปรํ", "ปรมํ", "ทนฺตํ", "ปรมา"], "answer": 0, "hint": "แปลว่า 'สุขอื่นยิ่งกว่าความสงบไม่มี' สังเกตคำว่า 'สันติ'", "explain": "นตฺถิ สนฺติปรํ สุขํ — คำว่า 'สนฺติปรํ' แปลว่า ยิ่งกว่าความสงบ"}, {"id": "s1_04", "pid": "p4", "type": "fill", "prompt": "เติมคำบาลีที่หายไปให้สมบูรณ์", "display": "นิพฺพานํ [ _____ ] สุขํ", "options": ["ปรมํ", "สนฺติปรํ", "สมา", "ทนฺตํ"], "answer": 0, "hint": "แปลว่า 'นิพพานเป็นสุขอย่างยิ่ง' คำที่หายไปแปลว่า 'อย่างยิ่ง'", "explain": "นิพฺพานํ ปรมํ สุขํ — คำว่า 'ปรมํ' แปลว่า อย่างยิ่ง / สูงสุด"}, {"id": "s1_05", "pid": "p5", "type": "fill", "prompt": "เติมคำบาลีที่หายไปให้สมบูรณ์", "display": "อตฺตา หิ อตฺตโน [ _____ ]", "options": ["นาโถ", "ลาภา", "อาภา", "ชาคโร"], "answer": 0, "hint": "แปลว่า 'ตนแลเป็นที่พึ่งแห่งตน' คำที่หายไปแปลว่า 'ที่พึ่ง'", "explain": "อตฺตา หิ อตฺตโน นาโถ — คำว่า 'นาโถ' แปลว่า ที่พึ่ง"}, {"id": "s1_06", "pid": "p6", "type": "fill", "prompt": "เติมคำบาลีที่หายไปให้สมบูรณ์", "display": "[ _____ ] ทุกฺขมจฺเจติ", "options": ["วิริเยน", "สุสฺสูสํ", "อโรคยา", "นิพฺพานํ"], "answer": 0, "hint": "แปลว่า 'คนจะล่วงทุกข์ได้เพราะความเพียร' คำขึ้นต้นมาจากคำว่า 'วิริยะ'", "explain": "วิริเยน ทุกฺขมจฺเจติ — คำว่า 'วิริเยน' แปลว่า ด้วยความเพียร"}, {"id": "s1_07", "pid": "p7", "type": "fill", "prompt": "เติมคำบาลีที่หายไปให้สมบูรณ์", "display": "สุสฺสูสํ ลภเต [ _____ ]", "options": ["ปญฺญํ", "สุขํ", "ลาภา", "นาโถ"], "answer": 0, "hint": "แปลว่า 'ผู้ฟังด้วยดีย่อมได้ปัญญา'", "explain": "สุสฺสูสํ ลภเต ปญฺญํ — คำว่า 'ลภเต ปญฺญํ' แปลว่า ย่อมได้ปัญญา"}, {"id": "s1_08", "pid": "p8", "type": "fill", "prompt": "เติมคำบาลีที่หายไปให้สมบูรณ์", "display": "นตฺถิ ปญฺญา สมา [ _____ ]", "options": ["อาภา", "ลาภา", "ชาคโร", "สุขํ"], "answer": 0, "hint": "แปลว่า 'แสงสว่างเสมอด้วยปัญญาไม่มี' คำที่หายไปแปลว่า 'แสงสว่าง'", "explain": "นตฺถิ ปญฺญา สมา อาภา — คำว่า 'อาภา' แปลว่า แสงสว่าง (ระวังสับสนกับ ลาภา ที่แปลว่า ลาภ)"}, {"id": "s1_09", "pid": "p9", "type": "fill", "prompt": "เติมคำบาลีที่หายไปให้สมบูรณ์", "display": "อโรคยา ปรมา [ _____ ]", "options": ["ลาภา", "อาภา", "สุขํ", "นาโถ"], "answer": 0, "hint": "แปลว่า 'ความไม่มีโรคเป็นลาภอันประเสริฐ'", "explain": "อโรคยา ปรมา ลาภา — คำว่า 'ลาภา' แปลว่า ลาภ"}, {"id": "s1_10", "pid": "p10", "type": "fill", "prompt": "เติมคำบาลีที่หายไปให้สมบูรณ์", "display": "สติ โลกสฺมิ [ _____ ]", "options": ["ชาคโร", "นาโถ", "สุขาวหํ", "ทสฺสยนฺติ"], "answer": 0, "hint": "แปลว่า 'สติเป็นเครื่องตื่นอยู่ในโลก' คำที่หายไปแปลว่า 'เครื่องตื่น'", "explain": "สติ โลกสฺมิ ชาคโร — คำว่า 'ชาคโร' แปลว่า เครื่องตื่นอยู่"}, {"id": "s1_11", "pid": "p1", "type": "p2t", "prompt": "พุทธพจน์นี้แปลว่าอะไร?", "display": "จิตฺตํ ทนฺตํ สุขาวหํ", "options": ["จิตที่ฝึกดีแล้ว นำสุขมาให้", "สุขอื่นยิ่งกว่าความสงบไม่มี", "นิพพานเป็นสุขอย่างยิ่ง", "สติเป็นเครื่องตื่นอยู่ในโลก"], "answer": 0, "hint": "สังเกตคำว่า 'จิตฺตํ' (จิต) และ 'สุขาวหํ' (นำสุขมาให้)", "explain": "จิตฺตํ ทนฺตํ สุขาวหํ แปลว่า จิตที่ฝึกดีแล้ว นำสุขมาให้"}, {"id": "s1_12", "pid": "p2", "type": "p2t", "prompt": "พุทธพจน์นี้แปลว่าอะไร?", "display": "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ", "options": ["บัณฑิตย่อมไม่แสดงอาการขึ้นๆ ลงๆ", "ผู้ฟังด้วยดีย่อมได้ปัญญา", "แสงสว่างเสมอด้วยปัญญาไม่มี", "คนจะล่วงทุกข์ได้เพราะความเพียร"], "answer": 0, "hint": "มีคำว่า 'น' (ไม่) และ 'ปณฺฑิตา' (บัณฑิต)", "explain": "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ แปลว่า บัณฑิตย่อมไม่แสดงอาการขึ้นๆ ลงๆ"}, {"id": "s1_13", "pid": "p3", "type": "p2t", "prompt": "พุทธพจน์นี้แปลว่าอะไร?", "display": "นตฺถิ สนฺติปรํ สุขํ", "options": ["สุขอื่นยิ่งกว่าความสงบไม่มี", "นิพพานเป็นสุขอย่างยิ่ง", "แสงสว่างเสมอด้วยปัญญาไม่มี", "จิตที่ฝึกดีแล้ว นำสุขมาให้"], "answer": 0, "hint": "มีคำว่า 'นตฺถิ' (ไม่มี) + 'สนฺติ' (ความสงบ) + 'สุขํ' (ความสุข)", "explain": "นตฺถิ สนฺติปรํ สุขํ แปลว่า สุขอื่นยิ่งกว่าความสงบไม่มี"}, {"id": "s1_14", "pid": "p4", "type": "p2t", "prompt": "พุทธพจน์นี้แปลว่าอะไร?", "display": "นิพฺพานํ ปรมํ สุขํ", "options": ["นิพพานเป็นสุขอย่างยิ่ง", "สุขอื่นยิ่งกว่าความสงบไม่มี", "ความไม่มีโรคเป็นลาภอันประเสริฐ", "จิตที่ฝึกดีแล้ว นำสุขมาให้"], "answer": 0, "hint": "ขึ้นต้นด้วย 'นิพฺพานํ' ตรงตัวเลย!", "explain": "นิพฺพานํ ปรมํ สุขํ แปลว่า นิพพานเป็นสุขอย่างยิ่ง"}, {"id": "s1_15", "pid": "p5", "type": "p2t", "prompt": "พุทธพจน์นี้แปลว่าอะไร?", "display": "อตฺตา หิ อตฺตโน นาโถ", "options": ["ตนแลเป็นที่พึ่งแห่งตน", "คนจะล่วงทุกข์ได้เพราะความเพียร", "สติเป็นเครื่องตื่นอยู่ในโลก", "ความไม่มีโรคเป็นลาภอันประเสริฐ"], "answer": 0, "hint": "คำว่า 'อตฺตา' แปลว่า ตน", "explain": "อตฺตา หิ อตฺตโน นาโถ แปลว่า ตนแลเป็นที่พึ่งแห่งตน"}, {"id": "s1_16", "pid": "p6", "type": "p2t", "prompt": "พุทธพจน์นี้แปลว่าอะไร?", "display": "วิริเยน ทุกฺขมจฺเจติ", "options": ["คนจะล่วงทุกข์ได้เพราะความเพียร", "ตนแลเป็นที่พึ่งแห่งตน", "ผู้ฟังด้วยดีย่อมได้ปัญญา", "จิตที่ฝึกดีแล้ว นำสุขมาให้"], "answer": 0, "hint": "คำว่า 'วิริเยน' มาจาก วิริยะ (ความเพียร) และ 'ทุกฺข' (ความทุกข์)", "explain": "วิริเยน ทุกฺขมจฺเจติ แปลว่า คนจะล่วงทุกข์ได้เพราะความเพียร"}, {"id": "s1_17", "pid": "p7", "type": "p2t", "prompt": "พุทธพจน์นี้แปลว่าอะไร?", "display": "สุสฺสูสํ ลภเต ปญฺญํ", "options": ["ผู้ฟังด้วยดีย่อมได้ปัญญา", "แสงสว่างเสมอด้วยปัญญาไม่มี", "บัณฑิตย่อมไม่แสดงอาการขึ้นๆ ลงๆ", "คนจะล่วงทุกข์ได้เพราะความเพียร"], "answer": 0, "hint": "ลงท้ายด้วย 'ลภเต ปญฺญํ' (ย่อมได้ปัญญา)", "explain": "สุสฺสูสํ ลภเต ปญฺญํ แปลว่า ผู้ฟังด้วยดีย่อมได้ปัญญา"}, {"id": "s1_18", "pid": "p8", "type": "p2t", "prompt": "พุทธพจน์นี้แปลว่าอะไร?", "display": "นตฺถิ ปญฺญา สมา อาภา", "options": ["แสงสว่างเสมอด้วยปัญญาไม่มี", "ผู้ฟังด้วยดีย่อมได้ปัญญา", "สุขอื่นยิ่งกว่าความสงบไม่มี", "ความไม่มีโรคเป็นลาภอันประเสริฐ"], "answer": 0, "hint": "'นตฺถิ' (ไม่มี) + 'ปญฺญา' (ปัญญา) + 'อาภา' (แสงสว่าง)", "explain": "นตฺถิ ปญฺญา สมา อาภา แปลว่า แสงสว่างเสมอด้วยปัญญาไม่มี"}, {"id": "s1_19", "pid": "p9", "type": "p2t", "prompt": "พุทธพจน์นี้แปลว่าอะไร?", "display": "อโรคยา ปรมา ลาภา", "options": ["ความไม่มีโรคเป็นลาภอันประเสริฐ", "นิพพานเป็นสุขอย่างยิ่ง", "แสงสว่างเสมอด้วยปัญญาไม่มี", "ตนแลเป็นที่พึ่งแห่งตน"], "answer": 0, "hint": "'อ' (ไม่) + 'โรคยา' (โรค) + 'ลาภา' (ลาภ)", "explain": "อโรคยา ปรมา ลาภา แปลว่า ความไม่มีโรคเป็นลาภอันประเสริฐ"}, {"id": "s1_20", "pid": "p10", "type": "p2t", "prompt": "พุทธพจน์นี้แปลว่าอะไร?", "display": "สติ โลกสฺมิ ชาคโร", "options": ["สติเป็นเครื่องตื่นอยู่ในโลก", "จิตที่ฝึกดีแล้ว นำสุขมาให้", "สุขอื่นยิ่งกว่าความสงบไม่มี", "บัณฑิตย่อมไม่แสดงอาการขึ้นๆ ลงๆ"], "answer": 0, "hint": "ขึ้นต้นด้วย 'สติ' และมีคำว่า 'โลกสฺมิ' (ในโลก)", "explain": "สติ โลกสฺมิ ชาคโร แปลว่า สติเป็นเครื่องตื่นอยู่ในโลก"}, {"id": "s1_21", "pid": "p1", "type": "t2p", "prompt": "ข้อใดคือบาลีของคำแปลนี้?", "display": "“จิตที่ฝึกดีแล้ว นำสุขมาให้”", "options": ["จิตฺตํ ทนฺตํ สุขาวหํ", "นตฺถิ สนฺติปรํ สุขํ", "นิพฺพานํ ปรมํ สุขํ", "สติ โลกสฺมิ ชาคโร"], "answer": 0, "hint": "มองหาคำว่า 'จิตฺตํ' และ 'สุขาวหํ'", "explain": "จิตฺตํ ทนฺตํ สุขาวหํ แปลว่า จิตที่ฝึกดีแล้ว นำสุขมาให้"}, {"id": "s1_22", "pid": "p2", "type": "t2p", "prompt": "ข้อใดคือบาลีของคำแปลนี้?", "display": "“บัณฑิตย่อมไม่แสดงอาการขึ้นๆ ลงๆ”", "options": ["น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ", "สุสฺสูสํ ลภเต ปญฺญํ", "นตฺถิ ปญฺญา สมา อาภา", "วิริเยน ทุกฺขมจฺเจติ"], "answer": 0, "hint": "มองหาคำว่า 'ปณฺฑิตา' ที่แปลว่า บัณฑิต", "explain": "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ แปลว่า บัณฑิตย่อมไม่แสดงอาการขึ้นๆ ลงๆ"}, {"id": "s1_23", "pid": "p3", "type": "t2p", "prompt": "ข้อใดคือบาลีของคำแปลนี้?", "display": "“สุขอื่นยิ่งกว่าความสงบไม่มี”", "options": ["นตฺถิ สนฺติปรํ สุขํ", "นิพฺพานํ ปรมํ สุขํ", "จิตฺตํ ทนฺตํ สุขาวหํ", "นตฺถิ ปญฺญา สมา อาภา"], "answer": 0, "hint": "ความสงบ = สนฺติ (สันติ), ไม่มี = นตฺถิ", "explain": "นตฺถิ สนฺติปรํ สุขํ แปลว่า สุขอื่นยิ่งกว่าความสงบไม่มี"}, {"id": "s1_24", "pid": "p4", "type": "t2p", "prompt": "ข้อใดคือบาลีของคำแปลนี้?", "display": "“นิพพานเป็นสุขอย่างยิ่ง”", "options": ["นิพฺพานํ ปรมํ สุขํ", "นตฺถิ สนฺติปรํ สุขํ", "อโรคยา ปรมา ลาภา", "จิตฺตํ ทนฺตํ สุขาวหํ"], "answer": 0, "hint": "มองหาคำว่า 'นิพฺพานํ' และ 'ปรมํ สุขํ'", "explain": "นิพฺพานํ ปรมํ สุขํ แปลว่า นิพพานเป็นสุขอย่างยิ่ง"}, {"id": "s1_25", "pid": "p5", "type": "t2p", "prompt": "ข้อใดคือบาลีของคำแปลนี้?", "display": "“ตนแลเป็นที่พึ่งแห่งตน”", "options": ["อตฺตา หิ อตฺตโน นาโถ", "วิริเยน ทุกฺขมจฺเจติ", "สติ โลกสฺมิ ชาคโร", "อโรคยา ปรมา ลาภา"], "answer": 0, "hint": "คำว่า ตน = อตฺตา, ที่พึ่ง = นาโถ", "explain": "อตฺตา หิ อตฺตโน นาโถ แปลว่า ตนแลเป็นที่พึ่งแห่งตน"}, {"id": "s1_26", "pid": "p6", "type": "t2p", "prompt": "ข้อใดคือบาลีของคำแปลนี้?", "display": "“คนจะล่วงทุกข์ได้เพราะความเพียร”", "options": ["วิริเยน ทุกฺขมจฺเจติ", "อตฺตา หิ อตฺตโน นาโถ", "สุสฺสูสํ ลภเต ปญฺญํ", "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ"], "answer": 0, "hint": "ความเพียร = วิริเยน", "explain": "วิริเยน ทุกฺขมจฺเจติ แปลว่า คนจะล่วงทุกข์ได้เพราะความเพียร"}, {"id": "s1_27", "pid": "p7", "type": "t2p", "prompt": "ข้อใดคือบาลีของคำแปลนี้?", "display": "“ผู้ฟังด้วยดีย่อมได้ปัญญา”", "options": ["สุสฺสูสํ ลภเต ปญฺญํ", "นตฺถิ ปญฺญา สมา อาภา", "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ", "สติ โลกสฺมิ ชาคโร"], "answer": 0, "hint": "ย่อมได้ปัญญา = ลภเต ปญฺญํ", "explain": "สุสฺสูสํ ลภเต ปญฺญํ แปลว่า ผู้ฟังด้วยดีย่อมได้ปัญญา"}, {"id": "s1_28", "pid": "p8", "type": "t2p", "prompt": "ข้อใดคือบาลีของคำแปลนี้?", "display": "“แสงสว่างเสมอด้วยปัญญาไม่มี”", "options": ["นตฺถิ ปญฺญา สมา อาภา", "สุสฺสูสํ ลภเต ปญฺญํ", "นตฺถิ สนฺติปรํ สุขํ", "อโรคยา ปรมา ลาภา"], "answer": 0, "hint": "แสงสว่าง = อาภา, ไม่มี = นตฺถิ", "explain": "นตฺถิ ปญฺญา สมา อาภา แปลว่า แสงสว่างเสมอด้วยปัญญาไม่มี"}, {"id": "s1_29", "pid": "p9", "type": "t2p", "prompt": "ข้อใดคือบาลีของคำแปลนี้?", "display": "“ความไม่มีโรคเป็นลาภอันประเสริฐ”", "options": ["อโรคยา ปรมา ลาภา", "นิพฺพานํ ปรมํ สุขํ", "นตฺถิ ปญฺญา สมา อาภา", "อตฺตา หิ อตฺตโน นาโถ"], "answer": 0, "hint": "ความไม่มีโรค = อโรคยา, ลาภ = ลาภา", "explain": "อโรคยา ปรมา ลาภา แปลว่า ความไม่มีโรคเป็นลาภอันประเสริฐ"}, {"id": "s1_30", "pid": "p10", "type": "t2p", "prompt": "ข้อใดคือบาลีของคำแปลนี้?", "display": "“สติเป็นเครื่องตื่นอยู่ในโลก”", "options": ["สติ โลกสฺมิ ชาคโร", "จิตฺตํ ทนฺตํ สุขาวหํ", "วิริเยน ทุกฺขมจฺเจติ", "นตฺถิ สนฺติปรํ สุขํ"], "answer": 0, "hint": "ขึ้นต้นด้วยคำว่า สติ ตรงตัว", "explain": "สติ โลกสฺมิ ชาคโร แปลว่า สติเป็นเครื่องตื่นอยู่ในโลก"}], "stage2": [{"id": "s2_01", "pid": "p1", "statement": "“จิตฺตํ ทนฺตํ สุขาวหํ” สอนว่า ถ้าอยากมีความสุข ต้องตามใจตัวเองและปล่อยจิตให้คิดฟุ้งซ่านได้อย่างอิสระที่สุด", "isTrue": false, "hint": "คำว่า 'ทนฺตํ' แปลว่า ที่ฝึกดีแล้ว ไม่ใช่ปล่อยปละละเลย", "explain": "เข้าใจผิด! พุทธพจน์นี้เน้น 'การฝึกและควบคุมจิต' ให้มั่นคง ไม่ปล่อยให้ไหลไปตามอารมณ์หรือกิเลส จึงจะนำความสุขมาให้"}, {"id": "s2_02", "pid": "p1", "statement": "การฝึกจิตตามหลัก “จิตฺตํ ทนฺตํ สุขาวหํ” สามารถทำได้ในชีวิตประจำวัน เช่น การรู้ทันอารมณ์โกรธแล้วไม่วู่วาม ไม่จำเป็นต้องนั่งหลับตาในวัดเท่านั้น", "isTrue": true, "hint": "การฝึกจิตครอบคลุมทั้งการทำสมาธิและการควบคุมใจในชีวิตประจำวัน", "explain": "ถูกต้อง! การฝึกจิตให้เชื่องและรู้เท่าทันอารมณ์สามารถทำได้ทุกที่ทุกเวลา เช่น หยุดคิดก่อนพิมพ์ตอบโต้ตอนโกรธ"}, {"id": "s2_03", "pid": "p1", "statement": "“จิตฺตํ ทนฺตํ สุขาวหํ” สอนว่าคนที่มีเงินทองและสิ่งของหรูหรามากที่สุด ย่อมมีความสุขมากกว่าคนที่ฝึกจิตใจเสมอ", "isTrue": false, "hint": "ความสุขที่แท้จริงในพุทธพจน์นี้เกิดจากวัตถุภายนอก หรือจากจิตที่ฝึกดีแล้ว?", "explain": "เข้าใจผิด! แม้มีวัตถุพร้อม แต่หากจิตไม่ถูกฝึกให้สงบและควบคุมอารมณ์ได้ ก็ยังทุกข์ใจได้ง่าย ความสุขแท้จึงเกิดจากจิตที่ฝึกดีแล้ว"}, {"id": "s2_04", "pid": "p2", "statement": "“น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ” หมายความว่า บัณฑิตต้องทำหน้าตาย ห้ามยิ้ม ห้ามดีใจ และห้ามเสียใจเลยตลอดชีวิต", "isTrue": false, "hint": "พระพุทธศาสนาไม่ได้สอนให้ไร้ความรู้สึก แต่สอนให้ 'รู้เท่าทันและไม่เสียศูนย์'", "explain": "เข้าใจผิด! ไม่ได้แปลว่าห้ามมีอารมณ์ แต่หมายถึงมีใจมั่นคง ไม่เหลิงจนลืมตัวเมื่อสุข และไม่ดิ่งจนเสียหลักเมื่อทุกข์"}, {"id": "s2_05", "pid": "p2", "statement": "พุทธพจน์ “น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ” เชื่อมโยงโดยตรงกับการรับมือ 'โลกธรรม 8' (ได้ลาภ-เสื่อมลาภ, สรรเสริญ-นินทา, สุข-ทุกข์)", "isTrue": true, "hint": "อาการ 'ขึ้นๆ ลงๆ' มักเกิดจากการถูกกระทบด้วยคำชม-คำติ หรือได้-เสีย", "explain": "ถูกต้อง! ผู้มีปัญญารู้ว่าโลกธรรม 8 เป็นของไม่เที่ยง จึงวางใจเป็นกลาง ไม่ขึ้นๆ ลงๆ ไปตามกระแสโลก"}, {"id": "s2_06", "pid": "p2", "statement": "คำว่า 'บัณฑิต' ในพุทธพจน์ “น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ” หมายถึงผู้ที่เรียนจบปริญญาตรีขึ้นไปเท่านั้น", "isTrue": false, "hint": "ในทางพุทธศาสนา 'บัณฑิต' วัดกันที่วุฒิการศึกษา หรือปัญญาและคุณธรรม?", "explain": "เข้าใจผิด! คำว่า 'บัณฑิต' ในทางพระพุทธศาสนาหมายถึงผู้มีปัญญา รู้จักคิด พูด ทำในสิ่งที่ดีงามและรู้เท่าทันโลก ไม่ได้จำกัดที่ใบปริญญา"}, {"id": "s2_07", "pid": "p3", "statement": "“นตฺถิ สนฺติปรํ สุขํ” สอนว่าความสงบทางใจเป็นความสุขที่ประณีตและยั่งยืนกว่าความตื่นเต้นเร้าใจจากสิ่งปรุงแต่งภายนอก", "isTrue": true, "hint": "เทียบระหว่างความสุขจากความสงบ กับความสุขชั่วคราวที่ต้องวิ่งตามไม่รู้จบ", "explain": "ถูกต้อง! ความสุขจากวัตถุหรือความตื่นเต้นมักอยู่ไม่นานและชวนให้กระวนกระวายอยากได้เพิ่ม แต่ความสงบใจให้สุขที่เย็นและยั่งยืนกว่า"}, {"id": "s2_08", "pid": "p3", "statement": "ความหมายของ 'ความสงบ' ใน “นตฺถิ สนฺติปรํ สุขํ” คือการอยู่เฉยๆ ขี้เกียจไม่ยอมทำงานหรือเรียนหนังสือ", "isTrue": false, "hint": "ความสงบ (สันติ) ต่างจากความเกียจคร้านอย่างไร?", "explain": "เข้าใจผิด! สันติคือความสงบเย็นจากกิเลสและความวุ่นวายใจ ไม่ใช่ความเกียจคร้าน คนที่ใจสงบกลับทำงานและเรียนได้มีประสิทธิภาพมากขึ้น"}, {"id": "s2_09", "pid": "p3", "statement": "แม้สภาพแวดล้อมรอบตัวจะเงียบสงัด แต่ถ้าในใจยังเต็มไปด้วยความอิจฉาและกังวล ก็ยังไม่ถือว่าเข้าถึงความสุขตามหลัก “นตฺถิ สนฺติปรํ สุขํ”", "isTrue": true, "hint": "ความสงบในพุทธพจน์นี้เน้น 'ความสงบภายในใจ' เป็นหลัก", "explain": "ถูกต้อง! ความสงบที่แท้จริงต้องเกิดจากภายในจิตใจที่ไม่ถูกกิเลสหรือความฟุ้งซ่านรบกวน ไม่ใช่แค่ความเงียบภายนอก"}, {"id": "s2_10", "pid": "p4", "statement": "“นิพฺพานํ ปรมํ สุขํ” หมายถึงเมืองสวรรค์วิมานสุดหรูบนท้องฟ้าที่ต้องรอให้เสียชีวิตก่อนจึงจะเดินทางไปถึงได้", "isTrue": false, "hint": "นิพพานเป็น 'สถานที่' หรือ 'สภาวะจิตที่ดับกิเลส'?", "explain": "เข้าใจผิด! นิพพานไม่ใช่สถานที่หรือเมืองสวรรค์ แต่เป็นสภาวะจิตที่ดับกิเลส (โลภ โกรธ หลง) ได้สิ้นเชิง ซึ่งสามารถบรรลุได้ตั้งแต่ยังมีชีวิตอยู่"}, {"id": "s2_11", "pid": "p4", "statement": "เหตุที่กล่าวว่า “นิพฺพานํ ปรมํ สุขํ” เพราะเป็นความสุขที่เป็นอิสระจากการยึดมั่นถือมั่น ไม่มีทุกข์เจือปนและไม่เสื่อมคลาย", "isTrue": true, "hint": "ความสุขทั่วไปยังมีทุกข์แฝงอยู่ (เช่น กลัวสูญเสีย) แต่นิพพานพ้นจากสิ่งนั้น", "explain": "ถูกต้อง! นิพพานคือการดับต้นเหตุแห่งทุกข์ทั้งหมด จึงเป็นความสุขสูงสุดที่มั่นคงและบริสุทธิ์ที่สุด"}, {"id": "s2_12", "pid": "p4", "statement": "“นิพฺพานํ ปรมํ สุขํ” สอนว่ายิ่งเราสะสมความอยากและยึดมั่นถือมั่นในสิ่งต่างๆ มากเท่าไร ชีวิตก็จะยิ่งเข้าใกล้นิพพานมากขึ้น", "isTrue": false, "hint": "นิพพานคือการ 'เพิ่มความอยาก' หรือการ 'ดับความอยากและกิเลส'?", "explain": "เข้าใจผิด! นิพพานคือการดับกิเลสและคลายความยึดมั่นถือมั่น ยิ่งลดความอยากและปล่อยวางได้มาก ใจก็ยิ่งเย็นและเป็นอิสระ"}, {"id": "s2_13", "pid": "p5", "statement": "“อตฺตา หิ อตฺตโน นาโถ” สอนให้เราเป็นคนเห็นแก่ตัว ห้ามขอความช่วยเหลือจากใคร และห้ามทำงานเป็นทีมกับเพื่อน", "isTrue": false, "hint": "การพึ่งตนเอง ต่างจากการปิดกั้นตัวเองและเห็นแก่ตัว", "explain": "เข้าใจผิด! พุทธพจน์นี้สอนให้รับผิดชอบหน้าที่และลงมือพัฒนาตัวเองก่อน ไม่ใช่รอแบมือพึ่งคนอื่นตลอด แต่ยังร่วมมือและรับคำแนะนำที่ดีได้"}, {"id": "s2_14", "pid": "p5", "statement": "แก่นของ “อตฺตา หิ อตฺตโน นาโถ” สอดคล้องกับกฎแห่งกรรม เพราะไม่มีใครสามารถเรียนรู้หรือทำความดีแทนเราได้ นอกจากตัวเราเอง", "isTrue": true, "hint": "ใครทำคนนั้นได้ ใครอ่านหนังสือคนนั้นก็ได้ความรู้", "explain": "ถูกต้อง! ความรู้ ความสามารถ และความดีเป็นสิ่งที่ต้องลงมือสร้างด้วยตนเอง ไม่มีใครทำแทนกันได้"}, {"id": "s2_15", "pid": "p5", "statement": "การหวังพึ่งแต่ดวงชะตาหรือการบนบานศาลกล่าวโดยไม่ยอมลงมืออ่านหนังสือหรือลงมือทำ ถือว่าขัดกับหลัก “อตฺตา หิ อตฺตโน นาโถ”", "isTrue": true, "hint": "พุทธศาสนาเน้นการลงมือกระทำด้วยตนเองมากกว่าการรอโชค", "explain": "ถูกต้อง! การพึ่งพาสิ่งศักดิ์สิทธิ์เพียงอย่างเดียวโดยไม่ลงมือทำด้วยตนเอง ขัดกับหลักการพึ่งตนเอง"}, {"id": "s2_16", "pid": "p6", "statement": "“วิริเยน ทุกฺขมจฺเจติ” สอนว่าคนเราสามารถก้าวข้ามอุปสรรคและความลำบากไปได้ด้วยความขยันหมั่นเพียรและความไม่ย่อท้อ", "isTrue": true, "hint": "วิริยะ = ความเพียรพยายามอย่างต่อเนื่อง", "explain": "ถูกต้อง! ความเพียรพยายามที่ถูกทางคือพลังสำคัญในการแก้ปัญหาและพาตนเองพ้นจากความทุกข์ยาก"}, {"id": "s2_17", "pid": "p6", "statement": "ความเพียรตามหลัก “วิริเยน ทุกฺขมจฺเจติ” รวมไปถึงความขยันวางแผนโกงข้อสอบหรือขยันหลอกลวงผู้อื่นให้สำเร็จด้วย", "isTrue": false, "hint": "ในทางพุทธศาสนา 'วิริยะ' ต้องเป็น 'สัมมาวายามะ' (ความเพียรชอบ)", "explain": "เข้าใจผิด! ความเพียรที่ช่วยให้ล่วงทุกข์ต้องเป็นความเพียรในทางที่ถูกต้องดีงาม (กุศล) ไม่ใช่ความขยันทำความชั่วซึ่งยิ่งเพิ่มทุกข์ในภายหลัง"}, {"id": "s2_18", "pid": "p6", "statement": "ตามหลัก “วิริเยน ทุกฺขมจฺเจติ” หากเราเกิดมามีต้นทุนน้อยกว่าเพื่อน ก็ควรยอมรับชะตากรรมเพราะความเพียรไม่สามารถเปลี่ยนอะไรได้", "isTrue": false, "hint": "พุทธพจน์นี้เชื่อใน 'โชคชะตา' หรือเชื่อในพลังของ 'ความเพียร'?", "explain": "เข้าใจผิด! พุทธพจน์นี้ยืนยันว่ามนุษย์สามารถเอาชนะข้อจำกัดและล่วงพ้นความทุกข์ได้ด้วยการลงมือฝึกฝนและเพียรพยายามอย่างต่อเนื่อง"}, {"id": "s2_19", "pid": "p7", "statement": "“สุสฺสูสํ ลภเต ปญฺญํ” หมายความว่า เราต้องเชื่อทุกอย่างที่ได้ยินทันทีโดยห้ามตั้งคำถามหรือคิดวิเคราะห์", "isTrue": false, "hint": "'การฟังด้วยดี' ต้องฟังอย่างตั้งใจแล้วใช้ปัญญาพิจารณาตามด้วย", "explain": "เข้าใจผิด! การฟังด้วยดีคือการเปิดใจตั้งใจฟังอย่างมีสมาธิและคิดวิเคราะห์ตามเหตุผล ไม่ใช่การเชื่องมงายโดยไม่ไตร่ตรอง"}, {"id": "s2_20", "pid": "p7", "statement": "การฟังด้วยดีตามหลัก “สุสฺสูสํ ลภเต ปญฺญํ” ครอบคลุมถึงการเปิดใจรับฟังคำติชมที่มีเหตุผลจากครูหรือเพื่อน เพื่อนำไปพัฒนาตนเอง", "isTrue": true, "hint": "คำติชมที่สร้างสรรค์ช่วยให้เราเห็นจุดบกพร่องที่ตัวเองมองไม่เห็น", "explain": "ถูกต้อง! การไม่ปิดกั้นตนเองและตั้งใจฟังคำแนะนำหรือมุมมองที่แตกต่าง ช่วยขยายความรู้และสร้างปัญญาได้มาก"}, {"id": "s2_21", "pid": "p7", "statement": "คนที่ชอบพูดแทรกและคิดว่าตัวเองเก่งที่สุดอยู่เสมอ มักจะพลาดโอกาสในการได้ความรู้ใหม่ๆ ซึ่งตรงข้ามกับ “สุสฺสูสํ ลภเต ปญฺญํ”", "isTrue": true, "hint": "น้ำเต็มแก้วมักรับน้ำใหม่เพิ่มไม่ได้", "explain": "ถูกต้อง! อัตตาและการไม่ยอมรับฟังผู้อื่นปิดกั้นการเรียนรู้ ตรงข้ามกับคุณสมบัติของผู้ฟังด้วยดี"}, {"id": "s2_22", "pid": "p8", "statement": "“นตฺถิ ปญฺญา สมา อาภา” เปรียบปัญญาเหมือนแสงสว่าง เพราะปัญญาช่วยส่องให้เห็นความจริง แยกแยะถูกผิด และมองเห็นทางแก้ปัญหา", "isTrue": true, "hint": "ความมืดเปรียบเหมือนความไม่รู้ (อวิชชา) ส่วนแสงสว่างคือปัญญา", "explain": "ถูกต้อง! แสงไฟส่องได้แค่วัตถุภายนอก แต่ปัญญาส่องทะลุความหลง ทำให้แยกแยะถูกผิดและเลือกทางเดินชีวิตได้ถูกต้อง"}, {"id": "s2_23", "pid": "p8", "statement": "ตามหลัก “นตฺถิ ปญฺญา สมา อาภา” คำว่า 'ปัญญา' มีความหมายแค่การท่องจำตำราได้เยอะๆ เท่านั้น ไม่เกี่ยวกับการตัดสินใจในชีวิตจริง", "isTrue": false, "hint": "ความจำอย่างเดียวโดยไม่เข้าใจและใช้แก้ปัญหาไม่ได้ เรียกว่าปัญญาที่แท้จริงหรือไม่?", "explain": "เข้าใจผิด! ปัญญาในทางพุทธศาสนาคือความรู้รอบ รู้เหตุผล แยกแยะคุณโทษ และนำไปแก้ปัญหาชีวิตได้จริง ไม่ใช่แค่การท่องจำ"}, {"id": "s2_24", "pid": "p8", "statement": "การรู้เท่าทันข่าวปลอม (Fake News) และกลโกงออนไลน์ก่อนจะกดแชร์หรือโอนเงิน แสดงถึงคุณค่าของ “นตฺถิ ปญฺญา สมา อาภา”", "isTrue": true, "hint": "ปัญญาช่วยส่องให้เห็นเล่ห์เหลี่ยมและความจริงเบื้องหลังข้อมูล", "explain": "ถูกต้อง! การคิดวิเคราะห์ตรวจสอบความจริงก่อนเชื่อหรือทำตาม คือการใช้แสงสว่างแห่งปัญญาป้องกันความเสียหาย"}, {"id": "s2_25", "pid": "p9", "statement": "“อโรคยา ปรมา ลาภา” สอนว่าการมีสุขภาพแข็งแรงปราศจากโรคทั้งกายและใจ มีคุณค่ามากกว่าทรัพย์สินเงินทอง", "isTrue": true, "hint": "คำว่า 'ปรมา ลาภา' แปลว่า ลาภอันประเสริฐสูงสุด", "explain": "ถูกต้อง! หากเจ็บป่วยหนัก ต่อให้มีเงินทองมากมายก็ไม่สามารถใช้ชีวิตได้อย่างมีความสุขเต็มที่ สุขภาพดีจึงเป็นลาภสูงสุด"}, {"id": "s2_26", "pid": "p9", "statement": "คำว่า 'โรค' ใน “อโรคยา ปรมา ลาภา” หมายถึงแค่โรคทางร่างกาย เช่น ไข้หวัดหรือเบาหวาน เท่านั้น ไม่รวมถึงความเจ็บป่วยทางจิตใจ", "isTrue": false, "hint": "พระพุทธเจ้าตรัสว่าโรคมี 2 อย่าง คือ โรคทางกาย และโรคทางใจ", "explain": "เข้าใจผิด! ในทางพระพุทธศาสนา โรคหมายรวมทั้งโรคทางกายและโรคทางใจ (เช่น ความเครียดเรื้อรัง กิเลส ภาวะทุกข์ใจ) การดูแลทั้งกายและใจจึงสำคัญคู่กัน"}, {"id": "s2_27", "pid": "p9", "statement": "การหักโหมโต้รุ่งเล่นเกมหรืออ่านหนังสือจนร่างกายทรุดโทรมบ่อยๆ ถือเป็นการปฏิบัติตามหลัก “อโรคยา ปรมา ลาภา”", "isTrue": false, "hint": "การทำร้ายสุขภาพตัวเองตรงข้ามกับ 'ความไม่มีโรคเป็นลาภอันประเสริฐ'", "explain": "เข้าใจผิด! การไม่ดูแลพักผ่อนจนร่างกายทรุดโทรมเป็นการทำลายลาภอันประเสริฐ ควรจัดสมดุลการเรียนและการพักผ่อนให้เหมาะสม"}, {"id": "s2_28", "pid": "p10", "statement": "“สติ โลกสฺมิ ชาคโร” สอนว่าคนที่มีสติต้องอดนอนทั้งคืนเพื่อจะได้ตื่นอยู่ตลอดเวลา", "isTrue": false, "hint": "'เครื่องตื่น' ในที่นี้หมายถึงการตื่นรู้ของจิตใจ ไม่ใช่การอดนอน", "explain": "เข้าใจผิด! คำว่า 'ตื่น' ในที่นี้หมายถึงจิตใจที่ตื่นรู้ ระลึกตัวอยู่เสมอ ไม่ประมาทหรือเผลอไผล ไม่ได้หมายถึงการอดหลับอดนอน"}, {"id": "s2_29", "pid": "p10", "statement": "การที่คนเราตื่นลืมตาเดินอยู่ แต่ใจลอยคิดเรื่องอื่นจนเดินชนเสาหรือลืมของบ่อยๆ แสดงว่าขาดคุณธรรมใน “สติ โลกสฺมิ ชาคโร”", "isTrue": true, "hint": "ร่างกายตื่น แต่ถ้าใจลอยก็ถือว่า 'หลับในทางสติ'", "explain": "ถูกต้อง! แม้ร่างกายจะตื่นอยู่ แต่หากใจเผลอไผลไม่อยู่กับปัจจุบัน ก็ถือว่าขาดสติที่เป็นเครื่องตื่นของจิตใจ"}, {"id": "s2_30", "pid": "p10", "statement": "สติตามหลัก “สติ โลกสฺมิ ชาคโร” ช่วยป้องกันอุบัติเหตุและลดความผิดพลาดในการทำข้อสอบหรือการทำงานได้จริง", "isTrue": true, "hint": "ความรอบคอบและการระลึกรู้ตัวก่อนทำ ช่วยลดความประมาทได้", "explain": "ถูกต้อง! เมื่อมีสติรู้ตัวอยู่กับสิ่งที่ทำ จะอ่านโจทย์ละเอียดขึ้น รอบคอบขึ้น และลดโอกาสเกิดความประมาท"}], "stage3": [{"id": "s3_01", "pid": "p1", "sender": "เบสท์ (ห้อง 4/2)", "platform": "DM แชท", "tag": "#หัวร้อน", "scenario": "แก! เมื่อกี้เพื่อนในทีมเกมด่าฉันยับเลย โมโหจนมือสั่น อยากพิมพ์ด่ากลับแรงๆ ให้พังกันไปข้าง!", "options": ["จิตฺตํ ทนฺตํ สุขาวหํ — วางมือก่อน ฝึกคุมอารมณ์ให้เย็นลงก่อนพิมพ์ จะได้ไม่เสียใจทีหลัง", "อโรคยา ปรมา ลาภา — รีบไปตรวจสุขภาพร่างกายก่อนเดี๋ยวไม่สบาย", "สุสฺสูสํ ลภเต ปญฺญํ — ตั้งใจฟังเพื่อนด่าต่ออีกหน่อยเผื่อได้ความรู้", "วิริเยน ทุกฺขมจฺเจติ — ขยันพิมพ์ด่าสู้กลับไปเรื่อยๆ เดี๋ยวก็ชนะเอง"], "answer": 0, "hint": "เพื่อนกำลังคุมอารมณ์โกรธไม่อยู่ ต้องเน้นการฝึกและควบคุมจิตใจ", "explain": "ตรงกับ 'จิตฺตํ ทนฺตํ สุขาวหํ' เพราะการฝึกควบคุมจิตไม่ให้ไหลตามความโกรธ ช่วยระงับปัญหาและทำให้ใจเป็นสุขกว่า"}, {"id": "s3_02", "pid": "p1", "sender": "พลอยใส", "platform": "สตอรี่ IG", "tag": "#สมาธิสั้น", "scenario": "จะอ่านหนังสือเตรียมสอบทีไร ใจมันฟุ้งซ่านอยากหยิบมือถือมาดูทุก 2 นาทีเลย ทำไงดีถึงจะคุมใจตัวเองได้", "options": ["จิตฺตํ ทนฺตํ สุขาวหํ — ค่อยๆ ฝึกจิตให้อยู่กับหน้าหนังสือทีละ 15 นาที พอคุมใจได้จะอ่านสบายขึ้นเยอะ", "อโรคยา ปรมา ลาภา — เปลี่ยนไปกินวิตามินบำรุงสายตาแทนการอ่านหนังสือ", "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ — ทำหน้านิ่งๆ แล้วปล่อยให้ใจฟุ้งต่อไป", "นตฺถิ ปญฺญา สมา อาภา — เปิดไฟห้องให้สว่างขึ้นจะได้ไม่ง่วง"], "answer": 0, "hint": "ปัญหาคือ 'จิตฟุ้งซ่านคุมไม่ได้' ต้องใช้หลักการฝึกจิต", "explain": "ตรงกับ 'จิตฺตํ ทนฺตํ สุขาวหํ' การฝึกควบคุมจิตที่วอกแวกให้ตั้งมั่น จะช่วยให้อ่านหนังสือได้ผลและมีความสุขกับการเรียนมากขึ้น"}, {"id": "s3_03", "pid": "p1", "sender": "ต้นกล้า", "platform": "แชทกลุ่ม", "tag": "#ขี้อิจฉา", "scenario": "เห็นเพื่อนถอยไอแพดรุ่นใหม่แล้วใจมันร้อนรุ่มอิจฉาขึ้นมาเอง ทั้งที่ของเราก็ยังใช้ได้ดีอยู่ ไม่อยากรู้สึกแบบนี้เลย", "options": ["จิตฺตํ ทนฺตํ สุขาวหํ — รู้ทันความอิจฉาแล้วฝึกดึงจิตกลับมาพอใจในสิ่งที่มี ใจจะเบาสบายขึ้น", "วิริเยน ทุกฺขมจฺเจติ — รีบยืมเงินเพื่อนไปซื้อตามจะได้หายอิจฉา", "สุสฺสูสํ ลภเต ปญฺญํ — ไปนั่งฟังรีวิวไอแพดรุ่นใหม่ทั้งคืน", "สติ โลกสฺมิ ชาคโร — อดนอนเฝ้าดูราคาไอแพดไม่ให้หลับ"], "answer": 0, "hint": "ความร้อนรุ่มเกิดจากจิตที่ไม่ได้รับการฝึกให้รู้จักพอและควบคุมอารมณ์", "explain": "ตรงกับ 'จิตฺตํ ทนฺตํ สุขาวหํ' เมื่อฝึกจิตให้รู้ทันความอยากและควบคุมอารมณ์อิจฉาได้ ความสุขใจก็จะกลับมา"}, {"id": "s3_04", "pid": "p2", "sender": "มินต์ ม.4/5", "platform": "สตอรี่ IG", "tag": "#อารมณ์เหวี่ยง", "scenario": "วันไหนครูชมนี่ลอยฟุ้งอวยตัวเองทั้งวัน แต่พอวันไหนโดนติงานเดียวคือดิ่งสุดชีวิต อยากลาออกจากห้องไปเลย!", "options": ["น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ — วางใจให้มั่นคงนะ คำชมคำติเป็นเรื่องธรรมดา อย่าเหลิงตอนชมและอย่าดิ่งตอนโดนติ", "อตฺตา หิ อตฺตโน นาโถ — ไม่ต้องสนใจคำครูเลย ทำตามใจตัวเองอย่างเดียว", "อโรคยา ปรมา ลาภา — ลาหยุดไปนอนพักสักสัปดาห์เดี๋ยวก็ลืม", "นิพฺพานํ ปรมํ สุขํ — เลิกทำงานส่งทุกวิชาจะได้ไม่โดนติ"], "answer": 0, "hint": "อาการ 'ชมแล้วลอย ติแล้วดิ่ง' คืออาการขึ้นๆ ลงๆ ตามโลกธรรม", "explain": "ตรงกับ 'น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ' บัณฑิตมีใจหนักแน่น ไม่แสดงอาการขึ้นๆ ลงๆ ไปตามคำสรรเสริญหรือคำนินทา"}, {"id": "s3_05", "pid": "p2", "sender": "เจมส์ (กัปตันทีม)", "platform": "DM แชท", "tag": "#แข่งกีฬา", "scenario": "แข่งบาสวันนี้พอนำแต้ม ลูกทีมก็ดีใจจนประมาท แต่พอโดนแซงปุ๊บก็หน้าเสียท้อจนเล่นไม่ออก จะเตือนทีมยังไงดี", "options": ["น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ — คุมเกมคุมใจให้นิ่ง ทั้งตอนนำและตอนตาม อย่าให้สกอร์มาปั่นอารมณ์เราขึ้นลง", "สุสฺสูสํ ลภเต ปญฺญํ — หยุดเล่นแล้วมานั่งฟังกติกาบาสใหม่", "นตฺถิ สนฺติปรํ สุขํ — ยอมแพ้ไปเลยจะได้สงบๆ ไม่ต้องเหนื่อยแข่ง", "อโรคยา ปรมา ลาภา — เลิกเล่นกีฬาไปเลยเดี๋ยวบาดเจ็บ"], "answer": 0, "hint": "ได้เปรียบแล้วเหลิง เสียเปรียบแล้วท้อ — ต้องรักษาความนิ่งมั่นคง", "explain": "ตรงกับ 'น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ' ความหนักแน่นไม่หวั่นไหวขึ้นลงตามสถานการณ์ช่วยให้คุมเกมได้ดีที่สุด"}, {"id": "s3_06", "pid": "p2", "sender": "ฟ้าใส", "platform": "ฟีดโซเชียล", "tag": "#ยอดไลก์", "scenario": "ลงคลิปไหนยอดวิวพุ่งก็ดีใจจนหลงตัวเอง แต่พอคลิปไหนยอดวิวเงียบก็นั่งซึมร้องไห้คิดว่าตัวเองไม่มีค่า", "options": ["น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ — อย่าวัดคุณค่าตัวเองด้วยตัวเลขขึ้นลง รักษาใจให้มั่นคงและพัฒนาคอนเทนต์ต่อไป", "อตฺตา หิ อตฺตโน นาโถ — ปั๊มยอดไลก์ด้วยตัวเองทุกวัน", "วิริเยน ทุกฺขมจฺเจติ — โพสต์วันละ 50 คลิปโดยไม่ต้องพัก", "สติ โลกสฺมิ ชาคโร — นั่งจ้องจอดูยอดวิวทั้งคืนห้ามหลับ"], "answer": 0, "hint": "ยอดวิวคือลาภยศคำสรรเสริญสมัยใหม่ที่ขึ้นลงตลอดเวลา", "explain": "ตรงกับ 'น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ' ผู้มีปัญญารู้ทันความขึ้นลงของกระแสโซเชียล จึงไม่หลงฟูหรือดิ่งเศร้าตามยอดไลก์"}, {"id": "s3_07", "pid": "p3", "sender": "ภูมิ", "platform": "DM แชท", "tag": "#เสพติดดราม่า", "scenario": "ตามเผือกดราม่าใน X (ทวิตเตอร์) มาสามชั่วโมงแล้ว ยิ่งไถยิ่งเครียดปวดหัว แต่ก็หยุดส่องไม่ได้เลยแก", "options": ["นตฺถิ สนฺติปรํ สุขํ — ลองกดปิดแอปแล้วพักใจเงียบๆ ดูนะ ความสงบสบายใจกว่าตามดราม่าเยอะเลย", "วิริเยน ทุกฺขมจฺเจติ — สู้ๆ ไถต่อไปให้จบเทรดจะได้รู้เรื่องหมด", "สุสฺสูสํ ลภเต ปญฺญํ — ตั้งใจอ่านคอมเมนต์ด่ากันให้ครบทุกข้อความ", "อตฺตา หิ อตฺตโน นาโถ — ตั้งกระทู้เปิดดราม่าเองไปเลย"], "answer": 0, "hint": "ความวุ่นวายจากดราม่าทำให้ใจเร่าร้อน ตรงข้ามกับความสุขจากความสงบ", "explain": "ตรงกับ 'นตฺถิ สนฺติปรํ สุขํ' การถอยห่างจากความวุ่นวายมาอยู่กับความสงบใจ คือความสุขที่แท้จริงกว่าความตื่นเต้นของดราม่า"}, {"id": "s3_08", "pid": "p3", "sender": "แพรวา", "platform": "สตอรี่ IG", "tag": "#วันหยุด", "scenario": "เมื่อก่อนคิดว่าวันหยุดต้องออกไปเที่ยวห้างช้อปปิ้งเสียงดังๆ ถึงจะสนุก แต่วันนี้ลองอยู่บ้านจัดห้องฟังเสียงฝนแล้วใจโล่งอย่างบอกไม่ถูก", "options": ["นตฺถิ สนฺติปรํ สุขํ — จริงเลย! บางทีความสุขที่ดีที่สุดก็คือความสงบเย็นในใจแบบนี้นี่แหละ", "วิริเยน ทุกฺขมจฺเจติ — ดีแล้วที่อดทนฝ่าฟันความลำบากมาได้", "นตฺถิ ปญฺญา สมา อาภา — แสดงว่าเธอฉลาดกว่าคนออกไปเดินห้าง", "อตฺตา หิ อตฺตโน นาโถ — ใช่ ต่อไปนี้ไม่ต้องชวนเพื่อนไปไหนอีกแล้ว"], "answer": 0, "hint": "เพื่อนกำลังค้นพบความสุขจากความเรียบง่ายและใจที่สงบ", "explain": "ตรงกับ 'นตฺถิ สนฺติปรํ สุขํ' สะท้อนว่าความสงบใจให้ความสุขที่ลึกซึ้งและผ่อนคลายยิ่งกว่าความคึกคักวุ่นวายภายนอก"}, {"id": "s3_09", "pid": "p3", "sender": "นัท", "platform": "แชทกลุ่ม", "tag": "#ทะเลาะกัน", "scenario": "สองกลุ่มในห้องชอบแขวะกันไปมาในแชทกลุ่มทุกวัน บรรยากาศห้องอึดอัดมาก ไม่มีใครมีความสุขเลย", "options": ["นตฺถิ สนฺติปรํ สุขํ — ชวนทุกคนหยุดแขวะและหันมาคุยกันดีๆ เถอะ ห้องสงบทุกคนก็อยู่ร่วมกันอย่างมีความสุข", "อโรคยา ปรมา ลาภา — แจกยาแก้ปวดให้เพื่อนทุกคนในห้อง", "นตฺถิ ปญฺญา สมา อาภา — จัดแข่งตอบปัญหาว่าฝ่ายไหนฉลาดกว่า", "วิริเยน ทุกฺขมจฺเจติ — ขยันพิมพ์ชี้แจงโต้เถียงกันต่อไปทุกวัน"], "answer": 0, "hint": "ความขัดแย้งทำให้ทุกคนทุกข์ ความสงบสันติจะนำสุขกลับมา", "explain": "ตรงกับ 'นตฺถิ สนฺติปรํ สุขํ' ความสงบปรองดองทั้งในใจและในหมู่คณะ นำมาซึ่งความสุขที่เหนือกว่าการเอาชนะคะคานกัน"}, {"id": "s3_10", "pid": "p4", "sender": "ข้าวปั้น", "platform": "DM แชท", "tag": "#ยึดติด", "scenario": "เพื่อนเก่าที่เคยสนิทมากเปลี่ยนไปไม่คุยกับเราแล้ว ฉันยังยึดติดกับอดีตไม่ยอมปล่อยวาง ทุกข์ใจมาเป็นปีเลยแก", "options": ["นิพฺพานํ ปรมํ สุขํ — ลองค่อยๆ ฝึกปล่อยวางความยึดมั่นถือมั่นดูนะ ยิ่งคลายความยึดติดได้มาก ใจก็ยิ่งเป็นอิสระและเป็นสุข", "วิริเยน ทุกฺขมจฺเจติ — ตามตื๊อทักแชทเพื่อนคนนั้นทุกวันจนกว่าจะตอบ", "อโรคยา ปรมา ลาภา — กินข้าวให้อิ่มแล้วทุกอย่างจะกลับมาเหมือนเดิม", "สุสฺสูสํ ลภเต ปญฺญํ — ไปแอบฟังว่าเพื่อนคุยอะไรกับคนอื่น"], "answer": 0, "hint": "ความทุกข์เกิดจาก 'ความยึดมั่นถือมั่น' การปล่อยวางคือก้าวสำคัญสู่ความเย็นใจแบบนิพพาน", "explain": "ตรงกับ 'นิพฺพานํ ปรมํ สุขํ' เพราะหัวใจของนิพพานคือการปล่อยวางความยึดมั่นถือมั่นและกิเลส เพื่อเข้าถึงอิสรภาพทางใจสูงสุด"}, {"id": "s3_11", "pid": "p4", "sender": "เอิร์ธ", "platform": "แชทกลุ่ม", "tag": "#เป้าหมายชีวิต", "scenario": "สงสัยจัง ทำไมคนมีรถหรูมีบ้านใหญ่บางคนถึงยังทุกข์อยู่ แล้วในทางพุทธศาสนาอะไรคือความสุขที่สูงสุดจริงๆ เหรอ?", "options": ["นิพฺพานํ ปรมํ สุขํ — พระพุทธเจ้าสอนว่าความสุขสูงสุดคือ 'นิพพาน' หรือภาวะใจที่ดับกิเลสและความอยากได้อย่างสิ้นเชิง", "อโรคยา ปรมา ลาภา — แค่ไม่มีโรคภัยก็ถือว่าบรรลุเป้าหมายสูงสุดของศาสนาแล้ว", "อตฺตา หิ อตฺตโน นาโถ — การไม่ต้องพึ่งพาใครเลยคือความสุขสูงสุด", "สุสฺสูสํ ลภเต ปญฺญํ — การฟังบรรยายเยอะๆ คือความสุขสูงสุด"], "answer": 0, "hint": "เพื่อนถามถึง 'ความสุขสูงสุด' (ปรมํ สุขํ) ในทางพระพุทธศาสนา", "explain": "ตรงกับ 'นิพฺพานํ ปรมํ สุขํ' นิพพานคือความสุขอย่างยิ่งที่พ้นจากความอยากและทุกข์ทั้งปวง เหนือกว่าความสุขจากวัตถุ"}, {"id": "s3_12", "pid": "p4", "sender": "แก้ม", "platform": "DM แชท", "tag": "#ลดละกิเลส", "scenario": "เมื่อก่อนฉันทั้งโลภอยากได้ของแบรนด์เนม ทั้งโกรธง่าย ใจร้อนตลอด แต่พอลดความอยากและหัดปล่อยวางลง รู้สึกใจเย็นและเป็นอิสระมาก", "options": ["นิพฺพานํ ปรมํ สุขํ — เยี่ยมเลย นั่นแหละคือการเดินเข้าใกล้ความสุขจากการดับไฟกิเลสในใจ", "สติ โลกสฺมิ ชาคโร — ดีแล้วที่ตื่นเช้ามาจัดของแบรนด์เนม", "วิริเยน ทุกฺขมจฺเจติ — ลองทำงานพิเศษเพิ่มเพื่อซื้อของแบรนด์เนมให้ครบ", "นตฺถิ ปญฺญา สมา อาภา — แสดงว่าเธอเก่งคณิตศาสตร์มากขึ้น"], "answer": 0, "hint": "การลดไฟกิเลส (โลภ โกรธ) จนใจเย็นและเป็นอิสระ ตรงกับแก่นของนิพพาน", "explain": "ตรงกับ 'นิพฺพานํ ปรมํ สุขํ' ยิ่งดับกิเลสและความเร่าร้อนในใจได้มากเท่าไร จิตก็ยิ่งพบความเย็นและสุขที่ประณีตมากขึ้น"}, {"id": "s3_13", "pid": "p5", "sender": "บอส (4/1)", "platform": "DM แชท", "tag": "#สายมูไม่สายอ่าน", "scenario": "พรุ่งนี้สอบปลายภาคแล้ว แต่ฉันยังไม่อ่านสักบทเลย กะว่าจะตื่นไปบนเจ้าที่หน้าโรงเรียนแล้วพกเครื่องรางเข้าห้องสอบแทน!", "options": ["อตฺตา หิ อตฺตโน นาโถ — พึ่งตัวเองก่อนเพื่อน! รีบเปิดสรุปอ่านคืนนี้เลย เครื่องรางช่วยกาข้อสอบแทนไม่ได้นะ", "นตฺถิ สนฺติปรํ สุขํ — ไม่ต้องอ่านหรอก นอนหลับให้สงบๆ สบายใจกว่า", "นิพฺพานํ ปรมํ สุขํ — ปล่อยวางคะแนนสอบไปเลยเดี๋ยวก็พ้นทุกข์", "อโรคยา ปรมา ลาภา — ขอให้ไม่เป็นไข้ในห้องสอบก็พอแล้ว"], "answer": 0, "hint": "เพื่อนหวังพึ่งสิ่งภายนอกโดยไม่ลงมือทำด้วยตนเอง", "explain": "ตรงกับ 'อตฺตา หิ อตฺตโน นาโถ' ความสำเร็จในการสอบต้องเริ่มจากการพึ่งพาตนเองและลงมือเตรียมตัวก่อน"}, {"id": "s3_14", "pid": "p5", "sender": "ออย", "platform": "แชทกลุ่ม", "tag": "#รอเพื่อนทำให้", "scenario": "การบ้านเดี่ยววิชานี้ยากจัง ขอถ่ายรูปลอกของเธอหน่อยสิ ขี้เกียจคิดเองอะ", "options": ["อตฺตา หิ อตฺตโน นาโถ — ลองฝึกทำด้วยตัวเองก่อนนะ เดี๋ยวเราช่วยอธิบายวิธีคิดให้ แต่ตอนสอบเธอต้องทำเองนะ", "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ — อย่าอารมณ์ขึ้นลง เอาไปลอกได้เลย", "สติ โลกสฺมิ ชาคโร — มีสติตอนลอกด้วยนะอย่าให้ครูจับได้", "นตฺถิ สนฺติปรํ สุขํ — ไม่ต้องส่งการบ้านหรอกจะได้สงบๆ"], "answer": 0, "hint": "ฝึกให้เพื่อนรับผิดชอบและลงมือทำด้วยตนเอง แทนการลอก", "explain": "ตรงกับ 'อตฺตา หิ อตฺตโน นาโถ' การฝึกทำเองทำให้เกิดความรู้ติดตัวและพึ่งพาตัวเองได้จริงในห้องสอบ"}, {"id": "s3_15", "pid": "p5", "sender": "ติว", "platform": "สตอรี่ IG", "tag": "#เป้าหมายอนาคต", "scenario": "อยากเข้าคณะในฝันมาก แต่ที่บ้านไม่มีเงินส่งเรียนพิเศษแพงๆ เหมือนคนอื่น เลยต้องจัดตารางติวฟรีจาก YouTube และทำโจทย์เองทุกวัน", "options": ["อตฺตา หิ อตฺตโน นาโถ — สุดยอดมาก! การลุกขึ้นมาพึ่งพาและพัฒนาตัวเองแบบนี้แหละที่จะพาไปถึงฝัน", "นตฺถิ สนฺติปรํ สุขํ — เลิกตั้งเป้าหมายดีกว่าจะได้ไม่เหนื่อย", "อโรคยา ปรมา ลาภา — อย่าดู YouTube เยอะเดี๋ยวตาเสีย", "นิพฺพานํ ปรมํ สุขํ — ปล่อยวางคณะในฝันไปเลย"], "answer": 0, "hint": "ไม่รอพึ่งพาปัจจัยภายนอก แต่ลงมือสร้างโอกาสด้วยตนเอง", "explain": "ตรงกับ 'อตฺตา หิ อตฺตโน นาโถ' แสดงถึงการพึ่งพาตนเองอย่างเข้มแข็ง ไม่รอโชคชะตาหรือข้ออ้างจากสิ่งรอบข้าง"}, {"id": "s3_16", "pid": "p6", "sender": "พีท", "platform": "DM แชท", "tag": "#ท้อกับภาษาอังกฤษ", "scenario": "สอบพรีเทสต์ภาษาอังกฤษตกอีกแล้วแก ฉันคงไม่มีหัวด้านนี้จริงๆ ถอดใจเลิกฝึกดีกว่า", "options": ["วิริเยน ทุกฺขมจฺเจติ — อย่าเพิ่งยอมแพ้! ท่องศัพท์วันละ 5 คำและฝึกทำโจทย์ทุกวัน ความเพียรจะพาเธอผ่านมันไปได้แน่", "นิพฺพานํ ปรมํ สุขํ — ดีแล้ว ปล่อยวางวิชาภาษาอังกฤษไปเลย", "นตฺถิ สนฺติปรํ สุขํ — เลิกฝึกเถอะ จะได้ไม่ต้องเครียด", "อโรคยา ปรมา ลาภา — ไปออกกำลังกายแทนการเรียนอังกฤษดีกว่า"], "answer": 0, "hint": "เพื่อนกำลังท้อแท้จะยอมแพ้ ต้องกระตุ้นด้วยพลังของ 'ความเพียร'", "explain": "ตรงกับ 'วิริเยน ทุกฺขมจฺเจติ' อุปสรรคและความอ่อนในวิชาเรียนสามารถก้าวข้ามได้ด้วยความเพียรพยายามอย่างสม่ำเสมอ"}, {"id": "s3_17", "pid": "p6", "sender": "ชมพู่", "platform": "แชทกลุ่ม", "tag": "#โครงงานพัง", "scenario": "โค้ดโครงงานวิทย์รันไม่ผ่านเป็นรอบที่ 10 แล้ว เหนื่อยมาก แต่กลุ่มเรายังช่วยกันไล่แก้ทีละจุดจนในที่สุดมันรันผ่านแล้วเย้!", "options": ["วิริเยน ทุกฺขมจฺเจติ — เก่งมาก! พวกเธอพิสูจน์แล้วว่าความเพียรไม่ยอมแพ้ช่วยฝ่าปัญหาไปได้จริงๆ", "อโรคยา ปรมา ลาภา — ดีแล้วที่คอมพิวเตอร์ไม่ติดไวรัส", "สุสฺสูสํ ลภเต ปญฺญํ — แสดงว่าพวกเธอฟังเพลงตอนเขียนโค้ดได้ดี", "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ — ห้ามดีใจนะ เดี๋ยวอารมณ์ขึ้นลง"], "answer": 0, "hint": "ผิดพลาดหลายรอบแต่ไม่ท้อ ช่วยกันแก้ไขจนสำเร็จ", "explain": "ตรงกับ 'วิริเยน ทุกฺขมจฺเจติ' ความอดทนพากเพียรแก้ไขปัญหาซ้ำแล้วซ้ำเล่า คือกุญแจที่พาทีมพ้นอุปสรรคจนสำเร็จ"}, {"id": "s3_18", "pid": "p6", "sender": "เคน", "platform": "สตอรี่ IG", "tag": "#ซ้อมดนตรี", "scenario": "ซ้อมกีตาร์คอร์ดทาบมาสองสัปดาห์เจ็บนิ้วไปหมด แต่ไม่หยุดซ้อม วันนี้ดีดเสียงชัดทุกสายแล้ว!", "options": ["วิริเยน ทุกฺขมจฺเจติ — ความพยายามไม่ทรยศใครจริงๆ ความเพียรพาผ่านช่วงเจ็บนิ้วมาได้แล้ว!", "นตฺถิ สนฺติปรํ สุขํ — เสียงกีตาร์เงียบสงบดีมาก", "สติ โลกสฺมิ ชาคโร — ดีแล้วที่ไม่หลับคาสายกีตาร์", "นตฺถิ ปญฺญา สมา อาภา — กีตาร์สว่างไสวมาก"], "answer": 0, "hint": "ความเจ็บและความยากลำบากผ่านพ้นไปได้เพราะฝึกซ้อมไม่ย่อท้อ", "explain": "ตรงกับ 'วิริเยน ทุกฺขมจฺเจติ' การอดทนฝึกฝนอย่างต่อเนื่องช่วยให้ก้าวผ่านความยากลำบากและพัฒนาทักษะได้จริง"}, {"id": "s3_19", "pid": "p7", "sender": "แบม", "platform": "DM แชท", "tag": "#ทำงานกลุ่ม", "scenario": "เวลานัดประชุมงานกลุ่ม ฉันมักจะพูดแต่ไอเดียตัวเอง ไม่ค่อยฟังเพื่อนเลย พองานออกมาเลยมีจุดพลาดที่เพื่อนเคยเตือนไว้แล้ว", "options": ["สุสฺสูสํ ลภเต ปญฺญํ — รอบหน้าลองเปิดใจตั้งใจฟังมุมมองเพื่อนให้จบก่อนนะ จะได้ไอเดียและปัญญาเพิ่มขึ้นเยอะเลย", "อตฺตา หิ อตฺตโน นาโถ — ไม่ต้องมีกลุ่มเลย ทำคนเดียวจบๆ", "อโรคยา ปรมา ลาภา — ระวังเจ็บคอเวลาพูดเยอะๆ นะ", "นิพฺพานํ ปรมํ สุขํ — ปล่อยให้งานพลาดไปจะได้ฝึกปล่อยวาง"], "answer": 0, "hint": "ปัญหาเกิดจากการไม่รับฟังความคิดเห็นของเพื่อน", "explain": "ตรงกับ 'สุสฺสูสํ ลภเต ปญฺญํ' การตั้งใจรับฟังผู้อื่นอย่างเปิดใจ ช่วยให้มองเห็นจุดบอดและเกิดปัญญาในการทำงาน"}, {"id": "s3_20", "pid": "p7", "sender": "โอ๊ต", "platform": "แชทกลุ่ม", "tag": "#ในคาบเรียน", "scenario": "ทำไมเพื่อนบางคนไม่ต้องเรียนพิเศษ แต่พอครูอธิบายในห้องเขาตั้งใจฟัง จดประเด็น และถามจุดที่สงสัย กลับทำข้อสอบได้คะแนนท็อปตลอดเลย", "options": ["สุสฺสูสํ ลภเต ปญฺญํ — เพราะเขาฟังด้วยดีและคิดตามไง พอตั้งใจฟังอย่างมีคุณภาพ ปัญญาก็เกิดเต็มที่", "อโรคยา ปรมา ลาภา — เพราะเขานั่งใกล้หน้าต่างอากาศถ่ายเทดี", "นิพฺพานํ ปรมํ สุขํ — เพราะเขาปล่อยวางไม่สนใจคะแนนสอบ", "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ — เพราะเขานั่งนิ่งไม่ขยับตัวเลย"], "answer": 0, "hint": "ตั้งใจฟัง จดประเด็น คิดตาม = ผู้ฟังด้วยดี", "explain": "ตรงกับ 'สุสฺสูสํ ลภเต ปญฺญํ' การตั้งใจฟังคำสอนและคิดไตร่ตรองตามอย่างมีสมาธิเป็นบ่อเกิดสำคัญของปัญญา"}, {"id": "s3_21", "pid": "p7", "sender": "น้ำขิง", "platform": "DM แชท", "tag": "#รับคำแนะนำ", "scenario": "รุ่นพี่ที่สอบติดหมอมาแนะแนวที่โรงเรียน ฉันเลยเก็บมือถือแล้วตั้งใจฟังเทคนิคการแบ่งเวลาของพี่เขา ได้มุมมองใหม่เพียบเลย!", "options": ["สุสฺสูสํ ลภเต ปญฺญํ — ใช่เลย พอเราเปิดใจตั้งใจฟังประสบการณ์คนอื่น ก็จะได้ความรู้และแนวคิดดีๆ กลับมาเพียบ", "จิตฺตํ ทนฺตํ สุขาวหํ — ดีแล้วที่เก็บมือถือจะได้ไม่หาย", "อโรคยา ปรมา ลาภา — เพราะรุ่นพี่เรียนหมอเลยสุขภาพดี", "สติ โลกสฺมิ ชาคโร — ดีแล้วที่ตื่นมาโรงเรียนทัน"], "answer": 0, "hint": "ตั้งใจฟังรุ่นพี่แนะแนวจนได้ความรู้และมุมมองใหม่", "explain": "ตรงกับ 'สุสฺสูสํ ลภเต ปญฺญํ' การฟังด้วยดีจากผู้มีประสบการณ์ช่วยให้เกิดความเข้าใจและปัญญาโดยไม่ต้องลองผิดเองทั้งหมด"}, {"id": "s3_22", "pid": "p8", "sender": "ตังเม", "platform": "DM แชท", "tag": "#มิจฉาชีพ", "scenario": "แก! มีเพจทักมาชวนทำงานกดไลก์รายได้วันละ 3,000 แต่ให้โอนค่าประกันไปก่อน 500 ฉันเอะใจเลยลองหาข้อมูลดู ปรากฏว่าเป็นแก๊งคอลเซ็นเตอร์ เกือบไปแล้ว!", "options": ["นตฺถิ ปญฺญา สมา อาภา — ดีมากที่ใช้ปัญญาคิดวิเคราะห์และเช็กข้อมูลก่อน ปัญญานี่แหละแสงสว่างช่วยไม่ให้โดนหลอก", "วิริเยน ทุกฺขมจฺเจติ — เสียดาย น่าจะลองโอนไปก่อนเผื่อได้เงินจริง", "อโรคยา ปรมา ลาภา — ระวังติดเชื้อจากหน้าจอมือถือด้วยนะ", "นิพฺพานํ ปรมํ สุขํ — โอนเงินให้เขาไปเลยจะได้ฝึกปล่อยวางทรัพย์สิน"], "answer": 0, "hint": "รู้จักเอะใจ คิดวิเคราะห์ ตรวจสอบความจริงจนไม่ตกเป็นเหยื่อ", "explain": "ตรงกับ 'นตฺถิ ปญฺญา สมา อาภา' ปัญญาเปรียบเสมือนแสงสว่างที่ส่องให้เห็นเล่ห์เหลี่ยมและความจริง ช่วยคุ้มครองเราจากภัยลวง"}, {"id": "s3_23", "pid": "p8", "sender": "ก้อง", "platform": "แชทกลุ่ม", "tag": "#ข่าวปลอม", "scenario": "ในกลุ่มญาติแชร์ข่าว 'ดื่มน้ำต้มใบไม้ชนิดนี้หายมะเร็ง 100%' กันเต็มเลย เราควรรีบแชร์ต่อดีไหม?", "options": ["นตฺถิ ปญฺญา สมา อาภา — อย่าเพิ่งเชื่อหรือแชร์! ใช้ปัญญาตรวจสอบแหล่งข้อมูลทางการแพทย์ก่อน จะได้ไม่ส่งต่อความเข้าใจผิด", "สุสฺสูสํ ลภเต ปญฺญํ — รีบเชื่อผู้ใหญ่และแชร์ต่อทันที", "จิตฺตํ ทนฺตํ สุขาวหํ — นั่งหลับตานึกเอาเองว่าน่าจะจริงไหม", "อตฺตา หิ อตฺตโน นาโถ — ลองต้มกินเองดูก่อนเลย"], "answer": 0, "hint": "ต้องใช้ความรู้และการคิดวิเคราะห์แยกแยะความจริงออกจากข่าวปลอม", "explain": "ตรงกับ 'นตฺถิ ปญฺญา สมา อาภา' การใช้ปัญญาพิจารณาเหตุผลและหลักฐาน ช่วยขจัดความมืดบอดจากข่าวลวงได้"}, {"id": "s3_24", "pid": "p8", "sender": "ปาล์ม", "platform": "DM แชท", "tag": "#ทางแยกชีวิต", "scenario": "ม.ปลายแล้วต้องเลือกสายการเรียนต่อ ตอนแรกมืดแปดด้านไม่รู้จะเลือกอะไร เลยลองศึกษาข้อมูลหลักสูตร วิเคราะห์ความถนัด และดูตลาดงาน ตอนนี้เห็นทางชัดขึ้นเยอะเลย", "options": ["นตฺถิ ปญฺญา สมา อาภา — ยอดเยี่ยม! พอใช้ปัญญาศึกษาข้อมูลอย่างรอบด้าน ความมืดแปดด้านก็สว่างเห็นทางออกทันที", "นตฺถิ สนฺติปรํ สุขํ — ไม่ต้องเลือกหรอก อยู่เฉยๆ สงบกว่า", "อโรคยา ปรมา ลาภา — เลือกคณะที่ตึกเรียนใกล้โรงพยาบาล", "สติ โลกสฺมิ ชาคโร — โยนหัวก้อยเลือกเอาตอนตื่นนอน"], "answer": 0, "hint": "จาก 'มืดแปดด้าน' กลายเป็น 'เห็นทางสว่าง' เพราะการศึกษาวิเคราะห์ข้อมูล", "explain": "ตรงกับ 'นตฺถิ ปญฺญา สมา อาภา' ปัญญาคือแสงสว่างที่ช่วยนำทางในการตัดสินใจเรื่องสำคัญของชีวิต"}, {"id": "s3_25", "pid": "p9", "sender": "เมย์ (4/3)", "platform": "สตอรี่ IG", "tag": "#โต้รุ่ง3วันติด", "scenario": "อดนอนปั่นงานกับเล่นเกมมา 3 คืนติด กินแต่บะหมี่กึ่งสำเร็จรูป สุดท้ายวูบไข้ขึ้นต้องมานอนให้น้ำเกลือ อดไปเที่ยวทริปปิดเทอมเลยแง", "options": ["อโรคยา ปรมา ลาภา — หายไวๆ นะแก! ต่อไปต้องดูแลการกินการนอนให้ดี สุขภาพแข็งแรงนี่แหละโชคลาภที่มีค่าที่สุดแล้ว", "วิริเยน ทุกฺขมจฺเจติ — ลุกขึ้นมานั่งปั่นงานต่อบนเตียงโรงพยาบาลเลย", "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ — อย่าให้ปรอทวัดไข้ขึ้นๆ ลงๆ นะ", "สุสฺสูสํ ลภเต ปญฺญํ — นอนฟังเสียงเครื่องวัดชีพจรไปเพลินๆ"], "answer": 0, "hint": "เพื่อนไม่ดูแลสุขภาพจนล้มป่วยและพลาดโอกาสดีๆ ในชีวิต", "explain": "ตรงกับ 'อโรคยา ปรมา ลาภา' สะท้อนชัดว่าเมื่อร่างกายเจ็บป่วย แม้มีแผนดีๆ หรือเงินทองก็ไม่สามารถมีความสุขได้เต็มที่"}, {"id": "s3_26", "pid": "p9", "sender": "บีม", "platform": "แชทกลุ่ม", "tag": "#สายเฮลตี้", "scenario": "ช่วงนี้เพื่อนๆ ชอบชวนกินชาไข่มุกหวาน 100% กับหมูกระทะดึกๆ ทุกวัน แต่ฉันขอสลับมากินผักผลไม้และวิ่งตอนเย็นบ้าง กลัวสุขภาพพังตั้งแต่ยังไม่จบ ม.ปลาย", "options": ["อโรคยา ปรมา ลาภา — คิดถูกมาก! การลงทุนดูแลสุขภาพให้ห่างไกลโรค คือการรักษาลาภอันประเสริฐไว้กับตัว", "นตฺถิ ปญฺญา สมา อาภา — กินชาไข่มุกเยอะๆ น้ำตาลช่วยเพิ่มแสงสว่าง", "นิพฺพานํ ปรมํ สุขํ — ไม่ต้องกินข้าวเลยจะได้ปล่อยวาง", "อตฺตา หิ อตฺตโน นาโถ — ควรกินหมูกระทะคนเดียวไม่ต้องชวนเพื่อน"], "answer": 0, "hint": "การใส่ใจอาหารและการออกกำลังกายเพื่อป้องกันโรค", "explain": "ตรงกับ 'อโรคยา ปรมา ลาภา' การดูแลร่างกายให้แข็งแรงและป้องกันโรคตั้งแต่วัยรุ่น คือการสร้างความมั่งคั่งที่แท้จริงให้ชีวิต"}, {"id": "s3_27", "pid": "p9", "sender": "ตั้ม", "platform": "DM แชท", "tag": "#เครียดลงกระเพาะ", "scenario": "ช่วงนี้ฉันกดดันเรื่องเกรดจนปวดท้องโรคกระเพาะและนอนไม่หลับทุกคืนเลย ทั้งที่ได้เกรดดีแต่ร่างกายกับจิตใจพังมาก", "options": ["อโรคยา ปรมา ลาภา — พักผ่อนและหาหมอดูแลทั้งกายและใจด่วนเลยนะ เกรดดีแค่ไหนก็ไม่คุ้มถ้าต้องแลกกับสุขภาพที่พัง", "วิริเยน ทุกฺขมจฺเจติ — อ่านหนังสือโต้รุ่งเพิ่มอีกจะได้เกรด 4.00", "สุสฺสูสํ ลภเต ปญฺญํ — เปิดคลิปติวฟังตอนปวดท้องไปเลย", "อตฺตา หิ อตฺตโน นาโถ — ไม่ต้องไปหาหมอ นั่งทนปวดท้องเอง"], "answer": 0, "hint": "เกรดดีแต่ป่วยทั้งกายและใจ แสดงว่าต้องกลับมาให้ความสำคัญกับความไม่มีโรค", "explain": "ตรงกับ 'อโรคยา ปรมา ลาภา' ความไม่มีโรคทั้งกายและใจคือสิ่งล้ำค่าที่สุด ควรจัดสมดุลการเรียนและการพักผ่อนให้เหมาะสม"}, {"id": "s3_28", "pid": "p10", "sender": "นิว", "platform": "แชทกลุ่ม", "tag": "#เกือบโดนรถชน", "scenario": "เมื่อเช้าใส่หูฟังเปิดเพลงดังแล้วก้มหน้าแชทตอนข้ามทางม้าลาย มอเตอร์ไซค์บีบแตรลั่นเกือบเฉี่ยว โชคดีกระโดดหลบทัน ใจหายวาบเลย!", "options": ["สติ โลกสฺมิ ชาคโร — โห อันตรายมาก! เวลาข้ามถนนต้องมีสติตื่นรู้อยู่กับปัจจุบัน เก็บมือถือและมองซ้ายขวาให้ดีนะ", "อโรคยา ปรมา ลาภา — เปลี่ยนยี่ห้อหูฟังใหม่ให้เบาลง", "วิริเยน ทุกฺขมจฺเจติ — ฝึกวิ่งข้ามถนนให้เร็วขึ้นทุกวัน", "นตฺถิ สนฺติปรํ สุขํ — ปิดตาเดินข้ามจะได้ใจสงบ"], "answer": 0, "hint": "ความประมาทเผลอไผลไม่รู้ตัวขณะข้ามถนน แก้ได้ด้วย 'สติ'", "explain": "ตรงกับ 'สติ โลกสฺมิ ชาคโร' สติทำหน้าที่เป็นเครื่องปลุกใจให้ตื่นรู้ ไม่ประมาทเผลอไผล ช่วยป้องกันอุบัติเหตุและอันตรายได้"}, {"id": "s3_29", "pid": "p10", "sender": "เจน", "platform": "DM แชท", "tag": "#สะเพร่าในห้องสอบ", "scenario": "เสียดายมาก! ทำข้อสอบเลขได้หมดทุกข้อ แต่ตอนฝนกระดาษคำตอบเผลอฝนข้ามไป 1 ข้อ ทำให้รวนทั้งแถบแถมลืมเขียนชื่ออีก", "options": ["สติ โลกสฺมิ ชาคโร — รอบหน้าต้องดึงสติให้อยู่กับมือตอนฝนคำตอบและตรวจทานก่อนส่งทุกครั้งนะ สติจะช่วยกันความสะเพร่าได้", "นิพฺพานํ ปรมํ สุขํ — ไม่ต้องฝนกระดาษคำตอบเลยจะได้ไม่ผิด", "สุสฺสูสํ ลภเต ปญฺญํ — ตั้งใจฟังเสียงเพื่อนฝนดินสอข้างๆ", "น อุจฺจาวจํ ปณฺฑิตา ทสฺสยนฺติ — ฝนขึ้นๆ ลงๆ สลับกันไป"], "answer": 0, "hint": "ความสะเพร่า ลืมเขียนชื่อ ฝนผิดแถว เกิดจากการขาดสติรู้ตัวขณะทำ", "explain": "ตรงกับ 'สติ โลกสฺมิ ชาคโร' การมีสติตื่นตัวกำกับอยู่กับสิ่งที่ทำในปัจจุบันช่วยลดความผิดพลาดจากความประมาทสะเพร่า"}, {"id": "s3_30", "pid": "p10", "sender": "คิว", "platform": "สตอรี่ IG", "tag": "#กดโอนผิด", "scenario": "รีบกดโอนเงินซื้อของตอนง่วงๆ ไม่ได้เช็กชื่อบัญชีกับยอดเงินให้ดี ดันใส่เลขศูนย์เกินไปตัวนึง เกือบหมดตัว!", "options": ["สติ โลกสฺมิ ชาคโร — ทุกครั้งที่ทำธุรกรรมต้องมีสติตื่นรู้ เช็กตัวเลขและชื่อผู้รับให้ชัวร์ก่อนกดยืนยันเสมอนะ", "อตฺตา หิ อตฺตโน นาโถ — ให้เพื่อนกดโอนเงินแทนทุกครั้ง", "วิริเยน ทุกฺขมจฺเจติ — ขยันโอนเงินบ่อยๆ เดี๋ยวก็ชิน", "นตฺถิ สนฺติปรํ สุขํ — ปิดแอปธนาคารทิ้งไปเลยไม่ต้องใช้"], "answer": 0, "hint": "เผลอรีบกดโดยไม่ตรวจสอบให้รอบคอบ คือการขาดสติ", "explain": "ตรงกับ 'สติ โลกสฺมิ ชาคโร' สติช่วยให้เราระลึกรู้ตัว รอบคอบ และไม่เผลอทำผิดพลาดในเรื่องสำคัญ"}]};
+const PROVERB_MAP = Object.fromEntries(GAME_DATA.proverbs.map(p => [p.id, p]));
+
+// Session No-Repeat Bag (tracks recently used IDs per stage so replays feel fresh)
+const usedBags = { s1: new Set(), s2: new Set(), s3: new Set() };
+
+let soundEnabled = true;
+let audioCtx = null;
+let currentGuideFilter = 'all';
+
+// Active Run State
+let state = {
+  mode: 'test',       // 'test' | 'practice'
+  scope: 'all',       // 'all' | 's1' | 's2' | 's3'
+  questions: [],
+  idx: 0,
+  score: 0,
+  hearts: 3,
+  combo: 0,
+  maxCombo: 0,
+  locked: false,
+  timerId: null,
+  timeLeft: 0,
+  timeMax: 15,
+  stats: {
+    s1: { right: 0, total: 0 },
+    s2: { right: 0, total: 0 },
+    s3: { right: 0, total: 0 }
+  },
+  mistakes: []
+};
+
+// ---------- Sound (Offline Web Audio API) ----------
+function playTone(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    if (type === 'ok') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'no') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now); osc.stop(now + 0.3);
+    } else if (type === 'win') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sine'; o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(f, now + i * 0.09);
+        g.gain.setValueAtTime(0.14, now + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.32);
+        o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.35);
+      });
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊 เสียง' : '🔇 ปิดเสียง';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.style.display = 'none', 2300);
+}
+
+// ---------- Profile & HUB Sync ----------
+function loadProfile() {
+  try {
+    const raw = localStorage.getItem('kruart_student_profile');
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        name: p.name || p.fullname || '',
+        room: p.room || p.classroom || p.grade || 'ม.4',
+        number: p.number || p.no || ''
+      };
+    }
+  } catch (e) {}
+  return { name: '', room: 'ม.4', number: '' };
+}
+
+function refreshHomeUI() {
+  const p = loadProfile();
+  const nameEl = document.getElementById('profNameDisp');
+  const subEl = document.getElementById('profSubDisp');
+  if (p.name) {
+    nameEl.textContent = p.name;
+    subEl.textContent = `${p.room || 'ม.4'}${p.number ? ' • เลขที่ ' + p.number : ''}`;
+  } else {
+    nameEl.textContent = 'นักเรียน (ยังไม่ได้ระบุชื่อ)';
+    subEl.textContent = 'กดปุ่มแก้ไข เพื่อใส่ชื่อ-ห้อง-เลขที่ สำหรับบัตรคะแนน';
+  }
+
+  const best = Number(localStorage.getItem('m4_pali_best_score') || 0);
+  const stars = Number(localStorage.getItem('m4_pali_best_stars') || 0);
+  const practiced = Number(localStorage.getItem('m4_pali_practice_runs') || 0);
+  document.getElementById('homeBestScore').textContent = best > 0 ? `${best.toLocaleString()} (${'★'.repeat(stars)})` : '0';
+  document.getElementById('homePracticeBadge').textContent = practiced > 0 ? `ฝึกแล้ว ${practiced} รอบ` : 'ยังไม่ฝึก';
+}
+
+function openProfileModal() {
+  const p = loadProfile();
+  document.getElementById('inName').value = p.name;
+  document.getElementById('inRoom').value = p.room;
+  document.getElementById('inNo').value = p.number;
+  document.getElementById('profileModal').classList.add('open');
+}
+function closeProfileModal() {
+  document.getElementById('profileModal').classList.remove('open');
+}
+function saveProfile() {
+  const name = document.getElementById('inName').value.trim();
+  const room = document.getElementById('inRoom').value.trim() || 'ม.4';
+  const number = document.getElementById('inNo').value.trim();
+  let existing = {};
+  try { existing = JSON.parse(localStorage.getItem('kruart_student_profile') || '{}'); } catch (e) {}
+  const merged = Object.assign({}, existing, { name, room, number, grade: existing.grade || 'm4' });
+  localStorage.setItem('kruart_student_profile', JSON.stringify(merged));
+  closeProfileModal();
+  refreshHomeUI();
+  showToast('บันทึกข้อมูลนักเรียนแล้ว ✓');
+}
+
+function syncScoreToHub(score, stars, accuracyPct) {
+  const prevBest = Number(localStorage.getItem('m4_pali_best_score') || 0);
+  const prevStars = Number(localStorage.getItem('m4_pali_best_stars') || 0);
+  if (score > prevBest) localStorage.setItem('m4_pali_best_score', String(score));
+  if (stars > prevStars) localStorage.setItem('m4_pali_best_stars', String(stars));
+
+  // Sync to common HUB storage keys safely without wiping other stages
+  const hubKeys = ['kruart_hub_progress', 'kruart_game_progress'];
+  const stageIds = ['m4_pali_code', 'm4_unit4', 'm4_4'];
+  hubKeys.forEach(k => {
+    try {
+      const obj = JSON.parse(localStorage.getItem(k) || '{}');
+      stageIds.forEach(sid => {
+        const cur = obj[sid] || { score: 0, stars: 0 };
+        obj[sid] = {
+          score: Math.max(cur.score || 0, score),
+          stars: Math.max(cur.stars || 0, stars),
+          accuracy: Math.max(cur.accuracy || 0, accuracyPct),
+          cleared: true,
+          updatedAt: new Date().toISOString()
+        };
+      });
+      localStorage.setItem(k, JSON.stringify(obj));
+    } catch (e) {}
+  });
+}
+
+// ---------- Navigation ----------
+function showScreen(id) {
+  clearInterval(state.timerId);
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'screenHome') refreshHomeUI();
+}
+
+function showGuide() {
+  renderGuide('all');
+  showScreen('screenGuide');
+}
+function showPracticeMenu() {
+  showScreen('screenPracticeMenu');
+}
+
+// ---------- Guide Rendering ----------
+function renderGuide(filter) {
+  currentGuideFilter = filter;
+  ['All', 'Core', 'Extra'].forEach(t => document.getElementById('tab' + t).classList.remove('active'));
+  document.getElementById('tab' + filter.charAt(0).toUpperCase() + filter.slice(1)).classList.add('active');
+
+  const hideMean = document.getElementById('hideMeaningChk').checked;
+  const list = GAME_DATA.proverbs.filter(p => filter === 'all' || p.group === filter);
+  const container = document.getElementById('guideList');
+  container.innerHTML = list.map((p, i) => `
+    <div class="proverb-item">
+      <div class="p-head">
+        <div class="p-pali">${i + 1}. ${p.pali}</div>
+        <span class="p-tag ${p.group}">${p.group === 'core' ? 'หลัก ม.4' : 'ควรรู้'}</span>
+      </div>
+      <div class="p-read">อ่านว่า: ${p.reading}</div>
+      <div class="p-mean ${hideMean ? 'hidden-blur' : ''}" onclick="this.classList.toggle('revealed')">
+        “${p.meaning}”
+      </div>
+      <div class="p-detail ${hideMean ? 'hidden-blur' : ''}" onclick="this.classList.toggle('revealed')">
+        <b>แก่นธรรม:</b> ${p.essence}
+        <div class="p-ex">💡 <b>ตัวอย่าง:</b> ${p.example}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ---------- Smart Random Sampler (No-Repeat across rounds) ----------
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function drawSmart(bank, stageKey, count) {
+  const bag = usedBags[stageKey];
+  let fresh = bank.filter(q => !bag.has(q.id));
+  let picked = [];
+
+  if (fresh.length >= count) {
+    picked = shuffle(fresh).slice(0, count);
+  } else {
+    picked = shuffle(fresh);
+    bag.clear();
+    const pickedIds = new Set(picked.map(q => q.id));
+    const remainder = shuffle(bank.filter(q => !pickedIds.has(q.id))).slice(0, count - picked.length);
+    picked = picked.concat(remainder);
+  }
+  picked.forEach(q => bag.add(q.id));
+  return picked.map(q => prepareQuestion(q, stageKey));
+}
+
+function prepareQuestion(q, stageKey) {
+  const copy = Object.assign({}, q, { stageKey });
+  if (stageKey === 's1' || stageKey === 's3') {
+    const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+    const shuffled = shuffle(indexed);
+    copy.shuffledOptions = shuffled.map(x => x.text);
+    copy.correctIndex = shuffled.findIndex(x => x.isCorrect);
+  }
+  return copy;
+}
+
+// ---------- Start Game ----------
+function startGame(mode, scope) {
+  let qs = [];
+  if (scope === 'all') {
+    qs = [
+      ...drawSmart(GAME_DATA.stage1, 's1', 5),
+      ...drawSmart(GAME_DATA.stage2, 's2', 5),
+      ...drawSmart(GAME_DATA.stage3, 's3', 5)
+    ];
+  } else if (scope === 's1') {
+    qs = drawSmart(GAME_DATA.stage1, 's1', 10);
+  } else if (scope === 's2') {
+    qs = drawSmart(GAME_DATA.stage2, 's2', 10);
+  } else if (scope === 's3') {
+    qs = drawSmart(GAME_DATA.stage3, 's3', 10);
+  }
+
+  state = {
+    mode, scope,
+    questions: qs,
+    idx: 0,
+    score: 0,
+    hearts: 3,
+    combo: 0,
+    maxCombo: 0,
+    locked: false,
+    timerId: null,
+    timeLeft: 0,
+    timeMax: 15,
+    stats: {
+      s1: { right: 0, total: 0 },
+      s2: { right: 0, total: 0 },
+      s3: { right: 0, total: 0 }
+    },
+    mistakes: []
+  };
+
+  const pill = document.getElementById('hudModePill');
+  if (mode === 'practice') {
+    pill.textContent = '🥋 โหมดฝึกซ้อม';
+    pill.className = 'hud-pill pill-practice';
+    document.getElementById('hudHearts').textContent = '♾️ ไม่จำกัด';
+    document.getElementById('hudCombo').style.display = 'none';
+    document.getElementById('hudScore').textContent = 'ถูก 0';
+    document.getElementById('timerWrap').style.display = 'none';
+  } else {
+    pill.textContent = '🏆 โหมดทดสอบ';
+    pill.className = 'hud-pill pill-test';
+    document.getElementById('hudCombo').style.display = 'inline';
+    document.getElementById('timerWrap').style.display = 'block';
+  }
+
+  showScreen('screenPlay');
+  renderQuestion();
+}
+
+function updateHud() {
+  if (state.mode === 'practice') {
+    const totalRight = state.stats.s1.right + state.stats.s2.right + state.stats.s3.right;
+    document.getElementById('hudScore').textContent = `ถูก ${totalRight}/${state.idx}`;
+  } else {
+    document.getElementById('hudHearts').textContent = '❤️'.repeat(Math.max(0, state.hearts)) + '🖤'.repeat(Math.max(0, 3 - state.hearts));
+    const mult = getComboMult();
+    document.getElementById('hudCombo').textContent = `x${mult.toFixed(1)}`;
+    document.getElementById('hudScore').textContent = `${state.score.toLocaleString()}`;
+  }
+  const pct = (state.idx / state.questions.length) * 100;
+  document.getElementById('progressFill').style.width = `${pct}%`;
+}
+
+function getComboMult() {
+  return Math.min(2.5, 1 + state.combo * 0.25);
+}
+
+function renderQuestion() {
+  clearInterval(state.timerId);
+  if (state.idx >= state.questions.length || (state.mode === 'test' && state.hearts <= 0)) {
+    finishGame();
+    return;
+  }
+
+  state.locked = false;
+  updateHud();
+
+  const q = state.questions[state.idx];
+  const stageMeta = {
+    s1: { title: '🧩 ด่าน 1: สานต่อพุทธพจน์ (จำ)', time: 16 },
+    s2: { title: '🕵️ ด่าน 2: จับโป๊ะความหมาย (เข้าใจ)', time: 22 },
+    s3: { title: '💬 ด่าน 3: แชทเตือนสติ (นำไปใช้)', time: 26 }
+  }[q.stageKey];
+
+  document.getElementById('stageLabel').textContent = stageMeta.title;
+  document.getElementById('qCounter').textContent = `ข้อ ${state.idx + 1} / ${state.questions.length}`;
+
+  const bodyEl = document.getElementById('questionBody');
+  const optEl = document.getElementById('optionsContainer');
+  document.getElementById('feedbackBox').innerHTML = '';
+  document.getElementById('nextBtn').style.display = 'none';
+
+  // Practice Hint
+  const hintRow = document.getElementById('hintRow');
+  const hintBox = document.getElementById('hintBox');
+  const hintBtn = document.getElementById('hintBtn');
+  if (state.mode === 'practice') {
+    hintRow.style.display = 'block';
+    hintBox.style.display = 'none';
+    hintBtn.style.display = 'inline-block';
+    hintBox.textContent = `💡 คำใบ้: ${q.hint}`;
+  } else {
+    hintRow.style.display = 'none';
+  }
+
+  if (q.stageKey === 's1') {
+    bodyEl.innerHTML = `
+      <div class="q-prompt">${q.prompt}</div>
+      <div class="q-display">${q.display}</div>
+    `;
+    optEl.innerHTML = `<div class="options">` + q.shuffledOptions.map((txt, i) => `
+      <button class="opt-btn" onclick="submitAnswer(${i})">${txt}</button>
+    `).join('') + `</div>`;
+  } else if (q.stageKey === 's2') {
+    bodyEl.innerHTML = `
+      <div class="q-prompt">ข้อความต่อไปนี้ตีความพุทธพจน์ได้ “จริง” หรือ “เข้าใจผิด”?</div>
+      <div class="q-statement">${q.statement}</div>
+    `;
+    optEl.innerHTML = `
+      <div class="options-tf">
+        <button class="opt-btn tf" onclick="submitAnswer(true)">✅ จริง / ถูกต้อง</button>
+        <button class="opt-btn tf" onclick="submitAnswer(false)">❌ เข้าใจผิด</button>
+      </div>
+    `;
+  } else {
+    bodyEl.innerHTML = `
+      <div class="q-prompt">อ่านสถานการณ์ แล้วเลือกส่งการ์ดพุทธพจน์ที่ตรงบริบทที่สุด</div>
+      <div class="chat-card">
+        <div class="chat-head">
+          <span class="chat-sender">💬 ${q.sender} • ${q.platform}</span>
+          <span class="chat-tag">${q.tag}</span>
+        </div>
+        <div class="chat-body">“${q.scenario}”</div>
+      </div>
+    `;
+    optEl.innerHTML = `<div class="options">` + q.shuffledOptions.map((txt, i) => `
+      <button class="opt-btn" onclick="submitAnswer(${i})">${txt}</button>
+    `).join('') + `</div>`;
+  }
+
+  if (state.mode === 'test') {
+    startTimer(stageMeta.time);
+  }
+}
+
+function revealHint() {
+  document.getElementById('hintBox').style.display = 'block';
+  document.getElementById('hintBtn').style.display = 'none';
+}
+
+function startTimer(sec) {
+  state.timeMax = sec;
+  state.timeLeft = sec;
+  const fill = document.getElementById('timerFill');
+  fill.style.width = '100%';
+  state.timerId = setInterval(() => {
+    state.timeLeft = Math.max(0, state.timeLeft - 0.1);
+    fill.style.width = `${(state.timeLeft / state.timeMax) * 100}%`;
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerId);
+      submitAnswer(null, true);
+    }
+  }, 100);
+}
+
+function submitAnswer(choice, timedOut = false) {
+  if (state.locked) return;
+  state.locked = true;
+  clearInterval(state.timerId);
+
+  const q = state.questions[state.idx];
+  const st = state.stats[q.stageKey];
+  st.total++;
+
+  let isCorrect = false;
+  let correctDisplay = '';
+  const btns = Array.from(document.querySelectorAll('#optionsContainer .opt-btn'));
+
+  if (q.stageKey === 's2') {
+    isCorrect = !timedOut && (choice === q.isTrue);
+    correctDisplay = q.isTrue ? 'จริง / ถูกต้อง' : 'เข้าใจผิด';
+    btns.forEach((b, idx) => {
+      b.disabled = true;
+      const btnVal = idx === 0;
+      if (btnVal === q.isTrue) b.classList.add('correct');
+      else if (!timedOut && btnVal === choice) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+  } else {
+    isCorrect = !timedOut && (choice === q.correctIndex);
+    correctDisplay = q.shuffledOptions[q.correctIndex];
+    btns.forEach((b, idx) => {
+      b.disabled = true;
+      if (idx === q.correctIndex) b.classList.add('correct');
+      else if (!timedOut && idx === choice) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+  }
+
+  const proverb = PROVERB_MAP[q.pid];
+  let gainText = '';
+
+  if (isCorrect) {
+    st.right++;
+    playTone('ok');
+    if (state.mode === 'test') {
+      const base = q.stageKey === 's1' ? 100 : q.stageKey === 's2' ? 140 : 180;
+      const speedBonus = Math.round((state.timeLeft / state.timeMax) * 50);
+      const pts = Math.round((base + speedBonus) * getComboMult());
+      state.score += pts;
+      state.combo++;
+      if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+      gainText = ` (+${pts} แต้ม)`;
+    }
+  } else {
+    playTone('no');
+    state.mistakes.push({
+      stageKey: q.stageKey,
+      question: q.display || q.statement || q.scenario,
+      correct: correctDisplay,
+      explain: q.explain,
+      pali: `${proverb.pali} (${proverb.meaning})`
+    });
+    if (state.mode === 'test') {
+      state.combo = 0;
+      state.hearts--;
+    }
+  }
+
+  // Update HUD immediately
+  state.idx++;
+  updateHud();
+  state.idx--;
+
+  const fb = document.getElementById('feedbackBox');
+  fb.innerHTML = `
+    <div class="feedback ${isCorrect ? 'ok' : 'no'}">
+      <div class="feedback-title">${isCorrect ? '✅ เยี่ยมมาก! ตอบถูกต้อง' + gainText : (timedOut ? '⏰ หมดเวลา!' : '❌ ยังไม่ใช่นะ')}</div>
+      <div>${q.explain}</div>
+      <div class="feedback-pali">📜 ${proverb.pali} — “${proverb.meaning}”</div>
+    </div>
+  `;
+
+  const nextBtn = document.getElementById('nextBtn');
+  const isLast = (state.idx + 1 >= state.questions.length) || (state.mode === 'test' && state.hearts <= 0);
+  nextBtn.textContent = isLast ? 'ดูสรุปผล →' : 'ข้อถัดไป →';
+
+  if (state.mode === 'test' && !isCorrect) {
+    // Brief anti-spam delay (1.3s) in test mode on wrong answer
+    nextBtn.style.display = 'flex';
+    nextBtn.disabled = true;
+    nextBtn.style.opacity = '0.55';
+    setTimeout(() => {
+      nextBtn.disabled = false;
+      nextBtn.style.opacity = '1';
+    }, 1300);
+  } else {
+    nextBtn.style.display = 'flex';
+    nextBtn.disabled = false;
+    nextBtn.style.opacity = '1';
+  }
+}
+
+function nextQuestion() {
+  state.idx++;
+  renderQuestion();
+}
+
+function confirmQuit() {
+  if (confirm('ต้องการออกจากรอบนี้และกลับหน้าหลักใช่ไหม?')) {
+    showScreen('screenHome');
+  }
+}
+
+// ---------- Finish & Summary ----------
+function finishGame() {
+  clearInterval(state.timerId);
+  playTone('win');
+
+  const totalRight = state.stats.s1.right + state.stats.s2.right + state.stats.s3.right;
+  const totalAsked = state.stats.s1.total + state.stats.s2.total + state.stats.s3.total;
+  const acc = totalAsked ? Math.round((totalRight / totalAsked) * 100) : 0;
+
+  let stars = 0;
+  if (acc >= 85) stars = 3;
+  else if (acc >= 65) stars = 2;
+  else if (acc >= 40) stars = 1;
+
+  let rank = 'ผู้เริ่มต้นเรียนรู้';
+  if (acc >= 90) rank = 'มหาบัณฑิตพุทธพจน์';
+  else if (acc >= 75) rank = 'ปราชญ์น้อยผู้รู้แจ้ง';
+  else if (acc >= 55) rank = 'ผู้ใฝ่ธรรมก้าวหน้า';
+
+  if (state.mode === 'practice') {
+    const prevRuns = Number(localStorage.getItem('m4_pali_practice_runs') || 0);
+    localStorage.setItem('m4_pali_practice_runs', String(prevRuns + 1));
+
+    document.getElementById('sumModeTag').textContent = '🥋 สรุปผลการฝึกซ้อม';
+    document.getElementById('sumStars').textContent = acc >= 80 ? '🌟 พร้อมสอบแล้ว!' : '💪 ซ้อมอีกนิดเป๊ะแน่!';
+    document.getElementById('sumScore').textContent = `${totalRight} / ${totalAsked} ข้อ`;
+    document.getElementById('sumSubtext').textContent = `ความแม่นยำ ${acc}% • โหมดฝึกซ้อมจะไม่บันทึกคะแนนแข่ง`;
+    document.getElementById('certSection').style.display = 'none';
+    document.getElementById('practiceCta').style.display = 'block';
+    document.getElementById('replayTestBtn').style.display = 'none';
+  } else {
+    syncScoreToHub(state.score, stars, acc);
+    document.getElementById('sumModeTag').textContent = `🏆 แรงก์: ${rank}`;
+    document.getElementById('sumStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+    document.getElementById('sumScore').textContent = `${state.score.toLocaleString()} แต้ม`;
+    document.getElementById('sumSubtext').textContent = `ตอบถูก ${totalRight}/${totalAsked} ข้อ (${acc}%) • คอมโบสูงสุด ${state.maxCombo}`;
+    document.getElementById('certSection').style.display = 'block';
+    document.getElementById('practiceCta').style.display = 'none';
+    document.getElementById('replayTestBtn').style.display = 'flex';
+    drawScoreCard(rank, stars, totalRight, totalAsked, acc);
+  }
+
+  // Skill bars
+  const skills = [
+    { key: 's1', name: '🧩 ทักษะจำ (สานต่อพุทธพจน์)', color: '#38bdf8' },
+    { key: 's2', name: '🕵️ ทักษะเข้าใจ (จับโป๊ะความหมาย)', color: '#a855f7' },
+    { key: 's3', name: '💬 ทักษะนำไปใช้ (แชทเตือนสติ)', color: '#f59e0b' }
+  ].filter(s => state.stats[s.key].total > 0);
+
+  document.getElementById('skillBreakdown').innerHTML = skills.map(s => {
+    const st = state.stats[s.key];
+    const p = Math.round((st.right / st.total) * 100);
+    return `
+      <div class="skill-row">
+        <div class="skill-head">
+          <span>${s.name}</span>
+          <b>${st.right}/${st.total} (${p}%)</b>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" style="width:${p}%; background:${s.color};"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Mistakes
+  const mPanel = document.getElementById('mistakesPanel');
+  if (state.mistakes.length > 0) {
+    mPanel.style.display = 'block';
+    document.getElementById('mistakesList').innerHTML = state.mistakes.map((m, i) => `
+      <div class="mistake-card">
+        <div><b>${i + 1}. โจทย์:</b> ${m.question}</div>
+        <div style="color:#86efac; margin-top:3px;"><b>คำตอบที่ถูก:</b> ${m.correct}</div>
+        <div style="color:#cbd5e1; margin-top:2px;">${m.explain}</div>
+        <div style="color:#fde68a; font-size:0.78rem; margin-top:3px;">📜 ${m.pali}</div>
+      </div>
+    `).join('');
+  } else {
+    mPanel.style.display = 'none';
+  }
+
+  showScreen('screenSummary');
+}
+
+// ---------- High-Res PNG Score Card ----------
+function drawScoreCard(rank, stars, right, total, acc) {
+  const canvas = document.getElementById('scoreCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const prof = loadProfile();
+
+  // Background gradient
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, '#1e1b4b');
+  grad.addColorStop(0.5, '#0f172a');
+  grad.addColorStop(1, '#090d16');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Decorative border
+  ctx.strokeStyle = 'rgba(252,211,77,0.55)';
+  ctx.lineWidth = 6;
+  roundRect(ctx, 28, 28, W - 56, H - 56, 36);
+  ctx.stroke();
+
+  // Header
+  ctx.fillStyle = '#fcd34d';
+  ctx.font = '700 28px Prompt, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('รายวิชาสังคมศึกษา (พระพุทธศาสนา) ม.4 • ครูอ๊าท', W / 2, 100);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 54px Prompt, sans-serif';
+  ctx.fillText('ถอดรหัสพุทธพจน์', W / 2, 170);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '500 26px Prompt, sans-serif';
+  ctx.fillText('Pali Codebreaker • ครบ 10 พุทธศาสนสุภาษิต', W / 2, 214);
+
+  // Student Box
+  ctx.fillStyle = 'rgba(30,41,59,0.92)';
+  roundRect(ctx, 68, 250, W - 136, 130, 24);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '500 24px Prompt, sans-serif';
+  ctx.fillText('ผู้เข้าทดสอบ', W / 2, 294);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 36px Prompt, sans-serif';
+  const displayName = prof.name || 'นักเรียน (ไม่ระบุชื่อ)';
+  ctx.fillText(displayName, W / 2, 342);
+  ctx.fillStyle = '#7dd3fc';
+  ctx.font = '600 24px Prompt, sans-serif';
+  ctx.fillText(`${prof.room || 'ม.4'}${prof.number ? '  •  เลขที่ ' + prof.number : ''}`, W / 2, 372);
+
+  // Score Box
+  ctx.fillStyle = 'rgba(245,158,11,0.14)';
+  roundRect(ctx, 68, 410, W - 136, 225, 28);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(252,211,77,0.45)';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#fde68a';
+  ctx.font = '700 30px Prompt, sans-serif';
+  ctx.fillText(`แรงก์: ${rank}`, W / 2, 462);
+
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = '700 52px Prompt, sans-serif';
+  ctx.fillText('★'.repeat(stars) + '☆'.repeat(3 - stars), W / 2, 522);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 66px Prompt, sans-serif';
+  ctx.fillText(`${state.score.toLocaleString()} แต้ม`, W / 2, 592);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '500 24px Prompt, sans-serif';
+  ctx.fillText(`ตอบถูก ${right}/${total} ข้อ (${acc}%)  •  คอมโบสูงสุด ${state.maxCombo}`, W / 2, 624);
+
+  // 3 Skills breakdown
+  const skillCfg = [
+    { key: 's1', label: 'ด่าน 1: ความจำ (สานต่อพุทธพจน์)', color: '#38bdf8' },
+    { key: 's2', label: 'ด่าน 2: ความเข้าใจ (จับโป๊ะความหมาย)', color: '#a855f7' },
+    { key: 's3', label: 'ด่าน 3: การนำไปใช้ (แชทเตือนสติ)', color: '#f59e0b' }
+  ];
+  let y = 695;
+  ctx.textAlign = 'left';
+  skillCfg.forEach(s => {
+    const st = state.stats[s.key];
+    const pct = st.total ? Math.round((st.right / st.total) * 100) : 0;
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '600 25px Prompt, sans-serif';
+    ctx.fillText(s.label, 78, y);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(`${st.right}/${st.total} (${pct}%)`, W - 78, y);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    roundRect(ctx, 78, y + 16, W - 156, 22, 11);
+    ctx.fill();
+
+    if (pct > 0) {
+      ctx.fillStyle = s.color;
+      roundRect(ctx, 78, y + 16, Math.max(22, ((W - 156) * pct) / 100), 22, 11);
+      ctx.fill();
+    }
+    y += 92;
+  });
+
+  // Footer + Verify Code
+  const now = new Date();
+  const ts = now.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+  const code = 'PC-' + ((state.score * 7 + right * 31 + now.getMinutes() * 13) % 9000 + 1000);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '500 22px Prompt, sans-serif';
+  ctx.fillText(`วันที่บันทึก: ${ts}   |   Verify Code: ${code}`, W / 2, 1020);
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = '500 20px Prompt, sans-serif';
+  ctx.fillText('สื่อการเรียนรู้วิชาพระพุทธศาสนา ม.4 • ครูอ๊าท นราธร แว่นแก้ว', W / 2, 1068);
+
+  document.getElementById('certPreview').src = canvas.toDataURL('image/png');
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function downloadScoreCard() {
+  const canvas = document.getElementById('scoreCanvas');
+  const prof = loadProfile();
+  const safeName = (prof.name || 'student').replace(/[^a-zA-Z0-9ก-๙_-]/g, '_');
+  const link = document.createElement('a');
+  link.download = `pali_score_${safeName}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('กำลังดาวน์โหลดบัตรคะแนน PNG...');
+}
+
+// Init
+refreshHomeUI();
+</script>
+</body>
+</html>

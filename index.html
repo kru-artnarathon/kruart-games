@@ -3,205 +3,393 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kru Art Game HUB — ศูนย์รวมเกมการเรียนรู้ สังคมศึกษาและประวัติศาสตร์</title>
+  <title>ห้องเรียนเกม ครูอ๊าท — ศูนย์รวมเกมการเรียนรู้ สังคมศึกษา-ประวัติศาสตร์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #0c1220;
-      --bg-card: #151e32;
-      --bg-card-inner: #1d2942;
+      --bg-deep: #0b0f22;
+      --bg-grad-top: #1b1742;
+      --card-bg: #161d34;
+      --card-bg-2: #1c2542;
+      --card-locked: #13192c;
       --border: rgba(148, 163, 184, 0.16);
-      --border-active: rgba(56, 189, 248, 0.45);
-      --sky: #38bdf8;
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.16);
       --gold: #f59e0b;
-      --gold-light: #fde68a;
+      --gold-bright: #fcd34d;
+      --orange: #f97316;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --teal: #14b8a6;
+      --sky: #38bdf8;
+      --purple-soft: #a78bfa;
       --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --text-sub: #94a3b8;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
       margin: 0;
       font-family: 'Prompt', 'Sarabun', sans-serif;
-      background: radial-gradient(circle at top center, #172542 0%, #0b101d 60%, #080c16 100%);
+      background: radial-gradient(circle at 50% 0%, #241b52 0%, #11152c 42%, #090d1c 100%);
       color: var(--text-main);
       min-height: 100vh;
     }
 
-    .app-wrap {
-      max-width: 680px;
+    .wrap {
+      max-width: 640px;
       margin: 0 auto;
-      padding: 14px 14px 96px;
+      padding: 14px 14px 88px;
     }
 
-    /* Header */
-    .hero-card {
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 20px;
-      padding: 16px;
+    /* ===== HERO BANNER ===== */
+    .hero {
+      background: linear-gradient(155deg, rgba(46, 36, 98, 0.92) 0%, rgba(22, 27, 54, 0.95) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      border-radius: 22px;
+      padding: 20px 16px 18px;
+      text-align: center;
       margin-bottom: 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      position: relative;
+      overflow: hidden;
     }
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: -40% -20% auto -20%;
+      height: 140px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 13px;
+      border-radius: 999px;
       margin-bottom: 10px;
     }
-    .brand-title {
-      font-size: 1.22rem;
-      font-weight: 700;
-      color: #fff;
-      margin: 0 0 3px;
-      display: flex;
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      background: linear-gradient(90deg, #fffbeb 0%, #fde68a 55%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin: 0 auto 12px;
+      max-width: 420px;
+    }
+
+    .detect-pill {
+      display: inline-flex;
       align-items: center;
       gap: 7px;
-    }
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-    .btn-icon {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #bae6fd;
-      border-radius: 12px;
-      padding: 8px 11px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      color: #a7f3d0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
       font-family: inherit;
-      font-size: 0.76rem;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .detect-pill:active { transform: scale(0.97); }
+    .dot-live {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #34d399;
+      display: inline-block;
+    }
+
+    /* ===== STUDENT PROFILE & GAMIFICATION CARD ===== */
+    .profile-card {
+      background: linear-gradient(160deg, rgba(26, 35, 62, 0.96), rgba(18, 24, 45, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 20px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .avatar-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.38);
+    }
+    .avatar-box.registered {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.38);
+    }
+
+    .student-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .student-sub {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .btn-register {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .btn-icon:active { transform: scale(0.96); }
+    .btn-register:active { transform: scale(0.96); }
 
-    /* Stats Strip */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .stat-pill {
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      text-align: center;
-    }
-    .stat-num {
-      font-size: 1.04rem;
-      font-weight: 700;
-      color: var(--sky);
-    }
-    .stat-num.green { color: #34d399; }
-    .stat-num.gold { color: var(--gold-light); }
-    .stat-lbl {
-      font-size: 0.67rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Grade Tabs */
-    .grade-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-bottom: 14px;
-      position: sticky;
-      top: 8px;
-      z-index: 30;
-      background: rgba(12, 18, 32, 0.92);
-      backdrop-filter: blur(8px);
-      padding: 6px;
-      border-radius: 15px;
-      border: 1px solid var(--border);
-    }
-    .grade-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      border-radius: 11px;
-      padding: 8px 4px;
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: center;
-      line-height: 1.25;
-    }
-    .grade-tab span {
-      display: block;
-      font-size: 0.62rem;
-      font-weight: 400;
-      opacity: 0.85;
-    }
-    .grade-tab.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.18));
-      border-color: rgba(56, 189, 248, 0.55);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.16);
-    }
-
-    /* Section Header */
-    .section-head {
+    /* Rank progress */
+    .rank-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      padding: 0 2px;
+      font-size: 0.76rem;
+      margin-bottom: 6px;
       gap: 8px;
     }
-    .section-title {
-      font-size: 0.95rem;
+    .rank-label {
+      color: var(--gold-bright);
       font-weight: 700;
-      color: #e0f2fe;
     }
-    .section-count {
+    .rank-next {
+      color: #cbd5e1;
       font-size: 0.72rem;
-      color: #34d399;
-      background: var(--emerald-soft);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 3px 9px;
+    }
+    .rank-bar-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(15, 23, 42, 0.85);
       border-radius: 999px;
-      font-weight: 600;
-      white-space: nowrap;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      margin-bottom: 13px;
+    }
+    .rank-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #34d399);
+      border-radius: 999px;
+      transition: width 0.4s ease;
     }
 
-    /* Game Cards */
+    /* 3 Stat Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: rgba(11, 16, 33, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 13px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .stat-val.star { color: var(--gold-bright); }
+    .stat-val.done { color: var(--emerald-light); }
+    .stat-lbl {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    /* ===== GRADE TABS (4 COLUMNS) ===== */
+    .grade-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .grade-tab {
+      background: rgba(22, 29, 52, 0.88);
+      border: 1.5px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 10px 4px 9px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      color: #cbd5e1;
+      transition: all 0.2s;
+    }
+    .grade-tab:active { transform: scale(0.97); }
+    .grade-tab .g-num {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fff;
+      display: block;
+      line-height: 1.2;
+    }
+    .grade-tab .g-subj {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      display: block;
+      margin: 2px 0 5px;
+    }
+    .grade-tab .g-badge {
+      display: inline-block;
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #94a3b8;
+    }
+    .grade-tab .g-badge.has-live {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+    .grade-tab.active {
+      background: linear-gradient(170deg, rgba(66, 52, 24, 0.85), rgba(30, 35, 62, 0.96));
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.24);
+    }
+    .grade-tab.active .g-num { color: var(--gold-bright); }
+    .grade-tab.active .g-subj { color: #fde68a; }
+
+    /* ===== GRADE BANNER & SORT PILLS ===== */
+    .grade-banner {
+      background: linear-gradient(155deg, rgba(25, 34, 62, 0.92), rgba(18, 25, 48, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+    }
+    .gb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .gb-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .gb-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .gb-desc {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      line-height: 1.45;
+      margin: 0 0 11px;
+    }
+
+    .sort-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .sort-btn {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sort-btn.active {
+      background: rgba(20, 184, 166, 0.2);
+      border-color: rgba(45, 212, 191, 0.65);
+      color: #99f6e4;
+    }
+
+    /* ===== GAME CARDS ===== */
     .games-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+
     .game-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: var(--card-locked);
+      border: 1.5px solid rgba(148, 163, 184, 0.15);
       border-radius: 18px;
       padding: 14px;
-      position: relative;
-      transition: transform 0.18s, border-color 0.2s, box-shadow 0.2s;
+      transition: transform 0.16s, border-color 0.2s, box-shadow 0.2s;
     }
     .game-card.ready {
-      border-color: rgba(16, 185, 129, 0.42);
-      background: linear-gradient(180deg, #17233a 0%, #131c2f 100%);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(165deg, #1b2442 0%, #141b33 100%);
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(253, 224, 71, 0.15);
     }
-    .game-card.ready:hover {
-      transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.65);
+    .game-card.ready.passed {
+      border-color: rgba(16, 185, 129, 0.58);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(52, 211, 153, 0.18);
     }
 
-    .card-top {
+    .card-body {
       display: flex;
       gap: 12px;
       align-items: flex-start;
@@ -210,112 +398,131 @@
       width: 48px;
       height: 48px;
       border-radius: 14px;
-      background: var(--bg-card-inner);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       flex-shrink: 0;
     }
     .game-card.ready .card-icon {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.18));
-      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(249, 115, 22, 0.18));
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .game-card.ready.passed .card-icon {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.18));
+      border-color: rgba(52, 211, 153, 0.45);
     }
 
-    .card-meta { flex: 1; min-width: 0; }
-    .unit-row {
+    .card-content { flex: 1; min-width: 0; }
+    .card-head-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       flex-wrap: wrap;
     }
-    .unit-label {
+    .unit-tag {
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--sky);
     }
-    .status-chip {
-      font-size: 0.66rem;
+    .status-pill {
+      font-size: 0.65rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .chip-ready {
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-    }
-    .chip-locked {
+    .pill-soon {
       background: rgba(148, 163, 184, 0.14);
       color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .pill-live {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .pill-passed {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.5);
     }
 
-    .game-title {
+    .card-title {
+      margin: 0 0 4px;
       font-size: 1.02rem;
       font-weight: 700;
       color: #fff;
-      margin: 0 0 4px;
       line-height: 1.3;
     }
-    .game-desc {
-      font-size: 0.79rem;
-      color: var(--text-muted);
-      line-height: 1.48;
+    .card-desc {
       margin: 0 0 8px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.48;
+      opacity: 0.88;
     }
-    .tags-row {
+    .chips-row {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
       margin-bottom: 10px;
     }
-    .tag-pill {
-      font-size: 0.67rem;
-      padding: 2px 8px;
+    .chip {
+      font-size: 0.66rem;
+      padding: 2px 9px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.12);
       color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.15);
     }
 
-    .card-footer {
+    .card-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       padding-top: 10px;
       border-top: 1px solid rgba(148, 163, 184, 0.12);
     }
-    .file-hint {
-      font-size: 0.7rem;
-      color: #64748b;
-      font-family: monospace;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .foot-left {
+      font-size: 0.73rem;
+      color: #94a3b8;
+      min-width: 0;
     }
-    .score-badge {
+    .foot-ready-text {
+      color: var(--gold-bright);
+      font-weight: 500;
       font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
+    }
+    .foot-stars-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stars-display {
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+    .stars-display .dim { color: rgba(148, 163, 184, 0.35); }
+    .score-sub {
+      font-size: 0.71rem;
+      color: #a7f3d0;
+      font-weight: 600;
     }
 
-    .btn-play {
-      background: linear-gradient(135deg, #10b981, #059669);
+    .btn-enter {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
       color: #fff;
       border: none;
-      border-radius: 11px;
-      padding: 8px 15px;
+      border-radius: 12px;
+      padding: 9px 15px;
       font-family: inherit;
       font-size: 0.8rem;
       font-weight: 700;
@@ -323,77 +530,138 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 5px 14px rgba(234, 88, 12, 0.38);
+      flex-shrink: 0;
     }
-    .btn-play:active { transform: scale(0.96); }
-    .btn-locked {
+    .btn-enter:active { transform: scale(0.96); }
+    .btn-enter.replay {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 5px 14px rgba(16, 185, 129, 0.32);
+    }
+    .btn-wait {
       background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       color: #94a3b8;
-      border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 11px;
-      padding: 7px 12px;
+      padding: 8px 12px;
       font-family: inherit;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      cursor: not-allowed;
       white-space: nowrap;
+      cursor: not-allowed;
+      flex-shrink: 0;
     }
 
-    /* Footer */
-    .hub-footer {
-      text-align: center;
-      font-size: 0.72rem;
-      color: #64748b;
+    /* ===== FOOTER TEACHER BAR ===== */
+    .footer-area {
       margin-top: 22px;
+      text-align: center;
+    }
+    .btn-teacher-bar {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .footer-note {
+      font-size: 0.71rem;
+      color: #64748b;
       line-height: 1.5;
     }
 
-    /* Modal (Teacher Scanner & Standard Code) */
-    .modal-backdrop {
+    /* ===== MODALS ===== */
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(5, 9, 18, 0.86);
-      backdrop-filter: blur(4px);
+      background: rgba(5, 8, 18, 0.85);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
       z-index: 100;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: #131c31;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 18px;
-      padding: 16px;
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #141c33;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      border-radius: 20px;
+      padding: 18px 16px;
       width: 100%;
-      max-width: 500px;
-      max-height: 85vh;
+      max-width: 480px;
+      max-height: 88vh;
       overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      gap: 8px;
     }
     .modal-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #e0f2fe;
       margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #fff;
     }
-    .scan-group-title {
+    .btn-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* Student Form */
+    .form-group { margin-bottom: 11px; }
+    .form-label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+    .form-input {
+      width: 100%;
+      background: #0d1326;
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--gold); }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+    }
+
+    /* Scanner List */
+    .scan-group {
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--sky);
-      margin: 12px 0 6px;
+      margin: 13px 0 6px;
       padding-bottom: 4px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
     }
-    .scan-row {
+    .scan-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -402,225 +670,270 @@
       font-size: 0.76rem;
       border-bottom: 1px dashed rgba(148, 163, 184, 0.12);
     }
-    .scan-file-pill {
+    .scan-pill {
       font-family: monospace;
       font-size: 0.69rem;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.9);
       color: #bae6fd;
       padding: 3px 8px;
       border-radius: 8px;
       border: 1px solid rgba(56, 189, 248, 0.25);
       white-space: nowrap;
     }
-    .code-box {
-      background: #090e1a;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 10px;
+    .code-snippet {
+      background: #0b1021;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 11px;
       padding: 10px;
       font-family: monospace;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: #93c5fd;
       overflow-x: auto;
       white-space: pre;
-      margin: 8px 0 12px;
       line-height: 1.45;
+      margin: 8px 0 12px;
     }
-    .btn-full {
+
+    .btn-block {
       width: 100%;
       border: none;
       border-radius: 12px;
-      padding: 11px;
+      padding: 11px 14px;
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-    }
-    .btn-scan {
-      background: linear-gradient(135deg, #14b8a6, #0d9488);
-      color: #fff;
       margin-bottom: 8px;
+      color: #fff;
     }
-    .btn-danger-ghost {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-      font-size: 0.76rem;
-      padding: 8px;
+    .btn-block:active { transform: scale(0.98); }
+    .btn-teal { background: linear-gradient(135deg, #06b6d4, #0d9488); }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .btn-crimson {
+      background: rgba(153, 27, 27, 0.42);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
     }
   </style>
 </head>
 <body>
 
-<div class="app-wrap">
+<div class="wrap">
 
   <!-- HERO HEADER -->
-  <div class="hero-card">
-    <div class="hero-top">
-      <div>
-        <h1 class="brand-title">🎮 Kru Art Game HUB</h1>
-        <div class="brand-sub">
-          ศูนย์รวมเกมการเรียนรู้วิชาสังคมศึกษาและประวัติศาสตร์<br>
-          ครูนราธร แว่นแก้ว (ครูอ๊าท) • โรงเรียนปทุมธานี "นันทมุนีบำรุง"
+  <header class="hero">
+    <div class="hero-top-pill">ศูนย์รวมเกมการเรียนรู้ • สังคมศึกษา — ประวัติศาสตร์</div>
+    <h1 class="hero-title">ห้องเรียนเกม ครูอ๊าท</h1>
+    <p class="hero-sub">นายนราธร แว่นแก้ว • เลือกระดับชั้นแล้วเข้าพิชิตภารกิจได้เลย</p>
+    <button class="detect-pill" onclick="openTeacherModal()">
+      <span class="dot-live"></span>
+      <span id="detect-summary">Auto-Detect กำลังสแกนไฟล์เกมบนเว็บ...</span>
+    </button>
+  </header>
+
+  <!-- STUDENT PROFILE & GAMIFICATION CARD -->
+  <section class="profile-card">
+    <div class="profile-top">
+      <div class="profile-left">
+        <div class="avatar-box" id="student-avatar">📘</div>
+        <div>
+          <div class="student-name" id="student-name-display">ยังไม่ได้ลงชื่อนักเรียน</div>
+          <div class="student-sub" id="student-sub-display">แตะ "ลงชื่อ" ครั้งเดียว ใช้ได้ครบทุกเกม</div>
         </div>
       </div>
-      <button class="btn-icon" onclick="openScannerModal()">⚙️ สแกนไฟล์</button>
+      <button class="btn-register" id="btn-register-top" onclick="openStudentModal()">✏️ ลงชื่อ</button>
     </div>
 
-    <div class="stats-strip">
-      <div class="stat-pill">
-        <div class="stat-num green" id="stat-ready">0</div>
-        <div class="stat-lbl">เกมพร้อมเล่น</div>
+    <div class="rank-row">
+      <span class="rank-label" id="rank-label">ยศ: ผู้ใฝ่รู้</span>
+      <span class="rank-next" id="rank-next">อีก 5 ★ → นักปราชญ์ฝึกหัด</span>
+    </div>
+    <div class="rank-bar-track">
+      <div class="rank-bar-fill" id="rank-bar-fill"></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="stat-score">0</div>
+        <div class="stat-lbl">คะแนนสะสม</div>
       </div>
-      <div class="stat-pill">
-        <div class="stat-num" id="stat-played">0</div>
-        <div class="stat-lbl">ด่านที่เล่นแล้ว</div>
+      <div class="stat-box">
+        <div class="stat-val star" id="stat-stars">0 ★</div>
+        <div class="stat-lbl">ดาวที่เก็บได้</div>
       </div>
-      <div class="stat-pill">
-        <div class="stat-num gold" id="stat-avg">0%</div>
-        <div class="stat-lbl">คะแนนเฉลี่ย</div>
+      <div class="stat-box">
+        <div class="stat-val done" id="stat-cleared">0 / 0</div>
+        <div class="stat-lbl">ด่านที่พิชิตแล้ว</div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- GRADE TABS -->
-  <div class="grade-tabs" id="grade-tabs">
-    <button class="grade-tab active" data-grade="m4" onclick="switchGrade('m4')">
-      ม.4 <span>พระพุทธฯ</span>
+  <!-- 4-COLUMN GRADE TABS -->
+  <nav class="grade-tabs" id="grade-tabs">
+    <button class="grade-tab" data-grade="m1" onclick="switchGrade('m1')">
+      <span class="g-num">ม.1</span>
+      <span class="g-subj">ประวัติฯ</span>
+      <span class="g-badge" id="tab-badge-m1">เร็วๆ นี้</span>
     </button>
     <button class="grade-tab" data-grade="m2" onclick="switchGrade('m2')">
-      ม.2 <span>ประวัติฯ</span>
-    </button>
-    <button class="grade-tab" data-grade="m1" onclick="switchGrade('m1')">
-      ม.1 <span>ประวัติฯ</span>
+      <span class="g-num">ม.2</span>
+      <span class="g-subj">ประวัติฯ</span>
+      <span class="g-badge" id="tab-badge-m2">เร็วๆ นี้</span>
     </button>
     <button class="grade-tab" data-grade="m3" onclick="switchGrade('m3')">
-      ม.3 <span>ประวัติฯ</span>
+      <span class="g-num">ม.3</span>
+      <span class="g-subj">ประวัติฯ</span>
+      <span class="g-badge" id="tab-badge-m3">เร็วๆ นี้</span>
     </button>
-  </div>
+    <button class="grade-tab" data-grade="m4" onclick="switchGrade('m4')">
+      <span class="g-num">ม.4</span>
+      <span class="g-subj">พุทธฯ</span>
+      <span class="g-badge" id="tab-badge-m4">เร็วๆ นี้</span>
+    </button>
+  </nav>
 
-  <!-- ACTIVE GRADE SECTION -->
-  <div class="section-head">
-    <div class="section-title" id="section-title">ม.4 — วิชาสังคมศึกษา (พระพุทธศาสนา) ม.4</div>
-    <div class="section-count" id="section-count">กำลังสแกน...</div>
-  </div>
+  <!-- GRADE BANNER & SORT CONTROLS -->
+  <section class="grade-banner">
+    <div class="gb-top">
+      <h2 class="gb-title" id="gb-title">วิชาสังคมศึกษา (พระพุทธศาสนา) ม.4</h2>
+      <span class="gb-pill" id="gb-pill">เปิดเล่น 0/6 ด่าน</span>
+    </div>
+    <p class="gb-desc" id="gb-desc"></p>
+    <div class="sort-row">
+      <button class="sort-btn active" id="sort-recommended" onclick="setSortMode('recommended')">★ แนะนำ (พร้อมเล่นขึ้นก่อน)</button>
+      <button class="sort-btn" id="sort-unit" onclick="setSortMode('unit')">📑 เรียงตามหน่วยเรียน</button>
+    </div>
+  </section>
 
-  <div class="games-list" id="games-list"></div>
+  <!-- GAMES LIST -->
+  <main class="games-list" id="games-list"></main>
 
-  <div class="hub-footer">
-    ระบบสแกนไฟล์เกมอัตโนมัติ (GitHub Pages Ready)<br>
-    คะแนนของนักเรียนจะถูกบันทึกอัตโนมัติในเครื่องผ่าน LocalStorage
+  <!-- FOOTER -->
+  <footer class="footer-area">
+    <button class="btn-teacher-bar" onclick="openTeacherModal()">⚙️ จัดการระบบ / สแกนไฟล์เกม (สำหรับครู)</button>
+    <div class="footer-note">
+      โรงเรียนปทุมธานี "นันทมุนีบำรุง" • ข้อมูลชื่อและคะแนนบันทึกอัตโนมัติในเครื่องนี้
+    </div>
+  </footer>
+
+</div>
+
+<!-- MODAL 1: STUDENT REGISTRATION -->
+<div class="modal-bg" id="modal-student" onclick="if(event.target===this) closeStudentModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 class="modal-title">✏️ ลงชื่อนักเรียนเข้าห้องเรียนเกม</h3>
+      <button class="btn-close" onclick="closeStudentModal()">✕ ปิด</button>
+    </div>
+    <form onsubmit="saveStudentProfile(event)">
+      <div class="form-group">
+        <label class="form-label" for="inp-name">ชื่อ - นามสกุล</label>
+        <input class="form-input" id="inp-name" type="text" placeholder="เช่น นายสมชาย ใจดี" required />
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="inp-room">ระดับชั้น / ห้อง</label>
+          <input class="form-input" id="inp-room" type="text" placeholder="เช่น ม.4/1 หรือ ม.2/3" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inp-no">เลขที่</label>
+          <input class="form-input" id="inp-no" type="number" min="1" max="60" placeholder="เช่น 12" required />
+        </div>
+      </div>
+      <button type="submit" class="btn-block btn-amber" style="margin-top:6px;">💾 บันทึกข้อมูลนักเรียน</button>
+    </form>
   </div>
 </div>
 
-<!-- TEACHER SCANNER & STANDARD CODE MODAL -->
-<div class="modal-backdrop" id="modal-scanner" onclick="if(event.target===this) closeScannerModal()">
-  <div class="modal-box">
+<!-- MODAL 2: TEACHER SCANNER & DEV TOOLS -->
+<div class="modal-bg" id="modal-teacher" onclick="if(event.target===this) closeTeacherModal()">
+  <div class="modal-card">
     <div class="modal-head">
       <h3 class="modal-title">🔎 สถานะไฟล์เกมทั้งหมดใน HUB</h3>
-      <button class="btn-icon" style="padding:4px 10px;" onclick="closeScannerModal()">✕ ปิด</button>
+      <button class="btn-close" onclick="closeTeacherModal()">✕ ปิด</button>
     </div>
 
-    <div id="scan-protocol-note" style="display:none; font-size:0.72rem; color:#fde68a; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.35); border-radius:9px; padding:7px 9px; margin-bottom:8px;">
-      ℹ️ กำลังเปิดไฟล์แบบออฟไลน์ในเครื่อง ระบบแสดงรายชื่อเกมที่อัปแล้วเป็นค่าเริ่มต้น (เมื่อเปิดผ่าน GitHub Pages จะสแกนไฟล์จริงอัตโนมัติทุกไฟล์)
+    <div id="local-mode-note" style="display:none; font-size:0.72rem; color:#fde68a; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.35); border-radius:10px; padding:8px 10px; margin-bottom:10px;">
+      ℹ️ เปิดแบบออฟไลน์ในเครื่อง: แสดงเกมที่อัปโหลดแล้วเป็นค่าเริ่มต้น (เมื่อเปิดผ่าน GitHub Pages ระบบ Auto-Detect จะสแกนไฟล์จริงทุกไฟล์อัตโนมัติ)
     </div>
 
-    <div id="scanner-list"></div>
+    <div id="scanner-body"></div>
 
     <div style="margin-top:14px; font-size:0.77rem; font-weight:700; color:#e2e8f0;">
       โค้ดมาตรฐานสำหรับส่งคะแนนจากเกมลูกกลับหน้า HUB:
     </div>
-    <div class="code-box" id="std-code">const p = JSON.parse(localStorage.getItem('kruart_hub_progress') || '{}');
+    <div class="code-snippet">const p = JSON.parse(localStorage.getItem('kruart_hub_progress') || '{}');
 p['STAGE_ID'] = {
   score: Math.max(p['STAGE_ID']?.score || 0, SCORE),
-  maxScore: 100,
+  stars: Math.max(p['STAGE_ID']?.stars || 0, STARS),
   passed: true
 };
 localStorage.setItem('kruart_hub_progress', JSON.stringify(p));</div>
 
-    <button class="btn-full btn-scan" onclick="rescanFiles()">🔄 สแกนหาไฟล์เกมใหม่อีกครั้ง</button>
-    <button class="btn-full btn-danger-ghost" onclick="resetProgress()">🗑️ ล้างสถิติคะแนนที่บันทึกไว้ในเครื่องนี้</button>
+    <button class="btn-block btn-teal" onclick="rescanAll()">🔄 สแกนหาไฟล์เกมใหม่อีกครั้ง</button>
+    <button class="btn-block btn-amber" onclick="simulateDemoScores()">🧪 จำลองคะแนนทดสอบ (ม.2 เอเชียใต้ + ม.4 ธรรมทูต/พุทธพจน์)</button>
+    <button class="btn-block btn-crimson" onclick="clearAllData()">🗑️ ล้างคะแนนและชื่อในเครื่องนี้</button>
   </div>
 </div>
 
 <script>
-/* ================= CURRICULUM & GAMES CATALOG ================= */
+/* ================= CURRICULUM DATA ================= */
 const GRADES = {
-  m4: {
-    label: 'ม.4 — วิชาสังคมศึกษา (พระพุทธศาสนา) ม.4',
+  m1: {
+    title: 'วิชาประวัติศาสตร์ ม.1',
+    shortTitle: 'ม.1 — วิชาประวัติศาสตร์ ม.1',
+    desc: 'เวลา ศักราช และยุคสมัย • พัฒนาการอาณาจักรสุโขทัย • ภูมิปัญญาและวัฒนธรรมสุโขทัย',
     games: [
       {
-        stageId: 'm4_u1_dhammaduta',
-        unit: 'หน่วยที่ 1 พุทธประวัติและสาวก',
-        title: 'ธรรมทูตแห่งชมพูทวีป (Dhammaduta V4)',
-        desc: 'บอร์ดเกมบทบาทสมมติเผยแผ่ธรรม 5 เมืองสำคัญ เรียนรู้พุทธประวัติและวิเคราะห์หลักธรรม-ธรรมคู่ปรับ',
-        tags: ['พุทธประวัติ 5 เมือง', 'วิเคราะห์หลักธรรม', 'บอร์ดเกมห้องเรียน'],
-        icon: '☸️',
-        file: 'm4_u1_dhammaduta.html',
-        knownLive: true
-      },
-      {
-        stageId: 'm4_u2_dharma_er',
-        unit: 'หน่วยที่ 2 หลักธรรม (อริยสัจ 4)',
-        title: 'คลินิกแก้ทุกข์ (Dharma ER)',
-        desc: 'วิเคราะห์ปัญหาชีวิตตามกรอบอริยสัจ 4 ทุกข์ สมุทัย นิโรธ มรรค เพื่อจ่ายยาธรรมะให้ตรงอาการ',
-        tags: ['อริยสัจ 4', 'วิเคราะห์ปัญหา'],
-        icon: '🩺',
-        file: 'm4_u2_dharma_er.html',
+        stageId: 'm1_u1',
+        altIds: ['m1_unit1', 'chrono_pocket_m1'],
+        unit: 'หน่วยที่ 1 เวลา ศักราช และยุคสมัย',
+        title: 'ภารกิจข้ามกาลเวลา (Chrono Pocket)',
+        desc: 'การเทียบศักราช พ.ศ. ค.ศ. ม.ศ. จ.ศ. ร.ศ. และเกณฑ์การแบ่งยุคสมัยทางประวัติศาสตร์',
+        tags: ['เทียบศักราช', 'ยุคสมัยประวัติศาสตร์'],
+        icon: '⏳',
+        file: 'm1_u1.html',
+        altFiles: ['m1_unit1.html', 'chrono_pocket_m1.html'],
         knownLive: false
       },
       {
-        stageId: 'm4_u2_sorter',
-        unit: 'หน่วยที่ 2 หลักธรรมหมวดจำแนก',
-        title: 'สายพานแยกธรรม (Dharma Sorter)',
-        desc: 'แยกแยะขันธ์ 5 นิยาม 5 ไตรลักษณ์ และโลกธรรม 8 ความเร็วสูง ฝึกความแม่นยำหมวดธรรม',
-        tags: ['ขันธ์ 5', 'นิยาม 5', 'ไตรลักษณ์'],
-        icon: '⚙️',
-        file: 'm4_u2_sorter.html',
+        stageId: 'm1_u2',
+        altIds: ['m1_unit2'],
+        unit: 'หน่วยที่ 2 พัฒนาการอาณาจักรสุโขทัย',
+        title: 'พ่อขุนและอาณาจักรสุโขทัย',
+        desc: 'การสถาปนา การปกครองแบบพ่อปกครองลูก และเศรษฐกิจการค้าเสรีสมัยสุโขทัย',
+        tags: ['สุโขทัย', 'พ่อปกครองลูก'],
+        icon: '🏯',
+        file: 'm1_u2.html',
+        altFiles: ['m1_unit2.html'],
         knownLive: false
       },
       {
-        stageId: 'm4_pali_code',
-        altIds: ['pali_code', 'm4_u3_pali_code'],
-        unit: 'หน่วยที่ 3 พุทธศาสนสุภาษิต',
-        title: 'ถอดรหัสพุทธพจน์ (Pali Codebreaker)',
-        desc: 'ทบทวนคำแปล ความหมาย และการประยุกต์ใช้พุทธศาสนสุภาษิต ม.4 พร้อมโหมดฝึกซ้อมและทดสอบ',
-        tags: ['พุทธศาสนสุภาษิต', 'จำ-เข้าใจ-นำไปใช้'],
-        icon: '📜',
-        file: 'm4_pali_code.html',
-        knownLive: true
-      },
-      {
-        stageId: 'm4_u4_ceremony',
-        unit: 'หน่วยที่ 4 ศาสนพิธีและวันสำคัญ',
-        title: 'ออแกไนซ์งานบุญ (Ceremony Master)',
-        desc: 'จำลองการจัดโต๊ะหมู่บูชา เรียงลำดับพิธีสงฆ์ และเลือกจำนวนพระให้ถูกต้องตามประเภทงาน',
-        tags: ['ศาสนพิธี', 'วันสำคัญ'],
-        icon: '🪷',
-        file: 'm4_u4_ceremony.html',
-        knownLive: false
-      },
-      {
-        stageId: 'm4_u5_mind_guard',
-        unit: 'หน่วยที่ 5 บริหารจิตและเจริญปัญญา',
-        title: 'ดักจับนิวรณ์ (Mind Guard)',
-        desc: 'ฝึกกำหนดรู้นิวรณ์ 5 แยกแยะอกุศลจิตออกจากสติและกุศลจิตตามแนวสติปัฏฐาน',
-        tags: ['นิวรณ์ 5', 'สติปัฏฐาน'],
-        icon: '🧘',
-        file: 'm4_u5_mind_guard.html',
+        stageId: 'm1_u3',
+        altIds: ['m1_unit3'],
+        unit: 'หน่วยที่ 3 ภูมิปัญญาและวัฒนธรรมสุโขทัย',
+        title: 'มรดกโลกสุโขทัย',
+        desc: 'ลายสือไทย เครื่องสังคโลก ระบบชลประทานสรีดภงส์ และศิลปกรรมสุโขทัย',
+        tags: ['ลายสือไทย', 'เครื่องสังคโลก'],
+        icon: '🏺',
+        file: 'm1_u3.html',
+        altFiles: ['m1_unit3.html'],
         knownLive: false
       }
     ]
   },
 
   m2: {
-    label: 'ม.2 — วิชาประวัติศาสตร์ ม.2',
+    title: 'วิชาประวัติศาสตร์ ม.2 (ครบ 9 หน่วย)',
+    shortTitle: 'ม.2 — วิชาประวัติศาสตร์ ม.2',
+    desc: 'หลักฐานประวัติศาสตร์ • อยุธยา–ธนบุรี • พัฒนาการเอเชีย 4 ภูมิภาค • อารยธรรมโบราณ',
     games: [
       {
         stageId: 'm2_u1',
         unit: 'หน่วยที่ 1 หลักฐานทางประวัติศาสตร์',
         title: 'นักสืบหลักฐานอยุธยา',
-        desc: 'จำแนกหลักฐานชั้นต้น-ชั้นรอง การประเมินคุณค่า และการตีความหลักฐานทางประวัติศาสตร์',
-        tags: ['วิธีการทางประวัติศาสตร์', 'การประเมินหลักฐาน'],
+        desc: 'จำแนกหลักฐานชั้นต้น–ชั้นรอง การประเมินคุณค่า และการตีความหลักฐานทางประวัติศาสตร์',
+        tags: ['วิธีการทางประวัติศาสตร์', 'ประเมินหลักฐาน'],
         icon: '🔍',
         file: 'm2_u1.html',
         knownLive: false
@@ -629,7 +942,7 @@ const GRADES = {
         stageId: 'm2_u2',
         unit: 'หน่วยที่ 2 การสถาปนาและการปกครองอยุธยา',
         title: 'บัญชาการกรุงศรีอยุธยา',
-        desc: 'การสถาปนากรุงศรีอยุธยา การปฏิรูปการปกครองจตุสดมภ์ สมุหนายก-สมุหกลาโหม และการเสียกรุง',
+        desc: 'การสถาปนา การปกครองจตุสดมภ์ สมุหนายก–สมุหกลาโหม และการเสียกรุงศรีอยุธยา',
         tags: ['การปกครองอยุธยา', 'จตุสดมภ์'],
         icon: '🏰',
         file: 'm2_u2.html',
@@ -639,7 +952,7 @@ const GRADES = {
         stageId: 'm2_u3',
         unit: 'หน่วยที่ 3 สังคมและเศรษฐกิจอยุธยา',
         title: 'ตลาดหลวงพระคลังสินค้า',
-        desc: 'โครงสร้างสังคมระบบศักดินา การค้าผูกขาดของพระคลังสินค้า รายได้และรายจ่ายของแผ่นดิน',
+        desc: 'โครงสร้างสังคมระบบศักดินา การค้าผูกขาดของพระคลังสินค้า รายได้และรายจ่ายแผ่นดิน',
         tags: ['ศักดินา', 'พระคลังสินค้า'],
         icon: '⛵',
         file: 'm2_u3.html',
@@ -659,7 +972,7 @@ const GRADES = {
         stageId: 'm2_u5',
         unit: 'หน่วยที่ 5 พัฒนาการสมัยธนบุรี',
         title: 'กอบกู้เอกราชกรุงธนบุรี',
-        desc: 'การกอบกู้เอกราช การปราบปรามชุมนุมต่างๆ การฟื้นฟูบ้านเมือง เศรษฐกิจ และสังคมสมัยธนบุรี',
+        desc: 'การกอบกู้เอกราช ปราบปรามชุมนุมต่างๆ การฟื้นฟูบ้านเมือง สังคม และเศรษฐกิจธนบุรี',
         tags: ['กรุงธนบุรี', 'พระเจ้าตากสิน'],
         icon: '⚔️',
         file: 'm2_u5.html',
@@ -667,7 +980,7 @@ const GRADES = {
       },
       {
         stageId: 'm2_u6',
-        unit: 'หน่วยที่ 6 ภูมิปัญญาและวัฒนธรรมอยุธยา-ธนบุรี',
+        unit: 'หน่วยที่ 6 ภูมิปัญญาและวัฒนธรรมอยุธยา–ธนบุรี',
         title: 'หอศิลป์ภูมิปัญญาไทย',
         desc: 'ศิลปกรรม สถาปัตยกรรม วรรณกรรม และภูมิปัญญาสำคัญสมัยอยุธยาและธนบุรี',
         tags: ['ภูมิปัญญาไทย', 'วัฒนธรรม'],
@@ -677,7 +990,7 @@ const GRADES = {
       },
       {
         stageId: 'm2_u7',
-        unit: 'หน่วยที่ 7 บุคคลสำคัญอยุธยา-ธนบุรี',
+        unit: 'หน่วยที่ 7 บุคคลสำคัญอยุธยา–ธนบุรี',
         title: 'ทำเนียบวีรชนและบุคคลสำคัญ',
         desc: 'วิเคราะห์บทบาทและพระราชกรณียกิจของบุคคลสำคัญสมัยอยุธยาและธนบุรี',
         tags: ['บุคคลสำคัญ', 'วีรกรรม'],
@@ -687,32 +1000,44 @@ const GRADES = {
       },
       {
         stageId: 'm2_u8_east',
-        unit: 'หน่วยที่ 8 พัฒนาการภูมิภาคเอเชีย (เอเชียตะวันออก)',
+        altIds: ['east_asia', 'm2_east'],
+        unit: 'หน่วยที่ 8 พัฒนาการเอเชีย (เอเชียตะวันออก)',
         title: 'ตะลุยเอเชียตะวันออก (East Asia)',
-        desc: 'เรียนรู้ภูมิศาสตร์ พัฒนาการทางประวัติศาสตร์ สังคม และเศรษฐกิจของจีน ญี่ปุ่น และเกาหลี',
-        tags: ['เอเชียตะวันออก', 'จีน-ญี่ปุ่น-เกาหลี'],
+        desc: 'ภูมิประเทศ ประวัติศาสตร์ สังคม และเศรษฐกิจของจีน ญี่ปุ่น และเกาหลี',
+        tags: ['เอเชียตะวันออก', 'จีน–ญี่ปุ่น–เกาหลี'],
         icon: '🏯',
         file: 'm2_u8_east.html',
         knownLive: true
       },
       {
         stageId: 'm2_u8_south',
-        unit: 'หน่วยที่ 8 พัฒนาการภูมิภาคเอเชีย (เอเชียใต้)',
+        altIds: ['south_asia', 'bharat_pocket_m2', 'm2_south'],
+        unit: 'หน่วยที่ 8 พัฒนาการเอเชีย (เอเชียใต้)',
         title: 'ตะลุยภารตะ เอเชียใต้ (South Asia)',
-        desc: 'ภูมิประเทศ พัฒนาการทางประวัติศาสตร์ อารยธรรมลุ่มแม่น้ำสินธุ สังคมและเศรษฐกิจเอเชียใต้',
-        tags: ['เอเชียใต้', 'อินเดีย-ภารตะ'],
+        desc: 'ภูมิประเทศ ประวัติศาสตร์ อารยธรรมลุ่มแม่น้ำสินธุ สังคมและเศรษฐกิจเอเชียใต้',
+        tags: ['เอเชียใต้', 'อินเดีย–ภารตะ'],
         icon: '🕌',
         file: 'm2_u8_south.html',
         knownLive: true
       },
       {
         stageId: 'm2_u8_west',
-        unit: 'หน่วยที่ 8 พัฒนาการภูมิภาคเอเชีย (เอเชียตะวันตกและกลาง)',
-        title: 'เส้นทางสายไหมและตะวันออกกลาง',
-        desc: 'พัฒนาการด้านการเมือง เศรษฐกิจ และวัฒนธรรมของภูมิภาคเอเชียตะวันตกเฉียงใต้และเอเชียกลาง',
-        tags: ['เอเชียตะวันตก', 'เอเชียกลาง'],
+        unit: 'หน่วยที่ 8 พัฒนาการเอเชีย (เอเชียตะวันตก)',
+        title: 'ดินแดนตะวันออกกลาง (West Asia)',
+        desc: 'พัฒนาการด้านการเมือง เศรษฐกิจ ศาสนา และวัฒนธรรมของภูมิภาคเอเชียตะวันตกเฉียงใต้',
+        tags: ['เอเชียตะวันตก', 'ตะวันออกกลาง'],
         icon: '🐪',
         file: 'm2_u8_west.html',
+        knownLive: false
+      },
+      {
+        stageId: 'm2_u8_central',
+        unit: 'หน่วยที่ 8 พัฒนาการเอเชีย (เอเชียกลาง)',
+        title: 'เส้นทางสายไหมเอเชียกลาง (Central Asia)',
+        desc: 'ภูมิศาสตร์ ประวัติศาสตร์ และบทบาทการค้าบนเส้นทางสายไหมของกลุ่มประเทศเอเชียกลาง',
+        tags: ['เอเชียกลาง', 'เส้นทางสายไหม'],
+        icon: '🐎',
+        file: 'm2_u8_central.html',
         knownLive: false
       },
       {
@@ -728,84 +1053,158 @@ const GRADES = {
     ]
   },
 
-  m1: {
-    label: 'ม.1 — วิชาประวัติศาสตร์ ม.1',
-    games: [
-      {
-        stageId: 'm1_u1',
-        unit: 'หน่วยที่ 1 เวลา ศักราช และยุคสมัย',
-        title: 'ภารกิจข้ามกาลเวลา (Chrono Quest)',
-        desc: 'การเทียบศักราช พ.ศ. ค.ศ. ม.ศ. จ.ศ. ร.ศ. และเกณฑ์การแบ่งยุคสมัยทางประวัติศาสตร์',
-        tags: ['เทียบศักราช', 'ยุคสมัยประวัติศาสตร์'],
-        icon: '⏳',
-        file: 'm1_u1.html',
-        knownLive: false
-      },
-      {
-        stageId: 'm1_u2',
-        unit: 'หน่วยที่ 2 พัฒนาการอาณาจักรสุโขทัย',
-        title: 'พ่อขุนและอาณาจักรสุโขทัย',
-        desc: 'การสถาปนา การปกครองแบบพ่อปกครองลูก และเศรษฐกิจการค้าเสรีสมัยสุโขทัย',
-        tags: ['สุโขทัย', 'พ่อปกครองลูก'],
-        icon: '🏯',
-        file: 'm1_u2.html',
-        knownLive: false
-      },
-      {
-        stageId: 'm1_u3',
-        unit: 'หน่วยที่ 3 ภูมิปัญญาและวัฒนธรรมสุโขทัย',
-        title: 'มรดกโลกสุโขทัย',
-        desc: 'ลายสือไทย เครื่องสังคโลก ระบบชลประทานสรีดภงส์ และศิลปกรรมสุโขทัย',
-        tags: ['ลายสือไทย', 'เครื่องสังคโลก'],
-        icon: '🏺',
-        file: 'm1_u3.html',
-        knownLive: false
-      }
-    ]
-  },
-
   m3: {
-    label: 'ม.3 — วิชาประวัติศาสตร์ ม.3',
+    title: 'วิชาประวัติศาสตร์ ม.3',
+    shortTitle: 'ม.3 — วิชาประวัติศาสตร์ ม.3',
+    desc: 'รัตนโกสินทร์ตอนต้น–ปฏิรูปประเทศ • เปลี่ยนแปลงการปกครอง 2475 • สงครามโลกและโลกยุคใหม่',
     games: [
       {
         stageId: 'm3_unit1',
+        altIds: ['m3_u1'],
         unit: 'หน่วยที่ 1 รัตนโกสินทร์ตอนต้น–ปฏิรูปประเทศ',
         title: 'สร้างชาติรัตนโกสินทร์',
-        desc: 'พัฒนาการกรุงรัตนโกสินทร์ การรับมือลัทธิจักรวรรดินิยม และการปฏิรูปบ้านเมืองสมัย ร.5',
+        desc: 'พัฒนาการกรุงรัตนโกสินทร์ การรับมือจักรวรรดินิยม และการปฏิรูปบ้านเมืองสมัย ร.5',
         tags: ['รัตนโกสินทร์', 'ปฏิรูปประเทศ'],
         icon: '🏛️',
         file: 'm3_unit1.html',
+        altFiles: ['m3_u1.html'],
         knownLive: false
       },
       {
         stageId: 'm3_unit2',
+        altIds: ['m3_u2'],
         unit: 'หน่วยที่ 2 การเปลี่ยนแปลงการปกครอง 2475',
         title: 'เส้นทางประชาธิปไตย 2475',
         desc: 'สาเหตุ เหตุการณ์ และพัฒนาการการเมืองการปกครองไทยหลัง พ.ศ. 2475',
         tags: ['2475', 'ประชาธิปไตย'],
         icon: '⚖️',
         file: 'm3_unit2.html',
+        altFiles: ['m3_u2.html'],
         knownLive: false
       },
       {
         stageId: 'm3_unit3',
+        altIds: ['m3_u3'],
         unit: 'หน่วยที่ 3 สงครามโลกและระเบียบโลกยุคใหม่',
         title: 'ประวัติศาสตร์โลกยุคใหม่',
-        desc: 'สงครามโลกครั้งที่ 1–2 สงครามเย็น และความร่วมมือระหว่างประเทศในยุคโลกาภิวัตน์',
+        desc: 'สงครามโลกครั้งที่ 1–2 สงครามเย็น และความร่วมมือระหว่างประเทศยุคโลกาภิวัตน์',
         tags: ['สงครามโลก', 'สงครามเย็น'],
         icon: '🌐',
         file: 'm3_unit3.html',
+        altFiles: ['m3_u3.html'],
+        knownLive: false
+      }
+    ]
+  },
+
+  m4: {
+    title: 'วิชาสังคมศึกษา (พระพุทธศาสนา) ม.4',
+    shortTitle: 'ม.4 — วิชาสังคมศึกษา (พระพุทธศาสนา) ม.4',
+    desc: 'พุทธประวัติและสาวก • หลักธรรมอริยสัจ 4 และหมวดจำแนก • พุทธศาสนสุภาษิต • ศาสนพิธี • บริหารจิต',
+    games: [
+      {
+        stageId: 'm4_u1_dhammaduta',
+        altIds: ['m4_detective', 'dhammaduta'],
+        unit: 'หน่วยที่ 1 พุทธประวัติและสาวก',
+        title: 'ธรรมทูตแห่งชมพูทวีป (Dhammaduta V4)',
+        desc: 'บอร์ดเกมบทบาทสมมติเผยแผ่ธรรม 5 เมืองสำคัญ เรียนรู้พุทธประวัติและวิเคราะห์หลักธรรม–ธรรมคู่ปรับ',
+        tags: ['พุทธประวัติ 5 เมือง', 'วิเคราะห์หลักธรรม', 'บอร์ดเกมห้องเรียน'],
+        icon: '☸️',
+        file: 'm4_u1_dhammaduta.html',
+        altFiles: ['m4_detective.html'],
+        knownLive: true
+      },
+      {
+        stageId: 'm4_u2_dharma_er',
+        altIds: ['m4_dharma_er'],
+        unit: 'หน่วยที่ 2 หลักธรรม (อริยสัจ 4)',
+        title: 'คลินิกแก้ทุกข์ (Dharma ER)',
+        desc: 'วิเคราะห์เคสปัญหาวัยรุ่น ระบุสมุทัยและจ่ายยาหลักธรรมให้ทันเวลาตามกรอบอริยสัจ 4',
+        tags: ['อริยสัจ 4', 'วิเคราะห์เคส'],
+        icon: '🏥',
+        file: 'm4_u2_dharma_er.html',
+        altFiles: ['m4_dharma_er.html'],
+        knownLive: false
+      },
+      {
+        stageId: 'm4_u2_sorter',
+        altIds: ['m4_sorter'],
+        unit: 'หน่วยที่ 2 หลักธรรมหมวดจำแนก',
+        title: 'สายพานแยกธรรม (Dharma Sorter)',
+        desc: 'แยกแยะขันธ์ 5 นิยาม 5 ไตรลักษณ์ และโลกธรรม 8 ความเร็วสูง ฝึกความแม่นยำหมวดธรรม',
+        tags: ['ขันธ์ 5', 'นิยาม 5', 'ไตรลักษณ์'],
+        icon: '⚙️',
+        file: 'm4_u2_sorter.html',
+        altFiles: ['m4_sorter.html'],
+        knownLive: false
+      },
+      {
+        stageId: 'm4_pali_code',
+        altIds: ['pali_code', 'm4_u3_pali_code'],
+        unit: 'หน่วยที่ 3 พุทธศาสนสุภาษิต',
+        title: 'ถอดรหัสพุทธพจน์ (Pali Codebreaker)',
+        desc: 'ครบ 10 พุทธพจน์ (4 ข้อหลัก ม.4 + 6 ข้อควรรู้) คลังสุ่ม 90 ข้อ มีโหมดฝึกซ้อมและบัตรคะแนน PNG',
+        tags: ['จำ • เข้าใจ • นำไปใช้', '90 ข้อสุ่ม'],
+        icon: '📜',
+        file: 'm4_pali_code.html',
+        altFiles: ['m4_u3_pali_code.html'],
+        knownLive: true
+      },
+      {
+        stageId: 'm4_u4_ceremony',
+        altIds: ['m4_ceremony'],
+        unit: 'หน่วยที่ 4 ศาสนพิธีและวันสำคัญ',
+        title: 'ออแกไนซ์งานบุญ (Ceremony Master)',
+        desc: 'จำลองการจัดโต๊ะหมู่บูชา เรียงลำดับพิธีสงฆ์ และเลือกจำนวนพระให้ถูกประเภทงาน',
+        tags: ['ศาสนพิธี', 'วันสำคัญ'],
+        icon: '🪷',
+        file: 'm4_u4_ceremony.html',
+        altFiles: ['m4_ceremony.html'],
+        knownLive: false
+      },
+      {
+        stageId: 'm4_u5_mind_guard',
+        altIds: ['m4_mind_guard'],
+        unit: 'หน่วยที่ 5 บริหารจิตและเจริญปัญญา',
+        title: 'ดักจับนิวรณ์ (Mind Guard)',
+        desc: 'ฝึกกำหนดรู้นิวรณ์ 5 แยกแยะอกุศลจิตออกจากสติและกุศลจิตตามแนวสติปัฏฐาน',
+        tags: ['นิวรณ์ 5', 'สติปัฏฐาน'],
+        icon: '🧘',
+        file: 'm4_u5_mind_guard.html',
+        altFiles: ['m4_mind_guard.html'],
         knownLive: false
       }
     ]
   }
 };
 
-/* ================= HUB STATE & SCANNER ================= */
+/* ================= RANK TIERS ================= */
+const RANKS = [
+  { name: 'ผู้ใฝ่รู้', minStars: 0 },
+  { name: 'นักปราชญ์ฝึกหัด', minStars: 5 },
+  { name: 'นักคิดชมพูทวีป', minStars: 10 },
+  { name: 'จอมปราชญ์สังคมฯ', minStars: 18 },
+  { name: 'ปรมาจารย์สังคมศึกษา', minStars: 30 }
+];
+
+/* ================= STATE ================= */
 let activeGrade = localStorage.getItem('kruart_hub_tab') || 'm4';
 if (!GRADES[activeGrade]) activeGrade = 'm4';
-let fileStatusMap = {}; // filename -> boolean (exists)
+let sortMode = localStorage.getItem('kruart_hub_sort') || 'recommended';
 const isLocalFile = location.protocol === 'file:';
+
+// resolvedFileMap[stageId] = matched live filename OR null
+let resolvedFileMap = {};
+
+/* ================= STORAGE HELPERS ================= */
+function getStudent() {
+  try {
+    const raw = localStorage.getItem('kruart_hub_student') || localStorage.getItem('kruart_student_profile');
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
 
 function getProgress() {
   try {
@@ -815,180 +1214,375 @@ function getProgress() {
   }
 }
 
-function getGameProgress(game, progressObj) {
-  if (progressObj[game.stageId]) return progressObj[game.stageId];
-  if (game.altIds) {
-    for (const id of game.altIds) {
-      if (progressObj[id]) return progressObj[id];
+function getGameRecord(game, progressObj) {
+  const candidates = [game.stageId, ...(game.altIds || [])];
+  let best = null;
+  for (const key of candidates) {
+    const rec = progressObj[key];
+    if (rec && typeof rec === 'object') {
+      if (!best || (Number(rec.score) || 0) > (Number(best.score) || 0)) {
+        best = rec;
+      }
     }
   }
-  return null;
+  return best;
 }
 
-async function checkFileExists(filename, knownLive) {
-  if (isLocalFile) {
-    return !!knownLive;
+function computeStars(rec) {
+  if (!rec) return 0;
+  if (typeof rec.stars === 'number' && rec.stars > 0) {
+    return Math.min(3, Math.max(1, Math.round(rec.stars)));
   }
+  const score = Number(rec.score) || 0;
+  const maxS = Number(rec.maxScore) || 0;
+  if (score <= 0 && !rec.passed) return 0;
+  if (maxS > 0) {
+    const pct = (score / maxS) * 100;
+    if (pct >= 80) return 3;
+    if (pct >= 60) return 2;
+    return 1;
+  }
+  // When maxScore isn't provided (e.g. high-point runner/quiz games like 1,200 pts or 0-100 scale)
+  if (score >= 80) return score >= 1000 ? 3 : (score >= 85 ? 3 : 2);
+  if (score >= 50) return 2;
+  return 1;
+}
+
+/* ================= AUTO-DETECT SCANNER ================= */
+async function probeSingleFile(filename) {
   try {
     const res = await fetch(filename, { method: 'HEAD', cache: 'no-store' });
     if (res.ok) return true;
-    // Some static hosts reject HEAD; retry with GET if status is 405
     if (res.status === 405) {
       const resGet = await fetch(filename, { method: 'GET', cache: 'no-store' });
       return resGet.ok;
     }
     return false;
   } catch (e) {
-    return !!knownLive;
+    return false;
   }
 }
 
+async function resolveGameFile(game) {
+  if (isLocalFile) {
+    return game.knownLive ? game.file : null;
+  }
+  const filesToTry = [game.file, ...(game.altFiles || [])];
+  for (const fn of filesToTry) {
+    const ok = await probeSingleFile(fn);
+    if (ok) return fn;
+  }
+  return null;
+}
+
 async function scanAllFiles() {
+  document.getElementById('detect-summary').textContent = 'Auto-Detect กำลังสแกนไฟล์เกมบนเว็บ...';
   const allGames = Object.values(GRADES).flatMap(g => g.games);
-  const checks = allGames.map(async g => {
-    fileStatusMap[g.file] = await checkFileExists(g.file, g.knownLive);
-  });
-  await Promise.all(checks);
+  await Promise.all(allGames.map(async g => {
+    resolvedFileMap[g.stageId] = await resolveGameFile(g);
+  }));
   renderAll();
 }
 
-function switchGrade(gradeKey) {
-  activeGrade = gradeKey;
-  localStorage.setItem('kruart_hub_tab', gradeKey);
-  document.querySelectorAll('#grade-tabs .grade-tab').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.grade === gradeKey);
-  });
-  renderGradeSection();
-}
-
+/* ================= RENDERING ================= */
 function renderAll() {
-  document.querySelectorAll('#grade-tabs .grade-tab').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.grade === activeGrade);
-  });
-  renderStats();
-  renderGradeSection();
-  renderScannerList();
+  renderDetectPill();
+  renderProfileAndStats();
+  renderGradeTabs();
+  renderActiveGrade();
+  renderScannerModalBody();
 }
 
-function renderStats() {
+function renderDetectPill() {
+  const allGames = Object.values(GRADES).flatMap(g => g.games);
+  const liveCount = allGames.filter(g => !!resolvedFileMap[g.stageId]).length;
+  document.getElementById('detect-summary').textContent = `Auto-Detect พร้อมใช้งาน • ตรวจพบ ${liveCount} เกมบนเว็บ`;
+}
+
+function renderProfileAndStats() {
+  const st = getStudent();
+  const avatarEl = document.getElementById('student-avatar');
+  const nameEl = document.getElementById('student-name-display');
+  const subEl = document.getElementById('student-sub-display');
+  const regBtn = document.getElementById('btn-register-top');
+
+  if (st && st.name) {
+    avatarEl.textContent = '🎓';
+    avatarEl.classList.add('registered');
+    nameEl.textContent = st.name;
+    const roomTxt = st.room || st.class || '-';
+    const noTxt = st.number || st.no || '-';
+    subEl.textContent = `ชั้น ${roomTxt} • เลขที่ ${noTxt}`;
+    regBtn.textContent = '✏️ แก้ไข';
+  } else {
+    avatarEl.textContent = '📘';
+    avatarEl.classList.remove('registered');
+    nameEl.textContent = 'ยังไม่ได้ลงชื่อนักเรียน';
+    subEl.textContent = 'แตะ "ลงชื่อ" ครั้งเดียว ใช้ได้ครบทุกเกม';
+    regBtn.textContent = '✏️ ลงชื่อ';
+  }
+
   const progress = getProgress();
   const allGames = Object.values(GRADES).flatMap(g => g.games);
-  const readyCount = allGames.filter(g => fileStatusMap[g.file]).length;
+  const liveGames = allGames.filter(g => !!resolvedFileMap[g.stageId]);
 
-  let playedCount = 0;
-  let scoreSum = 0;
+  let totalScore = 0;
+  let totalStars = 0;
+  let clearedCount = 0;
+
   allGames.forEach(g => {
-    const rec = getGameProgress(g, progress);
-    if (rec && typeof rec.score === 'number') {
-      playedCount++;
-      const maxS = rec.maxScore || 100;
-      scoreSum += Math.min(100, Math.round((rec.score / maxS) * 100));
+    const rec = getGameRecord(g, progress);
+    if (rec) {
+      const sc = Number(rec.score) || 0;
+      const stCount = computeStars(rec);
+      totalScore += sc;
+      totalStars += stCount;
+      if (rec.passed || sc > 0 || stCount > 0) {
+        clearedCount++;
+      }
     }
   });
 
-  document.getElementById('stat-ready').textContent = readyCount;
-  document.getElementById('stat-played').textContent = playedCount;
-  document.getElementById('stat-avg').textContent = playedCount > 0 ? Math.round(scoreSum / playedCount) + '%' : '0%';
+  // Rank calculation
+  let currentRankIdx = 0;
+  for (let i = RANKS.length - 1; i >= 0; i--) {
+    if (totalStars >= RANKS[i].minStars) {
+      currentRankIdx = i;
+      break;
+    }
+  }
+  const currRank = RANKS[currentRankIdx];
+  const nextRank = RANKS[currentRankIdx + 1] || null;
+
+  document.getElementById('rank-label').textContent = `ยศ: ${currRank.name}`;
+  if (nextRank) {
+    const needed = nextRank.minStars - totalStars;
+    const span = nextRank.minStars - currRank.minStars;
+    const pct = Math.min(100, Math.max(0, Math.round(((totalStars - currRank.minStars) / span) * 100)));
+    document.getElementById('rank-next').textContent = `อีก ${needed} ★ → ${nextRank.name}`;
+    document.getElementById('rank-bar-fill').style.width = `${pct}%`;
+  } else {
+    document.getElementById('rank-next').textContent = 'ระดับสูงสุดแล้ว! 🏆';
+    document.getElementById('rank-bar-fill').style.width = '100%';
+  }
+
+  const denom = Math.max(liveGames.length, clearedCount);
+  document.getElementById('stat-score').textContent = totalScore.toLocaleString('th-TH');
+  document.getElementById('stat-stars').textContent = `${totalStars} ★`;
+  document.getElementById('stat-cleared').textContent = `${clearedCount} / ${denom}`;
 }
 
-function renderGradeSection() {
+function renderGradeTabs() {
+  ['m1', 'm2', 'm3', 'm4'].forEach(key => {
+    const tabBtn = document.querySelector(`.grade-tab[data-grade="${key}"]`);
+    if (tabBtn) tabBtn.classList.toggle('active', key === activeGrade);
+
+    const liveInGrade = GRADES[key].games.filter(g => !!resolvedFileMap[g.stageId]).length;
+    const badgeEl = document.getElementById(`tab-badge-${key}`);
+    if (badgeEl) {
+      if (liveInGrade > 0) {
+        badgeEl.textContent = `เปิด ${liveInGrade}`;
+        badgeEl.classList.add('has-live');
+      } else {
+        badgeEl.textContent = 'เร็วๆ นี้';
+        badgeEl.classList.remove('has-live');
+      }
+    }
+  });
+}
+
+function renderActiveGrade() {
   const grade = GRADES[activeGrade];
   const progress = getProgress();
-  document.getElementById('section-title').textContent = grade.label;
+  const liveInGrade = grade.games.filter(g => !!resolvedFileMap[g.stageId]).length;
 
-  const readyInGrade = grade.games.filter(g => fileStatusMap[g.file]).length;
-  document.getElementById('section-count').textContent = `พร้อมเล่น ${readyInGrade}/${grade.games.length} เกม`;
+  document.getElementById('gb-title').textContent = grade.title;
+  document.getElementById('gb-pill').textContent = `เปิดเล่น ${liveInGrade}/${grade.games.length} ด่าน`;
+  document.getElementById('gb-desc').textContent = grade.desc;
 
-  const list = document.getElementById('games-list');
-  list.innerHTML = '';
+  document.getElementById('sort-recommended').classList.toggle('active', sortMode === 'recommended');
+  document.getElementById('sort-unit').classList.toggle('active', sortMode === 'unit');
 
-  grade.games.forEach(g => {
-    const isReady = !!fileStatusMap[g.file];
-    const rec = getGameProgress(g, progress);
-    const card = document.createElement('div');
-    card.className = 'game-card' + (isReady ? ' ready' : '');
+  let items = [...grade.games];
+  if (sortMode === 'recommended') {
+    items.sort((a, b) => {
+      const aLive = resolvedFileMap[a.stageId] ? 1 : 0;
+      const bLive = resolvedFileMap[b.stageId] ? 1 : 0;
+      return bLive - aLive;
+    });
+  }
 
-    const tagsHtml = g.tags.map(t => `<span class="tag-pill">${t}</span>`).join('');
-    let leftFooter = '';
-    if (rec && typeof rec.score === 'number') {
-      const maxS = rec.maxScore || 100;
-      leftFooter = `<span class="score-badge">⭐ สูงสุด ${rec.score}/${maxS}</span>`;
-    } else if (isReady) {
-      leftFooter = `<span class="file-hint" style="color:#6ee7b7;">พร้อมเข้าเรียน • ${g.file}</span>`;
+  const listEl = document.getElementById('games-list');
+  listEl.innerHTML = '';
+
+  items.forEach(g => {
+    const liveFile = resolvedFileMap[g.stageId];
+    const isLive = !!liveFile;
+    const rec = getGameRecord(g, progress);
+    const stars = computeStars(rec);
+    const isPassed = !!(rec && (rec.passed || (Number(rec.score) || 0) > 0 || stars > 0));
+
+    const card = document.createElement('article');
+    card.className = 'game-card' + (isLive ? ' ready' : '') + (isLive && isPassed ? ' passed' : '');
+
+    let topBadgeHtml = '';
+    if (!isLive) {
+      topBadgeHtml = `<span class="status-pill pill-soon">🔒 เร็วๆ นี้</span>`;
+    } else if (isPassed) {
+      topBadgeHtml = `<span class="status-pill pill-passed">✅ ผ่านแล้ว</span>`;
     } else {
-      leftFooter = `<span class="file-hint">รอไฟล์: ${g.file}</span>`;
+      topBadgeHtml = `<span class="status-pill pill-live">⚡ พร้อมเล่น</span>`;
     }
 
-    const actionHtml = isReady
-      ? `<a href="${g.file}" class="btn-play">▶ เข้าเล่นเกม</a>`
-      : `<button class="btn-locked" disabled>🔒 รออัปเดต</button>`;
+    const tagsHtml = g.tags.map(t => `<span class="chip">${t}</span>`).join('');
+
+    let footLeftHtml = '';
+    let footRightHtml = '';
+
+    if (isLive) {
+      if (isPassed) {
+        const filled = '★'.repeat(stars);
+        const empty = '★'.repeat(3 - stars);
+        const sc = Number(rec.score) || 0;
+        const maxTxt = rec.maxScore ? `/${rec.maxScore}` : '';
+        footLeftHtml = `
+          <div class="foot-stars-wrap">
+            <div class="stars-display">${filled}<span class="dim">${empty}</span></div>
+            <div class="score-sub">คะแนนสูงสุด ${sc.toLocaleString('th-TH')}${maxTxt} คะแนน</div>
+          </div>
+        `;
+        footRightHtml = `<a href="${liveFile}" class="btn-enter replay">เล่นอีกครั้ง →</a>`;
+      } else {
+        footLeftHtml = `<div class="foot-ready-text">พร้อมลุย! กดเข้าเล่นเพื่อเก็บดาว</div>`;
+        footRightHtml = `<a href="${liveFile}" class="btn-enter">เข้าเล่นด่านนี้ →</a>`;
+      }
+    } else {
+      footLeftHtml = `<div class="foot-left">รอไฟล์: <span style="font-family:monospace;">${g.file}</span></div>`;
+      footRightHtml = `<button class="btn-wait" disabled>🔒 รออัปเดต</button>`;
+    }
 
     card.innerHTML = `
-      <div class="card-top">
+      <div class="card-body">
         <div class="card-icon">${g.icon}</div>
-        <div class="card-meta">
-          <div class="unit-row">
-            <span class="unit-label">${g.unit}</span>
-            <span class="status-chip ${isReady ? 'chip-ready' : 'chip-locked'}">${isReady ? '🟢 พร้อมเล่น' : '🔒 เร็วๆ นี้'}</span>
+        <div class="card-content">
+          <div class="card-head-row">
+            <span class="unit-tag">${g.unit}</span>
+            ${topBadgeHtml}
           </div>
-          <h2 class="game-title">${g.title}</h2>
-          <p class="game-desc">${g.desc}</p>
-          <div class="tags-row">${tagsHtml}</div>
+          <h3 class="card-title">${g.title}</h3>
+          <p class="card-desc">${g.desc}</p>
+          <div class="chips-row">${tagsHtml}</div>
         </div>
       </div>
-      <div class="card-footer">
-        ${leftFooter}
-        ${actionHtml}
+      <div class="card-foot">
+        ${footLeftHtml}
+        ${footRightHtml}
       </div>
     `;
-    list.appendChild(card);
+    listEl.appendChild(card);
   });
 }
 
-function renderScannerList() {
-  document.getElementById('scan-protocol-note').style.display = isLocalFile ? 'block' : 'none';
-  const box = document.getElementById('scanner-list');
-  box.innerHTML = '';
+function renderScannerModalBody() {
+  document.getElementById('local-mode-note').style.display = isLocalFile ? 'block' : 'none';
+  const body = document.getElementById('scanner-body');
+  body.innerHTML = '';
 
   ['m4', 'm2', 'm1', 'm3'].forEach(key => {
     const grade = GRADES[key];
     const head = document.createElement('div');
-    head.className = 'scan-group-title';
-    head.textContent = grade.label;
-    box.appendChild(head);
+    head.className = 'scan-group';
+    head.textContent = grade.shortTitle;
+    body.appendChild(head);
 
     grade.games.forEach(g => {
-      const ok = !!fileStatusMap[g.file];
+      const matched = resolvedFileMap[g.stageId];
       const row = document.createElement('div');
-      row.className = 'scan-row';
+      row.className = 'scan-item';
       row.innerHTML = `
-        <span>${ok ? '🟢' : '🔒'} <b>${g.unit}:</b> ${g.title}</span>
-        <span class="scan-file-pill">${g.file}</span>
+        <span>${matched ? '🟢' : '🔒'} <b>${g.unit}:</b> ${g.title}</span>
+        <span class="scan-pill">${matched || g.file}</span>
       `;
-      box.appendChild(row);
+      body.appendChild(row);
     });
   });
 }
 
-function openScannerModal() {
-  renderScannerList();
-  document.getElementById('modal-scanner').classList.add('open');
-}
-function closeScannerModal() {
-  document.getElementById('modal-scanner').classList.remove('open');
-}
-async function rescanFiles() {
-  document.getElementById('section-count').textContent = 'กำลังสแกน...';
-  await scanAllFiles();
-}
-function resetProgress() {
-  if (!confirm('ยืนยันล้างสถิติคะแนนทั้งหมดที่บันทึกไว้ในเครื่องนี้?')) return;
-  localStorage.removeItem('kruart_hub_progress');
-  renderAll();
-  closeScannerModal();
+/* ================= INTERACTIONS ================= */
+function switchGrade(gradeKey) {
+  activeGrade = gradeKey;
+  localStorage.setItem('kruart_hub_tab', gradeKey);
+  renderGradeTabs();
+  renderActiveGrade();
 }
 
-// Initial scan on load
+function setSortMode(mode) {
+  sortMode = mode;
+  localStorage.setItem('kruart_hub_sort', mode);
+  renderActiveGrade();
+}
+
+function openStudentModal() {
+  const st = getStudent();
+  document.getElementById('inp-name').value = st?.name || '';
+  document.getElementById('inp-room').value = st?.room || st?.class || '';
+  document.getElementById('inp-no').value = st?.number || st?.no || '';
+  document.getElementById('modal-student').classList.add('open');
+}
+
+function closeStudentModal() {
+  document.getElementById('modal-student').classList.remove('open');
+}
+
+function saveStudentProfile(e) {
+  e.preventDefault();
+  const profile = {
+    name: document.getElementById('inp-name').value.trim(),
+    room: document.getElementById('inp-room').value.trim(),
+    class: document.getElementById('inp-room').value.trim(),
+    number: document.getElementById('inp-no').value.trim(),
+    no: document.getElementById('inp-no').value.trim(),
+    updatedAt: new Date().toISOString()
+  };
+  localStorage.setItem('kruart_hub_student', JSON.stringify(profile));
+  localStorage.setItem('kruart_student_profile', JSON.stringify(profile));
+  closeStudentModal();
+  renderProfileAndStats();
+}
+
+function openTeacherModal() {
+  renderScannerModalBody();
+  document.getElementById('modal-teacher').classList.add('open');
+}
+
+function closeTeacherModal() {
+  document.getElementById('modal-teacher').classList.remove('open');
+}
+
+async function rescanAll() {
+  await scanAllFiles();
+}
+
+function simulateDemoScores() {
+  const p = getProgress();
+  p['m2_u8_south'] = { score: 1450, stars: 3, passed: true };
+  p['m4_pali_code'] = { score: 90, maxScore: 100, stars: 3, passed: true };
+  p['m4_u1_dhammaduta'] = { score: 88, maxScore: 100, stars: 3, passed: true };
+  localStorage.setItem('kruart_hub_progress', JSON.stringify(p));
+  renderAll();
+  closeTeacherModal();
+}
+
+function clearAllData() {
+  if (!confirm('ยืนยันล้างคะแนน ดาว และชื่อนักเรียนที่บันทึกไว้ในเครื่องนี้ทั้งหมด?')) return;
+  localStorage.removeItem('kruart_hub_progress');
+  localStorage.removeItem('kruart_hub_student');
+  localStorage.removeItem('kruart_student_profile');
+  renderAll();
+  closeTeacherModal();
+}
+
+// Start Auto-Detect scan
 scanAllFiles();
 </script>
 </body>

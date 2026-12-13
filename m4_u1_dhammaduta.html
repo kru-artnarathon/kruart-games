@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ธรรมทูตแห่งชมพูทวีป V5 Online (หน่วยที่ 1 พระพุทธฯ ม.4) — Kru Art Games</title>
+  <title>ธรรมทูตแห่งชมพูทวีป V5.1 Online (หน่วยที่ 1 พระพุทธฯ ม.4) — Kru Art Games</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@
     .app-shell {
       max-width: 540px;
       margin: 0 auto;
-      padding: 10px 12px 32px;
+      padding: 10px 12px 96px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -311,8 +311,134 @@
     }
 
     /* ===== STAGE FULL-VIEW PAGES ===== */
-    .stage-page {
-      animation: fadeSlide 0.28s ease;
+    .stage-page { }
+    .stage-page.animate-in {
+      animation: fadeSlide 0.24s ease;
+    }
+
+    /* Beginner Coach Tip */
+    .coach-box {
+      background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(92,124,250,0.16));
+      border: 1px solid rgba(56,189,248,0.45);
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-bottom: 9px;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: #e0f2fe;
+    }
+    .coach-box b { color: #7dd3fc; }
+
+    /* Compact Horizontal Ability Cards in Phase 4 */
+    .ability-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .ability-mini-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid rgba(32, 201, 151, 0.45);
+      border-radius: 11px;
+      padding: 5px 7px;
+      cursor: pointer;
+      text-align: left;
+      color: #fff;
+      font-family: inherit;
+      transition: transform 0.14s, border-color 0.2s, box-shadow 0.2s;
+      min-width: 0;
+    }
+    .ability-mini-btn:active { transform: scale(0.97); }
+    .ability-mini-btn.picked {
+      border-color: var(--gold);
+      background: rgba(245, 185, 66, 0.18);
+      box-shadow: 0 0 12px rgba(245, 185, 66, 0.55);
+    }
+    .ability-thumb {
+      width: 34px;
+      height: 51px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      background-repeat: no-repeat;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .ability-mini-info { min-width: 0; flex: 1; }
+    .ability-mini-name {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #96f2d7;
+      line-height: 1.15;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ability-mini-desc {
+      font-size: 0.64rem;
+      color: #cbd5e1;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Onboarding How-to-Play Modal */
+    .howto-slide { display: none; animation: fadeSlide 0.22s ease; }
+    .howto-slide.active { display: block; }
+    .howto-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .howto-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.22);
+      transition: width 0.2s, background 0.2s;
+    }
+    .howto-dot.active {
+      width: 22px;
+      background: var(--gold);
+    }
+    .faction-pill-card {
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.77rem;
+      line-height: 1.45;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .fac-dh { background: rgba(32,201,151,0.14); border-color: rgba(32,201,151,0.45); }
+    .fac-mr { background: rgba(224,72,90,0.15); border-color: rgba(224,72,90,0.48); }
+    .fac-dv { background: rgba(92,124,250,0.16); border-color: rgba(92,124,250,0.5); }
+    .howto-step {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      background: rgba(0,0,0,0.26);
+      border-radius: 10px;
+      padding: 7px 9px;
+      margin-bottom: 6px;
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+    .howto-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #241500;
+      font-weight: 800;
+      font-size: 0.74rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
     .stage-kicker {
       display: inline-block;
@@ -787,9 +913,9 @@
 
   <!-- ==================== SCREEN 1: LOBBY ==================== -->
   <section id="screen-lobby" class="screen active">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px;">
       <a href="index.html" class="btn-mini">🏠 กลับหน้า HUB</a>
-      <span style="font-size:0.72rem; color:var(--text-muted);">ม.4 • หน่วยที่ 1 พุทธประวัติและสาวก</span>
+      <button class="btn-mini gold" onclick="openHowtoModal(1)">📖 วิธีเล่น / กติกา</button>
     </div>
 
     <div style="text-align:center; padding:6px 0 12px;">
@@ -884,6 +1010,9 @@
       <div id="transport-indicator" style="font-size:0.68rem; color:var(--text-muted); margin-top:5px;">
         โหมดออนไลน์: P2P อัตโนมัติ (ไม่ต้องตั้งค่า)
       </div>
+      <div style="font-size:0.67rem; color:#96f2d7; margin-top:3px;">
+        💡 หาก Wi-Fi โรงเรียนบล็อกห้องออนไลน์ แนะนำให้ปิด Wi-Fi ใช้เน็ตมือถือ (4G/5G) หรือตั้งค่า Firebase สำรอง
+      </div>
     </div>
   </section>
 
@@ -935,9 +1064,10 @@
         <span class="score-chip chip-mr">😈<span id="top-mr">0</span></span>
       </div>
       <div id="top-timer" class="timer-pill" style="display:none;">⏱ 01:30</div>
-      <div style="display:flex; gap:5px;">
-        <button class="btn-mini gold" onclick="openMyInfoModal()">🎭 บทบาท/ไพ่</button>
-        <button class="btn-mini" onclick="openMapModal()">🗺️ แผนที่</button>
+      <div style="display:flex; gap:4px;">
+        <button class="btn-mini teal" onclick="openHowtoModal(1)">📖 กติกา</button>
+        <button class="btn-mini gold" onclick="openMyInfoModal()">🎭 บทบาท</button>
+        <button class="btn-mini" onclick="openMapModal()">🗺️</button>
       </div>
     </div>
 
@@ -1084,6 +1214,82 @@
     <div style="display:flex; gap:8px;">
       <button class="btn btn-gold" style="flex:1;" onclick="saveFirebaseConfig()">💾 บันทึก</button>
       <button class="btn btn-ghost" onclick="clearFirebaseConfig()">ใช้ P2P ปกติ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== UTILITY MODAL 4: HOW TO PLAY ONBOARDING ==================== -->
+<div class="modal-bg" id="modal-howto" onclick="if(event.target===this) closeHowtoModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 class="modal-title" id="howto-modal-title">📖 วิธีเล่นง่ายๆ ใน 30 วินาที (1/3)</h3>
+      <button class="btn-mini" onclick="closeHowtoModal()">✕ ข้าม</button>
+    </div>
+
+    <!-- SLIDE 1: 3 FACTIONS -->
+    <div class="howto-slide active" id="howto-slide-1">
+      <p style="font-size:0.8rem; color:#ece6fa; margin:0 0 10px; line-height:1.5;">
+        เราคือคณะธรรมทูตที่ต้องช่วยกันแก้ปัญหา <b>5 เมืองสำคัญในพุทธประวัติ</b> แต่ในห้องจะมี <b>ตัวป่วนแฝงตัวอยู่!</b> ทุกคนจะถูกสุ่มบทบาทลับออกเป็น 3 ฝ่าย:
+      </p>
+      <div class="faction-pill-card fac-dh">
+        <b>☸️ ฝ่ายธรรมะ (คนดี)</b><br>
+        ช่วยกันคุยหาเพื่อนที่มี <b>"การ์ดหลักธรรมตรงปัญหาเมือง"</b> ส่งเข้าทีมเพื่อทำคะแนนแสงธรรมให้ผ่านเกณฑ์ <b>สำเร็จ 3 เมือง = ชนะ!</b>
+      </div>
+      <div class="faction-pill-card fac-mr">
+        <b>😈 ฝ่ายมารและธิดามาร (ตัวป่วน)</b><br>
+        แกล้งเนียนเข้าทีมเพื่อแอบลง <b>"การ์ดทางเสื่อม (-1/-2)"</b> ทำให้เมืองล้มเหลว <b>ป่วนสำเร็จ 3 เมือง = ชนะ!</b>
+      </div>
+      <div class="faction-pill-card fac-dv">
+        <b>🕵️ พระเทวทัต (ลุยเดี่ยว)</b><br>
+        แอบทำภารกิจลับ 3 ขั้น (ร่วมทีมสำเร็จ + เป็นหัวหน้าผ่านโหวต + ลงไพ่วัตถุ 5) แล้วไม่ถูกจับได้ <b>= ชนะคนเดียว!</b>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: 6 PHASES -->
+    <div class="howto-slide" id="howto-slide-2">
+      <p style="font-size:0.78rem; color:var(--gold-light); margin:0 0 8px; font-weight:700;">
+        ในแต่ละเมือง เกมจะสลับหน้าให้เล่นทีละขั้นตามลำดับนี้:
+      </p>
+      <div class="howto-step"><div class="howto-step-num">1</div><div><b>สุ่มมือ:</b> กดรับไพ่ 5 ใบ (การ์ดความสามารถ 2 ใบ + ไพ่หลักธรรม/ทางเสื่อม 3 ใบ)</div></div>
+      <div class="howto-step"><div class="howto-step-num">2</div><div><b>สกิลตัวละคร:</b> กดใช้สกิลประจำบทบาท (หรือกดข้ามเก็บไว้ใช้เมืองหน้าได้)</div></div>
+      <div class="howto-step"><div class="howto-step-num">3</div><div><b>หัวหน้าเปิดคัมภีร์ลับ:</b> หัวหน้ารอบนั้นจะรู้ว่าเมืองนี้ต้องใช้หลักธรรมหมวดไหน แล้วเลือกทีมเบื้องต้น</div></div>
+      <div class="howto-step"><div class="howto-step-num">4</div><div><b>เจรจา + ใช้การ์ดความสามารถ:</b> พิมพ์คุยในแชท และแตะใช้ <b>การ์ดสีเขียว</b> (ชวนเข้าทีม/ห้ามไป/เปลี่ยนหัวหน้า) ได้ตรงนี้</div></div>
+      <div class="howto-step"><div class="howto-step-num">5</div><div><b>โหวต &amp; ลงไพ่ลับ:</b> ทุกคนโหวตเห็นด้วย/คัดค้านทีม → ถ้าผ่าน คนในทีมจะเลือก <b>ลงไพ่ 1 ใบแบบลับ</b></div></div>
+      <div class="howto-step"><div class="howto-step-num">6</div><div><b>เฉลยแต้มธรรม:</b> ตรงวิกฤต <b>+2</b> • ใกล้เคียง <b>+1</b> • ไม่ตรง <b>0</b> • ทางเสื่อม <b>-1/-2</b></div></div>
+    </div>
+
+    <!-- SLIDE 3: BEGINNER TIPS -->
+    <div class="howto-slide" id="howto-slide-3">
+      <p style="font-size:0.78rem; color:#96f2d7; margin:0 0 9px; font-weight:700;">
+        💡 3 ทริคสำหรับมือใหม่ (อ่านจบเล่นเป็นทันที!):
+      </p>
+      <div class="story-box">
+        <b>1. แยกการ์ด 2 แบบให้ง่าย:</b><br>
+        • <span style="color:#96f2d7;"><b>🃏 การ์ดสีเขียว (ความสามารถ)</b></span> → ใช้ป่วน/ช่วยเพื่อนใน <b>เฟส 4</b><br>
+        • <span style="color:#ffe08a;"><b>☸️ การ์ดหลักธรรม / 😈 ทางเสื่อม</b></span> → ใช้ลงตัดสินเมืองใน <b>เฟส 5</b>
+      </div>
+      <div class="story-box">
+        <b>2. ถ้าอยู่ฝ่ายธรรมะแต่สุ่มได้แต่ไพ่ทางเสื่อม ("มือเน่า"):</b><br>
+        ไม่ผิดปกติ! ให้รีบบอกหัวหน้าในแชทเฟส 4 ว่า <b>"มือผมเน่า อย่าเพิ่งเลือกผมนะ"</b> จะได้ไม่เผลอทำเมืองล่มเอง
+      </div>
+      <div class="story-box">
+        <b>3. ไม่ต้องกลัวงง — มีไกด์ช่วยทุกหน้า!</b><br>
+        สังเกตกล่องสีฟ้า <b>💡 ไกด์สำหรับคุณ</b> ในแต่ละเฟส ระบบจะคอยบอกว่าตานี้คุณควรทำอะไร และดูไพ่/บทบาทซ้ำได้ตลอดที่ปุ่ม <b>🎭 บทบาท</b> ด้านบน
+      </div>
+      <label style="display:flex; align-items:center; gap:7px; font-size:0.76rem; color:var(--text-muted); margin-top:8px; cursor:pointer;">
+        <input type="checkbox" id="chk-hide-howto" /> เข้าใจแล้ว ไม่ต้องเด้งกติกาซ้ำตอนเปิดเกมครั้งหน้า
+      </label>
+    </div>
+
+    <div class="howto-dots">
+      <span class="howto-dot active" id="hdot-1"></span>
+      <span class="howto-dot" id="hdot-2"></span>
+      <span class="howto-dot" id="hdot-3"></span>
+    </div>
+
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-ghost" id="btn-howto-prev" style="flex:1; display:none;" onclick="stepHowto(-1)">⬅️ ย้อนกลับ</button>
+      <button class="btn btn-gold" id="btn-howto-next" style="flex:2;" onclick="stepHowto(1)">ถัดไป: ดู 6 ขั้นตอนการเล่น ➡️</button>
     </div>
   </div>
 </div>
@@ -1338,6 +1544,8 @@ let uiLocal = {
   targetingMode: null, // null | { type: 'skill' } | { type: 'card', idx }
   teacherHideRoles: true,
   lastStageKey: '',
+  lastRenderSig: '',
+  howtoStep: 1,
   hubSaved: false
 };
 
@@ -1384,6 +1592,51 @@ function initApp() {
   setupPillGroup('host-punish-pills', v => { lobbyCfg.hostPunish = v; });
   setupPillGroup('solo-count-pills', v => { lobbyCfg.soloCount = parseInt(v); });
   setupPillGroup('solo-time-pills', v => { lobbyCfg.soloTime = parseInt(v); });
+
+  // Auto-popup How-to-Play guide on start for first-time players
+  if (localStorage.getItem('kruart_dhamma_hide_howto') !== '1') {
+    setTimeout(() => openHowtoModal(1), 260);
+  }
+}
+
+function openHowtoModal(step = 1) {
+  uiLocal.howtoStep = step;
+  const chk = document.getElementById('chk-hide-howto');
+  if (chk) chk.checked = localStorage.getItem('kruart_dhamma_hide_howto') === '1';
+  updateHowtoUI();
+  openModal('modal-howto');
+}
+function closeHowtoModal() {
+  const chk = document.getElementById('chk-hide-howto');
+  if (chk && chk.checked) localStorage.setItem('kruart_dhamma_hide_howto', '1');
+  else if (chk) localStorage.removeItem('kruart_dhamma_hide_howto');
+  closeModal('modal-howto');
+}
+function stepHowto(delta) {
+  const next = uiLocal.howtoStep + delta;
+  if (next > 3) {
+    closeHowtoModal();
+    return;
+  }
+  uiLocal.howtoStep = Math.max(1, Math.min(3, next));
+  updateHowtoUI();
+}
+function updateHowtoUI() {
+  const s = uiLocal.howtoStep;
+  const titles = {
+    1: '📖 วิธีเล่นง่ายๆ ใน 30 วินาที (1/3)',
+    2: '📖 ลำดับการเล่น 6 เฟส (2/3)',
+    3: '📖 ทริคสำหรับมือใหม่ (3/3)'
+  };
+  document.getElementById('howto-modal-title').textContent = titles[s];
+  [1, 2, 3].forEach(i => {
+    document.getElementById('howto-slide-' + i).classList.toggle('active', i === s);
+    document.getElementById('hdot-' + i).classList.toggle('active', i === s);
+  });
+  document.getElementById('btn-howto-prev').style.display = s > 1 ? 'inline-flex' : 'none';
+  document.getElementById('btn-howto-next').textContent = s === 1
+    ? 'ถัดไป: ดู 6 ขั้นตอนการเล่น ➡️'
+    : (s === 2 ? 'ถัดไป: ทริคเล่นเป็นทันที ➡️' : '✅ เข้าใจแล้ว เริ่มเล่นเลย!');
 }
 
 function setupPillGroup(id, cb) {
@@ -1435,8 +1688,10 @@ function getMyPlayerName() {
 }
 
 function showScreen(id) {
+  const target = document.getElementById(id);
+  if (!target || target.classList.contains('active')) return;
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+  target.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -1543,7 +1798,7 @@ function startPeerHost() {
   const peerId = 'kruart-dhamma-v5-' + net.roomCode;
   net.peer = new Peer(peerId, {
     debug: 0,
-    config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] }
+    config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:stun2.l.google.com:19302' }, { urls: 'stun:stun3.l.google.com:19302' }] }
   });
 
   net.peer.on('open', () => {
@@ -1618,7 +1873,7 @@ function startPeerClient(asTeacher) {
   cleanupNetwork();
   net.peer = new Peer(undefined, {
     debug: 0,
-    config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] }
+    config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:stun2.l.google.com:19302' }, { urls: 'stun:stun3.l.google.com:19302' }] }
   });
 
   net.peer.on('open', () => {
@@ -2231,10 +2486,13 @@ function dealUnifiedHand(player, city) {
 
   const picked = [];
   const used = new Set();
-  function addU(pool) {
+  function addU(pool, preferDiverse = false) {
     const avail = pool.filter(c => !used.has(c.id));
     if (!avail.length) return;
-    const item = avail[Math.floor(Math.random() * avail.length)];
+    const idx = preferDiverse
+      ? ((player.id + G.round) % avail.length)
+      : Math.floor(Math.random() * avail.length);
+    const item = avail[idx];
     used.add(item.id);
     picked.push({ ...item });
   }
@@ -2252,7 +2510,7 @@ function dealUnifiedHand(player, city) {
     addU(otherKilesa);
     addU(Math.random() < 0.6 ? matchingDharma : otherDharma);
   } else {
-    addU(Math.random() < 0.78 ? matchingDharma : otherDharma);
+    addU(Math.random() < 0.78 ? matchingDharma : otherDharma, true);
     addU(otherDharma);
     addU(Math.random() < 0.7 ? KILESA_DECK : matchingDharma);
   }
@@ -2683,17 +2941,65 @@ function renderWaitingRoom() {
   `).join('');
 }
 
+function getCoachHint(stage, me) {
+  if (!me || !me.roleKey) return '';
+  const ch = CHARACTERS[me.roleKey];
+  const city = CITIES[V.round];
+  const isLeader = V.players[V.leaderIdx]?.id === me.id;
+  const hasGood = me.hand.some(c => c.kind === 'dharma' && c.theme === city.theme);
+  const onlyMara = me.hand.length > 0 && me.hand.filter(c => c.kind === 'dharma').length === 0;
+
+  if (stage === 'phase_1') {
+    if (!me.hasDealt) return '<b>💡 ไกด์สำหรับคุณ:</b> กดปุ่มสีทองด้านล่างเพื่อสุ่มรับไพ่ 5 ใบสำหรับเมืองนี้ก่อนครับ';
+    if (ch.faction === 'dharma') {
+      if (hasGood) return `<b>💡 ไกด์ฝ่ายธรรมะ:</b> เยี่ยม! มือคุณมีหลักธรรมที่ช่วยเมือง${city.name}ได้ รอบนี้พยายามเข้าทีมให้ได้นะ`;
+      if (onlyMara) return '<b>💡 ไกด์ฝ่ายธรรมะ:</b> รอบนี้มือคุณมีแต่ไพ่ทางเสื่อม! เฟส 4 รีบบอกหัวหน้าว่า "มือเน่า อย่าเลือกผม"';
+      return '<b>💡 ไกด์ฝ่ายธรรมะ:</b> มือคุณมีหลักธรรมทั่วไป ลองดูในแชทเฟส 4 ว่าเพื่อนคนไหนมีหลักธรรมตรงกว่า';
+    }
+    if (ch.faction === 'mara') return '<b>💡 ไกด์ฝ่ายมาร:</b> แกล้งเนียนคุยเหมือนคนดีในเฟส 4 เพื่อเข้าทีม แล้วแอบลงไพ่ "😈 ทางเสื่อม" ในเฟส 5!';
+    return '<b>💡 ไกด์พระเทวทัต:</b> ทำตัวให้น่าเชื่อถือเพื่อเข้าทีมและได้เป็นหัวหน้า รวมถึงหาจังหวะลงไพ่ "📜 วัตถุ 5" ให้ครบ 3 ขั้น!';
+  }
+  if (stage === 'phase_2') {
+    return me.skillUsesLeft > 0 && !me.skillUsedThisRound
+      ? `<b>💡 ไกด์เฟส 2:</b> กดปุ่มสีม่วงเพื่อใช้สกิล "${ch.skillTitle}" ตอนนี้ หรือกดปุ่มสีทองข้ามไปเก็บไว้ใช้เมืองถัดไปก็ได้`
+      : '<b>💡 ไกด์เฟส 2:</b> เรียบร้อยแล้ว กดปุ่มสีทองด้านล่างเพื่อไปเฟส 3 ได้เลย';
+  }
+  if (stage === 'phase_3') {
+    return isLeader
+      ? `<b>💡 ไกด์หัวหน้าทีม:</b> อ่านกรอบ "คัมภีร์ลับ" ด้านล่าง แล้วแตะเลือกเพื่อนให้ครบจำนวนทีม (เปลี่ยนตัวใหม่ได้อีกในเฟส 4)`
+      : '<b>💡 ไกด์เฟส 3:</b> รอหัวหน้าเลือกทีมเบื้องต้น จากนั้นเราจะไปคุยคัดคนและใช้การ์ดความสามารถในเฟส 4';
+  }
+  if (stage === 'phase_4') {
+    return isLeader
+      ? '<b>💡 ไกด์หัวหน้า:</b> ถามเพื่อนในแชทว่าใครมีหลักธรรมตรง/ใครมือเน่า แล้วแตะสลับคนในทีมด้านบน พร้อมกดใช้การ์ดสีเขียวได้เลย'
+      : '<b>💡 ไกด์เฟส 4:</b> กดปุ่มข้อความด่วนคุยกับเพื่อน และแตะใช้ <b>การ์ดสีเขียว</b> ด้านบนได้ทันที (ไม่ต้องรอ!)';
+  }
+  if (stage === 'phase_5_vote') {
+    return '<b>💡 ไกด์โหวต:</b> ถ้าเชื่อใจว่าทีมนี้จะช่วยเมืองผ่านให้กด <b>✅ เห็นด้วย</b> • ถ้าระแวงว่ามีมารแฝงตัวให้กด <b>❌ คัดค้าน</b>';
+  }
+  if (stage === 'phase_5_mission') {
+    if (ch.faction === 'dharma') return `<b>💡 ไกด์ฝ่ายธรรมะ:</b> เลือกแตะไพ่ <b>☸️ หลักธรรม</b> ที่แก้ปัญหาเมือง${city.name}ได้ตรงจุดที่สุด (+2 แต้ม)!`;
+    if (ch.faction === 'mara') return '<b>💡 ไกด์ฝ่ายมาร:</b> แอบแตะลงไพ่ <b>😈 ทางเสื่อม</b> เพื่อตัดแต้มแสงธรรมของเมืองนี้ (-1 ถึง -2 แต้ม)!';
+    return '<b>💡 ไกด์พระเทวทัต:</b> แตะลงไพ่ <b>📜 วัตถุ 5</b> (ถ้ายังไม่ครบภารกิจ) หรือช่วยลงหลักธรรมเพื่อสร้างความไว้ใจ!';
+  }
+  return '';
+}
+
 function renderGameScreen() {
   const city = CITIES[V.round];
   const stageKey = `${V.round}_${V.stage}`;
-  if (uiLocal.lastStageKey !== stageKey) {
+  const isNewStage = uiLocal.lastStageKey !== stageKey;
+  if (isNewStage) {
     uiLocal.lastStageKey = stageKey;
+    uiLocal.lastRenderSig = '';
     uiLocal.targetingMode = null;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // Update minimal top bar
-  document.getElementById('top-city-name').textContent = `เมือง ${V.round + 1}/5 ${city.name}`;
+  const topCityEl = document.getElementById('top-city-name');
+  const cityLabel = `เมือง ${V.round + 1}/5 ${city.name}`;
+  if (topCityEl.textContent !== cityLabel) topCityEl.textContent = cityLabel;
   document.getElementById('top-dh').textContent = V.dharmaScore;
   document.getElementById('top-mr').textContent = V.maraScore;
 
@@ -2719,25 +3025,51 @@ function renderGameScreen() {
     else if (p === curP) el.classList.add('active');
   });
 
-  // Render ONLY the active stage page!
   const container = document.getElementById('stage-container');
   const me = V.players[V.myPlayerId];
   if (!me) return;
 
-  if (V.stage === 'role_reveal') renderStageRoleReveal(container, me);
-  else if (V.stage === 'city_story') renderStageCityStory(container, me);
-  else if (V.stage === 'phase_1') renderStagePhase1(container, me);
-  else if (V.stage === 'phase_2') renderStagePhase2(container, me);
-  else if (V.stage === 'phase_3') renderStagePhase3(container, me);
-  else if (V.stage === 'phase_4') renderStagePhase4(container, me);
-  else if (V.stage === 'phase_5_vote') renderStagePhase5Vote(container, me);
-  else if (V.stage === 'phase_5_mission') renderStagePhase5Mission(container, me);
-  else if (V.stage === 'phase_6') renderStagePhase6(container, me);
-  else if (V.stage === 'deva_trial') renderStageDevaTrial(container, me);
+  // Phase 4 has its own granular in-place updater (zero flicker on 1s timer ticks)
+  if (V.stage === 'phase_4') {
+    renderStagePhase4(container, me, isNewStage);
+    return;
+  }
+
+  // For all other stages, skip full DOM rewrite if nothing visible changed!
+  const sig = JSON.stringify([
+    stageKey,
+    V.readyIds,
+    V.selectedTeam,
+    V.leaderIdx,
+    V.rejectStreak,
+    V.submittedIds,
+    V.ananRescuedThisRound,
+    V.kassapaOverride,
+    V.trialVotes,
+    me.hasDealt,
+    me.skillUsedThisRound,
+    me.skillUsesLeft,
+    me.skillNote,
+    me.vote,
+    uiLocal.targetingMode,
+    V.players.map(p => [p.id, p.vote, p.bubble, p.muted, p.eliminated, p.bannedThisRound, p.offline])
+  ]);
+  if (!isNewStage && uiLocal.lastRenderSig === sig) return;
+  uiLocal.lastRenderSig = sig;
+
+  if (V.stage === 'role_reveal') renderStageRoleReveal(container, me, isNewStage);
+  else if (V.stage === 'city_story') renderStageCityStory(container, me, isNewStage);
+  else if (V.stage === 'phase_1') renderStagePhase1(container, me, isNewStage);
+  else if (V.stage === 'phase_2') renderStagePhase2(container, me, isNewStage);
+  else if (V.stage === 'phase_3') renderStagePhase3(container, me, isNewStage);
+  else if (V.stage === 'phase_5_vote') renderStagePhase5Vote(container, me, isNewStage);
+  else if (V.stage === 'phase_5_mission') renderStagePhase5Mission(container, me, isNewStage);
+  else if (V.stage === 'phase_6') renderStagePhase6(container, me, isNewStage);
+  else if (V.stage === 'deva_trial') renderStageDevaTrial(container, me, isNewStage);
 }
 
 /* --- PAGE 0: ROLE REVEAL --- */
-function renderStageRoleReveal(box, me) {
+function renderStageRoleReveal(box, me, isNew = false) {
   const ch = CHARACTERS[me.roleKey];
   const isReady = V.readyIds.includes(me.id);
   const humanCount = V.players.filter(p => !p.isBot && !p.offline).length;
@@ -2746,7 +3078,7 @@ function renderStageRoleReveal(box, me) {
     : [];
 
   box.innerHTML = `
-    <div class="stage-page card-box gold-border" style="text-align:center;">
+    <div class="stage-page${isNew ? ' animate-in' : ''} card-box gold-border" style="text-align:center;">
       <div class="stage-kicker">🎲 สุ่มบทบาทลับประจำเกม (ห้ามเปิดให้เพื่อนเห็น!)</div>
       <div class="stage-title">คุณได้รับบทเป็น "${ch.name}"</div>
       <div class="role-big-wrap" id="role-big-slot"></div>
@@ -2766,7 +3098,7 @@ function renderStageRoleReveal(box, me) {
 }
 
 /* --- PAGE 1: CITY STORY --- */
-function renderStageCityStory(box, me) {
+function renderStageCityStory(box, me, isNew = false) {
   const city = CITIES[V.round];
   const req = TEAM_SIZE_TABLE[V.players.length][V.round];
   const th = getPassThreshold(req);
@@ -2774,7 +3106,7 @@ function renderStageCityStory(box, me) {
   const humanCount = V.players.filter(p => !p.isBot && !p.offline).length;
 
   box.innerHTML = `
-    <div class="stage-page card-box gold-border">
+    <div class="stage-page${isNew ? ' animate-in' : ''} card-box gold-border">
       <div style="text-align:center; margin-bottom:10px;">
         <div class="stage-kicker">เมืองที่ ${V.round + 1}/5 • ${city.era}</div>
         <div class="stage-title">🏙️ เมือง${city.name}</div>
@@ -2806,7 +3138,7 @@ function renderStageCityStory(box, me) {
 }
 
 /* --- PHASE 1: DEAL HAND --- */
-function renderStagePhase1(box, me) {
+function renderStagePhase1(box, me, isNew = false) {
   const isReady = V.readyIds.includes(me.id);
   const humanCount = V.players.filter(p => !p.isBot && !p.offline).length;
   const abilCnt = me.hand.filter(c => c.kind === 'ability').length;
@@ -2815,7 +3147,7 @@ function renderStagePhase1(box, me) {
   const devaCnt = me.hand.filter(c => c.kind === 'devadatta').length;
 
   box.innerHTML = `
-    <div class="stage-page card-box gold-border">
+    <div class="stage-page${isNew ? ' animate-in' : ''} card-box gold-border">
       <div class="stage-kicker">เฟส 1 / 6 • สุ่มการ์ดประจำเมือง</div>
       <div class="stage-title">🎲 สุ่มการ์ดรวม 5 ใบขึ้นมือ</div>
       <p class="stage-sub">
@@ -2826,6 +3158,7 @@ function renderStagePhase1(box, me) {
       ${me.hasDealt && dharCnt === 0 && CHARACTERS[me.roleKey].faction === 'dharma'
         ? `<div class="crisis-box" style="margin-bottom:8px;">⚠️ รอบนี้มือคุณมีแต่การ์ดทางเสื่อม! อย่าลืมแจ้งหัวหน้าในเฟส 4 นะ!</div>` : ''}
 
+      <div class="coach-box">${getCoachHint('phase_1', me)}</div>
       <div id="p1-cards-area"></div>
 
       ${!me.hasDealt
@@ -2847,7 +3180,7 @@ function renderStagePhase1(box, me) {
 }
 
 /* --- PHASE 2: CHARACTER SKILL --- */
-function renderStagePhase2(box, me) {
+function renderStagePhase2(box, me, isNew = false) {
   const ch = CHARACTERS[me.roleKey];
   const canUse = me.skillUsesLeft > 0 && !me.skillUsedThisRound;
   const isReady = V.readyIds.includes(me.id);
@@ -2856,13 +3189,14 @@ function renderStagePhase2(box, me) {
   const showTargetGrid = isTargetSkill && uiLocal.targetingMode?.type === 'skill';
 
   box.innerHTML = `
-    <div class="stage-page card-box gold-border">
+    <div class="stage-page${isNew ? ' animate-in' : ''} card-box gold-border">
       <div class="stage-kicker">เฟส 2 / 6 • ความสามารถพิเศษตัวละคร</div>
       <div class="stage-title">✨ ${ch.name}: ${ch.skillTitle}</div>
       <p class="stage-sub">${ch.skillDesc}<br><span style="color:#96f2d7; font-weight:700;">สิทธิ์คงเหลือทั้งเกม: ${me.skillUsesLeft} ครั้ง</span></p>
 
       ${me.skillNote ? `<div class="result-note-box">${me.skillNote}</div>` : ''}
       ${showTargetGrid ? `<div class="target-banner"><span>🎯 แตะเลือกเพื่อน 1 คนด้านล่างเพื่อใช้สกิล</span><button class="btn-mini" onclick="cancelTargeting()">ยกเลิก</button></div>` : ''}
+      <div class="coach-box">${getCoachHint('phase_2', me)}</div>
       <div id="p2-target-grid"></div>
 
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
@@ -2901,7 +3235,7 @@ function onClickUseSkill() {
 }
 
 /* --- PHASE 3: LEADER & SECRET BRIEF --- */
-function renderStagePhase3(box, me) {
+function renderStagePhase3(box, me, isNew = false) {
   const city = CITIES[V.round];
   const req = TEAM_SIZE_TABLE[V.players.length][V.round];
   const leader = V.players[V.leaderIdx];
@@ -2910,7 +3244,7 @@ function renderStagePhase3(box, me) {
   const teamNames = V.selectedTeam.map(id => V.players[id].name).join(', ') || 'ยังไม่ได้เลือก';
 
   box.innerHTML = `
-    <div class="stage-page card-box gold-border">
+    <div class="stage-page${isNew ? ' animate-in' : ''} card-box gold-border">
       <div class="stage-kicker">เฟส 3 / 6 • หัวหน้าทีม &amp; คัมภีร์ลับ</div>
       <div class="stage-title">👑 หัวหน้าประจำรอบ: ${escapeHtml(leader.name)}</div>
       <p class="stage-sub">
@@ -2928,6 +3262,7 @@ function renderStagePhase3(box, me) {
           • <span style="color:#ffa8a8;"><b>${city.counterHint}</b></span>
         </div>` : ''}
 
+      <div class="coach-box">${getCoachHint('phase_3', me)}</div>
       <div id="p3-players-grid"></div>
 
       ${(isLeader || V.isHostViewer)
@@ -2946,8 +3281,8 @@ function renderStagePhase3(box, me) {
   });
 }
 
-/* --- PHASE 4: NEGOTIATE + PLAY ABILITY CARDS (ALL-IN-ONE CLEAN VIEW, ZERO INPUT RESET!) --- */
-function renderStagePhase4(box, me) {
+/* --- PHASE 4: NEGOTIATE + COMPACT ABILITY CARDS (ZERO FLICKER, EFFORTLESS MOBILE USE!) --- */
+function renderStagePhase4(box, me, isNew = false) {
   const city = CITIES[V.round];
   const req = TEAM_SIZE_TABLE[V.players.length][V.round];
   const leader = V.players[V.leaderIdx];
@@ -2957,19 +3292,33 @@ function renderStagePhase4(box, me) {
   const isTargetingCard = uiLocal.targetingMode?.type === 'card';
   const activeCard = isTargetingCard ? me.hand[uiLocal.targetingMode.idx] : null;
 
-  // Build skeleton ONLY ONCE per Phase 4 entry so mobile typing/keyboard is NEVER interrupted by timer ticks!
+  // Build skeleton ONLY ONCE per Phase 4 entry so timer ticks NEVER flicker or jump scroll!
   if (!document.getElementById('p4-root-shell')) {
     box.innerHTML = `
-      <div class="stage-page" id="p4-root-shell">
+      <div class="stage-page${isNew ? ' animate-in' : ''}" id="p4-root-shell">
         <div class="card-box" style="padding:11px 12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-            <b style="font-size:0.84rem; color:var(--gold-light);">💬 เฟส 4: เจรจา &amp; ใช้การ์ดความสามารถ</b>
-            <span id="p4-team-cnt" style="font-size:0.72rem; color:#96f2d7;"></span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
+            <b style="font-size:0.84rem; color:var(--gold-light);">💬 เฟส 4: เจรจา &amp; ใช้การ์ด</b>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span id="p4-team-cnt" style="font-size:0.72rem; color:#96f2d7; font-weight:700;"></span>
+              <span id="p4-top-finish-slot"></span>
+            </div>
           </div>
-          <div id="p4-leader-hint" style="font-size:0.73rem; color:var(--text-muted); margin-bottom:6px;"></div>
 
+          <div id="p4-coach-slot" class="coach-box" style="margin-bottom:7px;"></div>
           <div id="p4-target-banner-slot"></div>
+
+          <!-- Compact Players Grid -->
           <div id="p4-players-grid"></div>
+
+          <!-- Compact Ability Cards RIGHT BELOW Players Grid (No scrolling needed to use!) -->
+          <div class="p4-ability-bar" style="margin:8px 0 9px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
+              <b style="font-size:0.75rem; color:#96f2d7;">🃏 การ์ดความสามารถ (แตะใช้ได้เลย)</b>
+              <button class="btn-mini gold" onclick="openMyInfoModal()">☸️ ดูไพ่หลักธรรม</button>
+            </div>
+            <div id="p4-ability-cards"></div>
+          </div>
 
           <!-- Live Chat -->
           <div class="chat-box" id="p4-chat-box"></div>
@@ -2981,18 +3330,9 @@ function renderStagePhase4(box, me) {
             <button class="chip-btn" onclick="sendSticker('😈 ระวังมารแฝงตัว!')">😈 ระวังมาร</button>
           </div>
           <div class="strip-scroll" id="p4-quick-strip"></div>
-          <div class="chat-input-row">
+          <div class="chat-input-row" style="margin-bottom:10px;">
             <input class="input-field" id="p4-chat-input" type="text" placeholder="พิมพ์ข้อความเจรจากับเพื่อน..." style="padding:8px 10px; font-size:0.8rem;" onkeydown="if(event.key==='Enter') sendChatInput()" />
             <button class="btn btn-indigo" style="padding:8px 13px; font-size:0.78rem;" onclick="sendChatInput()">ส่ง</button>
-          </div>
-
-          <!-- Ability Cards Right Here! -->
-          <div class="p4-ability-bar">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <b style="font-size:0.77rem; color:#96f2d7;">🃏 การ์ดความสามารถบนมือ (แตะใช้ตรงนี้ได้เลย)</b>
-              <button class="btn-mini gold" onclick="openMyInfoModal()">☸️ ดูไพ่หลักธรรม</button>
-            </div>
-            <div id="p4-ability-cards"></div>
           </div>
 
           <div id="p4-footer-action"></div>
@@ -3001,18 +3341,38 @@ function renderStagePhase4(box, me) {
     `;
   }
 
-  // Update dynamic regions cleanly in-place
-  document.getElementById('p4-team-cnt').textContent = `ทีม ${V.selectedTeam.length}/${req} คน`;
-  document.getElementById('p4-leader-hint').innerHTML = isLeader
-    ? '👑 คุณเป็นหัวหน้า: แตะชื่อเพื่อนด้านล่างเพื่อปรับเปลี่ยนสมาชิกทีมได้ตลอด!'
-    : `👑 หัวหน้า: <b>${escapeHtml(leader.name)}</b> • คุยในแชทและกดใช้การ์ดความสามารถด้านล่างได้เลย`;
+  // Granular in-place updates (only touch DOM when specific section data changes!)
+  const teamCntEl = document.getElementById('p4-team-cnt');
+  const teamCntTxt = `ทีม ${V.selectedTeam.length}/${req}`;
+  if (teamCntEl.textContent !== teamCntTxt) teamCntEl.textContent = teamCntTxt;
 
-  document.getElementById('p4-target-banner-slot').innerHTML = (isTargetingCard && activeCard)
-    ? `<div class="target-banner"><span>🎯 แตะเพื่อนเพื่อใช้การ์ด "<b>${activeCard.name}</b>"</span><button class="btn-mini" onclick="cancelTargeting()">ยกเลิก</button></div>`
-    : '';
+  const coachEl = document.getElementById('p4-coach-slot');
+  const coachSig = isLeader ? 'L' : 'M';
+  if (coachEl.dataset.sig !== coachSig) {
+    coachEl.dataset.sig = coachSig;
+    coachEl.innerHTML = getCoachHint('phase_4', me);
+  }
+
+  const topFinEl = document.getElementById('p4-top-finish-slot');
+  const topFinSig = `${isLeader || V.isHostViewer}_${ready}`;
+  if (topFinEl.dataset.sig !== topFinSig) {
+    topFinEl.dataset.sig = topFinSig;
+    topFinEl.innerHTML = (isLeader || V.isHostViewer)
+      ? `<button class="btn-mini teal" ${ready ? '' : 'disabled'} onclick="sendAction({type:'END_PHASE4'})">🗳️ ไปโหวตเลย ➡️</button>`
+      : '';
+  }
+
+  const bannerEl = document.getElementById('p4-target-banner-slot');
+  const bannerSig = (isTargetingCard && activeCard) ? activeCard.id + '_' + uiLocal.targetingMode.idx : 'none';
+  if (bannerEl.dataset.sig !== bannerSig) {
+    bannerEl.dataset.sig = bannerSig;
+    bannerEl.innerHTML = (isTargetingCard && activeCard)
+      ? `<div class="target-banner"><span>🎯 แตะเลือกเพื่อนด้านล่างเพื่อใช้การ์ด "<b>${activeCard.name}</b>"</span><button class="btn-mini" onclick="cancelTargeting()">ยกเลิก</button></div>`
+      : '';
+  }
 
   const qStrip = document.getElementById('p4-quick-strip');
-  if (!qStrip.dataset.city || qStrip.dataset.city !== city.name) {
+  if (qStrip.dataset.city !== city.name) {
     qStrip.dataset.city = city.name;
     qStrip.innerHTML = `
       <button class="chip-btn q" onclick="sendQuickChat('ใครมีหลักธรรมตรงเมือง${city.name}บ้างครับ?')">ใครมีธรรมตรงบ้าง?</button>
@@ -3021,20 +3381,60 @@ function renderStagePhase4(box, me) {
     `;
   }
 
-  // Render compact player grid
-  renderPlayersGridInto(document.getElementById('p4-players-grid'), true, pid => {
-    if (isTargetingCard) {
-      const idx = uiLocal.targetingMode.idx;
-      uiLocal.targetingMode = null;
-      playTone(720, 0.14);
-      sendAction({ type: 'USE_ABILITY', cardIdx: idx, targetId: pid });
-    } else if (isLeader) {
-      playTone(540, 0.08);
-      sendAction({ type: 'TOGGLE_TEAM', targetId: pid });
-    }
-  });
+  // Diff-checked compact players grid (NEVER flickers on timer tick!)
+  const pGridEl = document.getElementById('p4-players-grid');
+  const pGridSig = JSON.stringify([
+    V.leaderIdx,
+    V.selectedTeam,
+    uiLocal.targetingMode,
+    me?.inspectedMap,
+    V.players.map(p => [p.id, p.name, p.bubble, p.muted, p.eliminated, p.bannedThisRound, p.offline])
+  ]);
+  if (pGridEl.dataset.sig !== pGridSig) {
+    pGridEl.dataset.sig = pGridSig;
+    renderPlayersGridInto(pGridEl, true, pid => {
+      if (uiLocal.targetingMode?.type === 'card') {
+        const idx = uiLocal.targetingMode.idx;
+        uiLocal.targetingMode = null;
+        playTone(720, 0.14);
+        sendAction({ type: 'USE_ABILITY', cardIdx: idx, targetId: pid });
+      } else if (isLeader) {
+        playTone(540, 0.08);
+        sendAction({ type: 'TOGGLE_TEAM', targetId: pid });
+      }
+    });
+  }
 
-  // Update chat only when message list changed (preserves scroll position)
+  // Compact horizontal ability cards (diff-checked)
+  const abArea = document.getElementById('p4-ability-cards');
+  const abSig = abilityCards.map(x => x.idx + ':' + x.c.id).join(',') + '|' + (isTargetingCard ? uiLocal.targetingMode.idx : -1);
+  if (abArea.dataset.sig !== abSig) {
+    abArea.dataset.sig = abSig;
+    abArea.innerHTML = '';
+    if (abilityCards.length === 0) {
+      abArea.innerHTML = `<div style="font-size:0.73rem; color:var(--text-muted); text-align:center; padding:4px 0;">ใช้การ์ดความสามารถรอบนี้หมดแล้ว</div>`;
+    } else {
+      const grid = document.createElement('div');
+      grid.className = 'ability-strip-grid';
+      abilityCards.forEach(({ c, idx }) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ability-mini-btn' + (isTargetingCard && uiLocal.targetingMode.idx === idx ? ' picked' : '');
+        btn.innerHTML = `
+          <div class="ability-thumb sheet-ability" style="background-position:${c.pos};"></div>
+          <div class="ability-mini-info">
+            <div class="ability-mini-name">${c.name}</div>
+            <div class="ability-mini-desc">${c.desc}</div>
+          </div>
+        `;
+        btn.onclick = () => onClickAbilityCard(idx, c);
+        grid.appendChild(btn);
+      });
+      abArea.appendChild(grid);
+    }
+  }
+
+  // Diff-checked chat box
   const chatBox = document.getElementById('p4-chat-box');
   const chatSig = V.chats.length + '_' + (V.chats[V.chats.length - 1]?.id || '');
   if (chatBox.dataset.sig !== chatSig) {
@@ -3047,30 +3447,15 @@ function renderStagePhase4(box, me) {
     chatBox.scrollTop = chatBox.scrollHeight;
   }
 
-  // Update ability cards only when cards or targeting changed
-  const abArea = document.getElementById('p4-ability-cards');
-  const abSig = abilityCards.map(x => x.idx + ':' + x.c.id).join(',') + '|' + (isTargetingCard ? uiLocal.targetingMode.idx : -1);
-  if (abArea.dataset.sig !== abSig) {
-    abArea.dataset.sig = abSig;
-    abArea.innerHTML = '';
-    if (abilityCards.length === 0) {
-      abArea.innerHTML = `<div style="font-size:0.74rem; color:var(--text-muted); text-align:center; padding:6px 0;">ใช้การ์ดความสามารถรอบนี้หมดแล้ว</div>`;
-    } else {
-      const grid = document.createElement('div');
-      grid.className = 'cards-grid-2';
-      abilityCards.forEach(({ c, idx }) => {
-        const el = renderAnyCard(c, false);
-        if (isTargetingCard && uiLocal.targetingMode.idx === idx) el.classList.add('picked');
-        el.onclick = () => onClickAbilityCard(idx, c);
-        grid.appendChild(el);
-      });
-      abArea.appendChild(grid);
-    }
+  // Diff-checked footer action button
+  const footEl = document.getElementById('p4-footer-action');
+  const footSig = `${isLeader || V.isHostViewer}_${ready}`;
+  if (footEl.dataset.sig !== footSig) {
+    footEl.dataset.sig = footSig;
+    footEl.innerHTML = (isLeader || V.isHostViewer)
+      ? `<button class="btn btn-green btn-block" ${ready ? '' : 'disabled'} onclick="sendAction({type:'END_PHASE4'})">🗳️ จบการเจรจา → ไปเฟส 5 โหวตมติทีม ➡️</button>`
+      : `<div style="text-align:center; font-size:0.75rem; color:var(--text-muted); padding:4px 0;">⏳ จบการเจรจาเมื่อหมดเวลา หรือหัวหน้าทีมกดไปโหวต</div>`;
   }
-
-  document.getElementById('p4-footer-action').innerHTML = (isLeader || V.isHostViewer)
-    ? `<button class="btn btn-green btn-block" ${ready ? '' : 'disabled'} onclick="sendAction({type:'END_PHASE4'})">🗳️ จบการเจรจา → ไปเฟส 5 โหวตมติทีม ➡️</button>`
-    : `<div style="text-align:center; font-size:0.75rem; color:var(--text-muted);">จบการเจรจาเมื่อหมดเวลา หรือหัวหน้าทีมกดไปโหวต</div>`;
 }
 
 function onClickAbilityCard(idx, card) {
@@ -3102,12 +3487,12 @@ function sendQuickChat(txt) { sendAction({ type: 'CHAT', text: txt }); }
 function sendSticker(st) { sendAction({ type: 'CHAT', sticker: st }); }
 
 /* --- PHASE 5A: VOTE --- */
-function renderStagePhase5Vote(box, me) {
+function renderStagePhase5Vote(box, me, isNew = false) {
   const teamNames = V.selectedTeam.map(id => V.players[id].name).join(', ');
   const canVote = !me.muted && !me.eliminated && me.vote === null && !V.kassapaOverride;
 
   box.innerHTML = `
-    <div class="stage-page card-box gold-border" style="text-align:center;">
+    <div class="stage-page${isNew ? ' animate-in' : ''} card-box gold-border" style="text-align:center;">
       <div class="stage-kicker">เฟส 5A / 6 • ลงมติทีมเผยแผ่</div>
       <div class="stage-title">🗳️ โหวตอนุมัติทีมเมือง${CITIES[V.round].name}</div>
       <div class="story-box" style="text-align:left;">
@@ -3116,6 +3501,7 @@ function renderStagePhase5Vote(box, me) {
         <span style="font-size:0.74rem; color:var(--text-muted);">จำนวนโหวตตกสะสมรอบนี้: ${V.rejectStreak}/5 ครั้ง</span>
       </div>
 
+      <div class="coach-box" style="text-align:left;">${getCoachHint('phase_5_vote', me)}</div>
       <div id="p5-vote-grid"></div>
 
       ${V.kassapaOverride
@@ -3132,7 +3518,7 @@ function renderStagePhase5Vote(box, me) {
 }
 
 /* --- PHASE 5B: PLAY MISSION CARD --- */
-function renderStagePhase5Mission(box, me) {
+function renderStagePhase5Mission(box, me, isNew = false) {
   const city = CITIES[V.round];
   const inTeam = V.selectedTeam.includes(me.id);
   const alreadySent = V.submittedIds.includes(me.id);
@@ -3140,12 +3526,13 @@ function renderStagePhase5Mission(box, me) {
   const teamNames = V.selectedTeam.map(id => V.players[id].name).join(', ');
 
   box.innerHTML = `
-    <div class="stage-page card-box gold-border">
+    <div class="stage-page${isNew ? ' animate-in' : ''} card-box gold-border">
       <div class="stage-kicker">เฟส 5B / 6 • ลงไพ่เผยแผ่แบบลับ</div>
       <div class="stage-title">🃏 ปฏิบัติภารกิจเมือง${city.name}</div>
       <div class="crisis-box" style="margin-bottom:10px;">
         <b>วิกฤตการณ์:</b> ${V.activeCaseText}
       </div>
+      ${inTeam && !alreadySent ? `<div class="coach-box">${getCoachHint('phase_5_mission', me)}</div>` : ''}
 
       ${!inTeam ? `
         <div style="text-align:center; padding:18px 8px;">
@@ -3184,7 +3571,7 @@ function renderStagePhase5Mission(box, me) {
 }
 
 /* --- PHASE 6: REVEAL & DHARMA DEBRIEF --- */
-function renderStagePhase6(box, me) {
+function renderStagePhase6(box, me, isNew = false) {
   const city = CITIES[V.round];
   const th = getPassThreshold(V.selectedTeam.length);
   let pts = V.ragaDebuff ? -1 : 0;
@@ -3199,7 +3586,7 @@ function renderStagePhase6(box, me) {
   const canAnanRescue = !isSuccess && hasSabotage && me.roleKey === 'anan' && me.skillUsesLeft > 0 && !V.ananRescuedThisRound;
 
   box.innerHTML = `
-    <div class="stage-page card-box gold-border">
+    <div class="stage-page${isNew ? ' animate-in' : ''} card-box gold-border">
       <div style="text-align:center; margin-bottom:10px;">
         <div class="stage-kicker">เฟส 6 / 6 • เฉลยและถอดบทเรียน</div>
         <div class="stage-title">${isSuccess ? `✨ แสงธรรมสว่างไสว ณ เมือง${city.name}!` : `😈 ม่านกิเลสปกคลุมเมือง${city.name}!`}</div>
@@ -3250,10 +3637,10 @@ function renderStagePhase6(box, me) {
 }
 
 /* --- SPECIAL: DEVADATTA TRIAL --- */
-function renderStageDevaTrial(box, me) {
+function renderStageDevaTrial(box, me, isNew = false) {
   const voted = V.trialVotes[me.id] !== undefined;
   box.innerHTML = `
-    <div class="stage-page card-box gold-border" style="text-align:center;">
+    <div class="stage-page${isNew ? ' animate-in' : ''} card-box gold-border" style="text-align:center;">
       <div class="stage-kicker">⚖️ รอบตัดสินพิเศษ • จับพิรุธสังฆเภท</div>
       <div class="stage-title">🕵️ พระเทวทัตทำภารกิจลับครบ 3 ขั้นแล้ว!</div>
       <p class="stage-sub">ทุกคนช่วยกันโหวตชี้ตัวว่า <b>ใครคือพระเทวทัต?</b> หากทายถูกฝ่ายธรรมะชนะทันที หากทายผิดพระเทวทัตชนะเดี่ยว!</p>
